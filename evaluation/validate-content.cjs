@@ -431,6 +431,12 @@ if (Array.isArray(smoke?.cases)) {
     '135-git-command-listing-boundary',
     '136-creative-ui-ux',
     '137-creative-ui-ux-boundary',
+    '143-project-readiness-audit',
+    '144-project-readiness-audit-boundary',
+    '145-change-impact-analysis',
+    '146-change-impact-analysis-boundary',
+    '147-acceptance-evidence-ledger',
+    '148-acceptance-evidence-ledger-boundary',
   ])
     check(smokeIds.has(id), 'Required release smoke case: ' + id);
 }

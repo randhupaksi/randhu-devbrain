@@ -24,13 +24,17 @@ For an ambiguous request, identify the deliverable the user will review and the 
 | SEO vs marketing | technical-seo owns crawl/index/render signals; marketing-portfolio-ui-ux owns visual narrative and conversion |
 | Upgrade vs release | dependency-upgrades owns version/consumer compatibility; ci-cd-release-engineering owns pipeline/artifact rollout |
 | Git command list vs one commit subject | git-command-listing inspects worktree state and drafts feature-split commands; `commit-msg` returns one text-only subject without Git inspection |
+| Selective DevBrain reload vs full-source reload or lost conversation state | `devbrain-reload` refreshes only baseline/task-relevant guidance; `devbrain-full-reload` reads the complete current DevBrain text corpus only on explicit request; neither restores prior chat/task details |
 | Research vs transition | technical-research compares options and evidence; dependency-upgrades applies a chosen dependency transition |
 | Discovery vs documentation | product-discovery defines what should be built; project-documentation describes verified behavior and owns the document structure |
+| Project readiness vs product discovery | project-readiness-audit maps verified repository context and gaps; product-discovery scopes the user outcome, flow, and acceptance criteria |
+| Impact map vs code review/refactor | change-impact-analysis traces downstream effects read-only; code-review finds concrete defects; architecture-refactor implements structural changes |
+| Completion evidence vs test design | the impact-to-evidence workflow maps accepted outcomes to observed checks; testing-strategy owns test-layer and coverage design when that is the requested outcome |
 | Frontend feature vs UI and state | frontend-feature-engineering connects the journey; UI skills own visual direction and frontend-state-management owns dedicated state correctness work |
 | Model behavior vs provider transport | ai-application-engineering owns model output and fallback; external-service-integrations owns distinct transport and provider reliability work |
 | Local setup vs hosted topology vs rollout | developer-environment owns local services; cloud-infrastructure-engineering owns hosted runtime resources; ci-cd-release-engineering owns artifact promotion and rollout |
 | MCP contract vs integration | mcp-server-engineering owns the agent-facing protocol and tool behavior; external-service-integrations owns upstream provider behavior |
-| Agent evaluation vs implementation | agent-evaluation-engineering owns comparative outcomes and action evidence; ai-application-engineering owns the model feature and fallback behavior |
+| Agent evaluation vs implementation | agent-evaluation-engineering owns matched, repeated comparative outcomes and action evidence; ai-application-engineering owns the model feature and fallback behavior |
 | Reliability design vs diagnosis | reliability-engineering owns service targets and recovery design; observability-debugging diagnoses observed problems from telemetry |
 
 For an order flow, an accepted API contract can feed backend implementation; schema invariants feed persistence; a durable post-commit event feeds a worker. Load each owner only if that deliverable is actually part of the task. Do not turn the example into a mandatory multi-skill pipeline.

@@ -4,10 +4,15 @@ Paths are relative to the DevBrain root. Read only relevant rows, then only the 
 
 | Task / need | Modules to select | Primary skill when relevant |
 |---|---|---|
+| Read-only readiness map for an unfamiliar project before substantial work | `skills/project-readiness-audit/SKILL.md`; `workflows/project-discovery.md` | `project-readiness-audit` |
 | Unfamiliar project or unclear task boundaries | `workflows/project-discovery.md` | Match the outcome only if needed |
+| Read-only downstream impact map for a cross-layer change | `skills/change-impact-analysis/SKILL.md`; `workflows/impact-to-evidence.md` when acceptance/evidence is in scope | `change-impact-analysis` |
+| Plan a substantial cross-layer implementation from impact to observed acceptance evidence | `workflows/impact-to-evidence.md`; select only needed stage owners | Match the requested outcome; no extra skill for the shared ledger |
 | Create, update, or organize project Markdown documentation | Select relevant references from the skill; use `workflows/project-context-setup.md` and `project-templates/README.md` only for instruction/context files | `project-documentation`; an audit or discussion stays read-only |
 | Material context disagreement or staleness affecting the active decision | `workflows/context-reconciliation.md` | Match the outcome only if needed |
 | Requested handoff or substantial interrupted task with missing context | `workflows/session-continuity.md` | Match the resumed outcome only if needed |
+| Reload DevBrain guidance after context loss, selectively | `skills/devbrain-reload/SKILL.md` | `devbrain-reload` |
+| Explicitly read all current DevBrain source and report coverage | `skills/devbrain-full-reload/SKILL.md` | `devbrain-full-reload` |
 | Codex/Claude CLI setup, loader discovery, session modes, or host compatibility | `workflows/cli-compatibility.md` | None; use the host-specific matrix for maintenance evaluation |
 | Bug diagnosis or correction | `workflows/debugging.md` | No extra skill for routine debugging |
 | Substantial task completion/coverage review | `workflows/definition-of-done.md`, `workflows/verification-reporting.md` | None unless a specialized subtask requires it |
@@ -67,6 +72,6 @@ For a mixed task, use [skill selection](skill-selection.md) to resolve ownership
 | Dependency compatibility transition and reproducible resolution | `dependency-upgrades` |
 | Reproducible local setup, service readiness and owned resource lifecycle | `developer-environment` |
 | MCP server capability and tool contract design | `mcp-server-engineering` |
-| Agent evaluation design and comparative behavior evidence | `agent-evaluation-engineering` |
+| Agent evaluation design, repeated-run consistency, and comparative behavior evidence | `agent-evaluation-engineering`; `evaluation/repeatability-contract.yaml` when repeated observations are summarized |
 | Hosted topology, resource lifecycle or infrastructure as code | `cloud-infrastructure-engineering` |
 | Service objectives, failure behavior, capacity or recovery design | `reliability-engineering` |

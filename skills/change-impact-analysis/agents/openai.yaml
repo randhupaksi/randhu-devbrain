@@ -1,0 +1,6 @@
+interface:
+  display_name: "Change Impact Analysis"
+  short_description: "Trace cross-layer change impact"
+  default_prompt: "Use $change-impact-analysis to map evidence-backed downstream effects before this cross-layer change."
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,6 @@
+interface:
+  display_name: "DevBrain Reload"
+  short_description: "Reload current DevBrain guidance selectively"
+  default_prompt: "Use $devbrain-reload to reload DevBrain's baseline and only task-relevant guidance."
+policy:
+  allow_implicit_invocation: true

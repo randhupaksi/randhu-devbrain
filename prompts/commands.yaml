@@ -15,6 +15,22 @@ commands:
     forbidden: [invented_task, unverified_approval_transfer, automatic_context_file]
     output: "Current task action/result, differences from handoff, actual validation, and remaining limits."
 
+  reload-devbrain:
+    intent: "Reload DevBrain's baseline and only task-relevant guidance; keep the reload selective."
+    mode: read_only_selective_reload
+    approval: none
+    modules: [skills/devbrain-reload/SKILL.md]
+    forbidden: [prior_chat_reconstruction, unrelated_project_scan, file_execution, host_installation]
+    output: "Selective reload confirmation and the baseline/task modules actually read."
+
+  full-reload-devbrain:
+    intent: "Read the complete current first-party DevBrain text corpus and report actual coverage; use only when explicitly requested."
+    mode: read_only_full_devbrain_reload
+    approval: none
+    modules: [skills/devbrain-full-reload/SKILL.md]
+    forbidden: [prior_chat_reconstruction, unrelated_project_scan, file_execution, host_installation, unreported_partial_coverage]
+    output: "DevBrain version, files and source groups actually read, exclusions, and any coverage gaps."
+
   fullstack-from-brief:
     intent: "Plan or build a new fullstack project from the supplied brief, following the requested task mode and verifying a runnable journey when implementing."
     mode: follow_requested_task_mode
@@ -28,6 +44,38 @@ commands:
     approval: none
     modules: [workflows/project-discovery.md]
     output: "Findings, context gaps, risk map, and suggested next step."
+
+  project-readiness-map:
+    intent: "Audit task-relevant project context and report verified facts, inferences, unknowns, conflicts, and blockers without editing files."
+    mode: read_only
+    approval: none
+    modules: [skills/project-readiness-audit/SKILL.md]
+    forbidden: [secret_or_client_data_scan, numeric_readiness_score, automatic_context_file_write, service_or_database_access]
+    output: "Source-linked Project Readiness Map with only material context gaps and next owners."
+
+  change-impact-map:
+    intent: "Trace evidence-backed consumers, contracts, data, UI states, tests, and docs affected by a substantial cross-layer change."
+    mode: read_only
+    approval: none
+    modules: [skills/change-impact-analysis/SKILL.md]
+    forbidden: [code_or_schema_mutation, invented_contract, unverified_impact_claim, unauthorized_migration_or_deploy]
+    output: "Impact map with source evidence, confidence, invariants, validation needs, and domain owners."
+
+  evidence-ledger:
+    intent: "Map accepted outcomes for a substantial task to changed artifacts and checks actually observed; make gaps explicit."
+    mode: read_only_completion_review
+    approval: none
+    modules: [workflows/impact-to-evidence.md, workflows/definition-of-done.md, workflows/verification-reporting.md]
+    forbidden: [persistent_ledger_without_request, unrun_check_marked_pass, historical_result_claimed_as_current]
+    output: "Concise acceptance-to-evidence ledger with PASS, FAIL, BLOCKED, and NOT_RUN states."
+
+  agent-reliability-eval:
+    intent: "Design or summarize controlled repeated-run comparisons of agent behavior using matched prompts, fixtures, settings, and observable outcomes."
+    mode: follow_requested_task_mode
+    approval: high_risk_boundary_only
+    modules: [skills/agent-evaluation-engineering/SKILL.md, skills/agent-evaluation-engineering/references/comparison-design.md, evaluation/repeatability-contract.yaml]
+    forbidden: [unmatched_pair_claim, blocked_as_pass, statistical_significance_claim_without_method, native_runtime_without_authorization]
+    output: "Repeatability design or descriptive report with coverage, within-condition consistency, matched outcomes, critical failures, and limits."
 
   context-check:
     intent: "Reconcile material disagreement or possible staleness among the latest request, project instructions, canonical project artifacts, implementation, contracts, tests, and documentation without silently rewriting sources."

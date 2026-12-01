@@ -1,0 +1,6 @@
+interface:
+  display_name: "Project Readiness Audit"
+  short_description: "Map verified project context and gaps"
+  default_prompt: "Use $project-readiness-audit to assess this repository's relevant context before substantial work."
+policy:
+  allow_implicit_invocation: true

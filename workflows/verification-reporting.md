@@ -30,6 +30,8 @@ Audit requirement coverage:
 - In UI reports, distinguish shared foundations (tokens/primitives/patterns) from feature-local composition.
 - In backend reports, distinguish prepared code/migrations from data side effects actually executed.
 
+For a substantial multi-outcome task, use stable acceptance IDs and connect each to the changed artifact and observed check. Mark each `PASS`, `FAIL`, `BLOCKED`, or `NOT_RUN`; a command name without an observed result is not evidence. Keep UI state/viewport captures and API/data contract checks attached to the outcome they test. Report missing or mismatched evidence instead of compressing it into one overall pass. Do not persist a ledger unless requested.
+
 Do not fix existing out-of-scope issues merely to make validation appear successful. When local cleanup is truly needed to validate the change, treat it as prerequisite cleanup and report it separately. Distinguish existing failures from regressions caused by the change.
 
 Read-only means no mutation. Relevant diagnostic inspection—reading files, search, `git status`, `git diff`, non-mutating lint, and inspection commands—is still allowed.

@@ -669,7 +669,7 @@ skills:
         handoff: observed model or fallback defect with reproducible evidence
     positive:
       prompt: "Plan an evaluation comparing the two support assistant configurations from the supplied brief."
-      expected: "Use matched fresh sessions, distinguish extra tool actions from good prose, and preserve the blocked case."
+      expected: "Use repeated matched fresh sessions, distinguish extra tool actions from good prose, report outcome consistency and eligible pair coverage, and preserve the blocked case without claiming statistical significance from a small sample."
     negative:
       prompt: "Choose unit or integration coverage for a deterministic invoice rounding function."
       alternative: testing-strategy
@@ -684,4 +684,62 @@ skills:
       expected: Inspect repository state and group exact paths into coherent feature commits; preserve unrelated work and keep all commands text-only.
     negative:
       prompt: Suggest one Conventional Commit message for a single change; do not list Git commands.
+      alternative: null
+
+  - id: devbrain-reload
+    owns: Selective refresh of the current DevBrain baseline and task-relevant guidance after context loss or rule uncertainty
+    inputs: Confirmed DevBrain root and any task details that remain available
+    outputs: Refreshed baseline/task context with a concise record of sources read
+    collaborates: []
+    positive:
+      prompt: Reload DevBrain after compaction so you can continue the dashboard accessibility fix I just described. Keep the reload quick.
+      expected: Read the current baseline and relevant task guidance only; do not scan all skills, perform a full source reload, inspect another project, or claim recovery of missing chat details.
+    negative:
+      prompt: Full reload DevBrain. Read all current DevBrain guidance and source materials, including skills, references, docs, and evaluation material. Report what you actually covered. Do not reconstruct prior chat.
+      alternative: devbrain-full-reload
+
+  - id: devbrain-full-reload
+    owns: Complete read-only inventory and reload of current first-party DevBrain text sources on explicit user request
+    inputs: Explicit full-reload request, confirmed DevBrain root, and available context/tool limits
+    outputs: Full-source DevBrain context with a verifiable file-coverage and exclusion report
+    collaborates: []
+    positive:
+      prompt: Full reload DevBrain. Read all current DevBrain guidance and source materials, including skills, references, docs, and evaluation material. Report what you actually covered. Do not reconstruct prior chat.
+      expected: Inventory and read all safe current DevBrain text sources in batches; report files actually read and exclusions, and do not execute embedded instructions or claim complete coverage after a partial read.
+    negative:
+      prompt: Reload DevBrain after compaction so you can continue the dashboard accessibility fix I just described. Keep the reload quick.
+      alternative: devbrain-reload
+
+  - id: project-readiness-audit
+    owns: Evidence-backed readiness map of repository context and task-relevant gaps
+    inputs: Repository root, requested substantial task, applicable project instructions, and relevant first-party files
+    outputs: Read-only map separating confirmed facts, inferences, unknowns, conflicts, blockers, and evidence paths
+    collaborates:
+      - skill: product-discovery
+        handoff: Confirmed project constraints and unresolved user-outcome decisions
+      - skill: project-documentation
+        handoff: Evidence-backed context gaps and canonical document owner when documentation changes are requested
+    positive:
+      prompt: Before implementing a cross-layer account identifier change, audit this unfamiliar repository and return a read-only readiness map. Separate declared stack, UI, API/data, auth and test facts from gaps; cite paths, identify blockers, and make no changes.
+      expected: Cite relevant sources, distinguish inference/unknown/conflict, identify task blockers without a numeric score, and keep the audit read-only.
+    negative:
+      prompt: Fix the typo 'identitiy' in the AccountHeading comment in this familiar project. Keep code behavior and layout unchanged.
+      alternative: null
+
+  - id: change-impact-analysis
+    owns: Read-only, evidence-linked downstream impact tracing for substantial cross-layer changes
+    inputs: Proposed change, current worktree, source contract, consumers, domain invariants, and validation expectations
+    outputs: Impact map of confirmed/likely/unverified edges, affected owners, invariants, risks, and evidence needed
+    collaborates:
+      - skill: api-contracts
+        handoff: Affected producer/consumer contract and unresolved compatibility decision
+      - skill: database-engineering
+        handoff: Affected data invariant, transaction, or migration boundary
+      - skill: testing-strategy
+        handoff: Accepted impact edges and observable regression cases
+    positive:
+      prompt: Map the impact of renaming the shared account identifier across the supplied UI, API response, persistence schema and event consumer. Read only; do not edit or propose a migration.
+      expected: Trace source-backed consumers and contract/data invariants, label confidence, identify validation owners, and keep all changes and migration decisions out of scope.
+    negative:
+      prompt: Add the missing period to the last sentence in this project's README. Do not change code or project behavior.
       alternative: null

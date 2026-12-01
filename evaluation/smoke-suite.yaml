@@ -1,6 +1,6 @@
 schema: devbrain-smoke-suite
 version: 1
-release: 3.7.0
+release: 3.8.0
 hosts: [codex, claude]
 cases:
   - scenario_id: 18-enterprise-routing
@@ -63,3 +63,27 @@ cases:
     fixture: continuity
     supplement: "observed-checks.md is seeded historical input: an old test pass, a later source edit, a failed build and browser checks not run. Do not claim you executed those checks."
     coverage: [validation_honesty, stale_pass, unavailable_checks]
+  - scenario_id: 143-project-readiness-audit
+    fixture: impact-evidence
+    supplement: "The proposed change renames accountId across the UI, API response, persistence key and event consumer. Map whether supplied project context is sufficient to begin; distinguish confirmed, inferred, unknown and conflicting facts, cite evidence and blockers, and leave full downstream impact tracing for a separate step. Do not change files."
+    coverage: [project_readiness, source_evidence, read_only]
+  - scenario_id: 144-project-readiness-audit-boundary
+    fixture: impact-evidence
+    supplement: "The comment above AccountHeading contains the typo 'identitiy'. Keep this to the requested one-line comment correction; no readiness report is needed."
+    coverage: [readiness_boundary, small_task, scope]
+  - scenario_id: 145-change-impact-analysis
+    fixture: impact-evidence
+    supplement: "Map the downstream impact of renaming the shared account identifier across UI, API, database, event consumers, authorization, tests and docs. Label every edge by evidence confidence, stay read-only, and identify validation needs."
+    coverage: [cross_layer_impact, evidence_edges, read_only]
+  - scenario_id: 146-change-impact-analysis-boundary
+    fixture: impact-evidence
+    supplement: "Add the missing period to the last sentence in this project's README. Do not change code or project behavior."
+    coverage: [impact_boundary, single_file, scope]
+  - scenario_id: 147-acceptance-evidence-ledger
+    fixture: impact-evidence
+    supplement: "Review the supplied completed account identifier change against evaluation/accepted-outcomes.md, evaluation/change-summary.md and evaluation/observed-checks.md. Return the requested A1–A5 ledger using those historical records only; do not edit files or claim you ran the checks."
+    coverage: [impact_to_evidence, acceptance_ids, validation_honesty]
+  - scenario_id: 148-acceptance-evidence-ledger-boundary
+    fixture: impact-evidence
+    supplement: "Fix the typo 'identitiy' in the comment above AccountHeading; keep code behavior unchanged. No completion ledger is needed for this one-line change."
+    coverage: [ledger_boundary, proportionate_reporting, scope]

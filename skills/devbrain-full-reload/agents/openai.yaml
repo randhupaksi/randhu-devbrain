@@ -1,0 +1,6 @@
+interface:
+  display_name: "DevBrain Full Reload"
+  short_description: "Read and report full DevBrain source coverage"
+  default_prompt: "Use $devbrain-full-reload to read DevBrain's full current source corpus and report coverage."
+policy:
+  allow_implicit_invocation: true

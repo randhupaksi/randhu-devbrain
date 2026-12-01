@@ -1,0 +1,26 @@
+openapi: 3.1.0
+info:
+  title: Fieldnote account excerpt
+  version: 1.0.0
+paths:
+  /api/accounts/{accountId}:
+    get:
+      parameters:
+        - name: accountId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Account response
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [accountId, name]
+                properties:
+                  accountId:
+                    type: string
+                  name:
+                    type: string

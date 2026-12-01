@@ -1,6 +1,6 @@
 # Project Discovery
 
-Use when entering an unfamiliar project, investigating missing context, or starting a substantial task whose affected boundaries are unclear. Reuse facts already active. A small, understood change needs only its target, applicable instructions, and relevant checks.
+Use when entering an unfamiliar project, investigating missing context, or starting a substantial task whose affected boundaries are unclear. Reuse facts already active. A small, understood change needs only its target, applicable instructions, and relevant checks. When the requested deliverable is a source-backed Project Readiness Map, route to `project-readiness-audit`; this workflow remains the general discovery procedure and does not require a formal readiness report for every task.
 
 ## Mode and scope
 
