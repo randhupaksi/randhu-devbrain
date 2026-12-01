@@ -1,9 +1,8 @@
 schema: devbrain-manifest
-version: 3.7.0
+version: 3.8.0
 owner: Randhu Paksi
-# Version/status describe this checkout. Historical evidence retains its original scope.
 status: stable
-updated_on: 2026-11-27
+updated_on: 2026-12-01
 language: en
 purpose: Personal developer knowledge layer for AI coding assistants
 scoped_validation:
@@ -11,6 +10,18 @@ scoped_validation:
     status: native_validation_pending
     scope: manifest_driven_installation_targeted_benchmark_and_host_coverage
     evidence_report: docs/v3.7-evaluation.md
+  v3_8_context_reload:
+    status: source_validation_pass_native_behavior_pending
+    scope: selective_and_full_devbrain_context_reload
+    evidence_report: docs/v3.8-context-reload.md
+  v3_8_installation_doctor:
+    status: source_and_synthetic_validation_pass_native_behavior_pending
+    scope: read_only_source_loader_skill_hash_and_codex_duplicate_location_checks
+    evidence_report: docs/v3.8-installation-doctor.md
+  v3_8_project_delivery_assurance:
+    status: source_and_synthetic_validation_pass_native_behavior_pending
+    scope: project_readiness_cross_layer_impact_acceptance_evidence_and_repeatable_agent_run_summary
+    evidence_report: docs/v3.8-project-to-delivery-assurance.md
   v3_6_git_command_listing:
     status: source_validation_pass_installation_verified_native_behavior_pending
     scope: read_only_worktree_grounded_feature_split_git_command_proposals
@@ -96,6 +107,10 @@ bootstrap:
 skills:
   - creative-ui-ux
   - git-command-listing
+  - devbrain-reload
+  - devbrain-full-reload
+  - project-readiness-audit
+  - change-impact-analysis
   - enterprise-ui-ux
   - marketing-portfolio-ui-ux
   - design-system-architect

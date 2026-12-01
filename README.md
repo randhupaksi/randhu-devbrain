@@ -1,41 +1,43 @@
-# DevBrain 3.5
+# DevBrain
 
-DevBrain 3.7.0 is Randhu's portable developer knowledge layer for Codex and Claude Code. It gives an agent project-independent engineering principles, safety boundaries, task workflows, and focused specialist skills. The host model still performs the reasoning and coding. DevBrain supplies context and a routing structure for that work.
+## A practical instruction and skill system for Codex and Claude Code
 
-The package contains 40 portable skills and 139 task behavior contracts. Version 3.7 adds per-host skill coverage, a focused benchmark and manifest-driven installation. Version 3.6 adds a dedicated Git Command Listing skill for worktree-grounded command proposals split by feature or logical change. Version 3.5 added Creative UI/UX: a cross-surface method for distinctive visual direction and expressive interaction that applies to dashboards as well as public-facing pages. Enterprise UI/UX and Marketing & Portfolio UI/UX continue to own their task and narrative outcomes. See the [skill-system guide](docs/skill-system.md) for current skill ownership and evidence.
+DevBrain gives Codex and Claude Code a portable set of engineering instructions and specialist skills. It helps an agent find the project rules and DevBrain guidance that fit the requested task. The host model still performs the reasoning and coding; DevBrain supplies context and routing, not a new model or service.
 
-## Start here
+Use DevBrain to carry reusable working principles across repositories while each project keeps its own stack, product rules, API contracts, visual identity, and verification commands. The agent starts with a small shared baseline, then reads deeper guidance when the task calls for it; it does not need every skill for every request.
 
-At the start of a coding session, read the [session baseline](runtime/session-baseline.md) once. Read the active project's `AGENTS.md` or `CLAUDE.md` for its stack, product behavior, visual identity, APIs, business rules, permissions, deployment, and validation commands. Use the [task map](runtime/task-map.md) to select only the DevBrain modules relevant to the requested outcome. Reload the baseline after material context loss, a DevBrain or repository update, or when the active rules are uncertain.
+### What it helps with
 
-For a mixed request, start with the result the user needs and select one primary owner. Add another skill only when it has a distinct artifact or decision to produce. The [skill catalog](skills/catalog.yaml) records each specialist's inputs, outputs, and conditional handoffs. These handoffs guide responsibility; they do not create a mandatory pipeline or expand authorization.
+The skill set covers frontend and UI/UX, backend and APIs, data and security, architecture, testing, performance, operations, documentation, and product copy. The [skill catalog](skills/catalog.yaml) explains each skill's purpose and when another specialist may help.
 
-To connect Codex and/or Claude Code to this checkout, preview and then run the installer from PowerShell:
+### What a typical task looks like
 
-```powershell
-.\install\install-bootstrap.ps1 -WhatIf
-.\install\install-bootstrap.ps1
-```
+1. Codex or Claude Code reads the session baseline and any applicable project instructions.
+2. DevBrain's task map points to relevant principles or a workflow; a specialist skill is selected when it adds guidance for the requested outcome.
+3. The agent completes the task and checks it against the project's contracts and verification steps when available.
 
-Use `install/update-bootstrap.ps1` to update an existing installation. Review [installation and recovery](install/README.md) before applying changes. Repository maintenance does not install to a real host profile.
+DevBrain keeps the scope proportional: a small task may need only the baseline, while a form feature can call for project UI conventions and focused validation guidance. A cross-domain task can use multiple specialists when their outputs connect. See [how DevBrain works](docs/architecture.md) for the loading model and source boundaries.
 
-## How DevBrain works
+## Try DevBrain
 
-DevBrain uses progressive context. The baseline carries global precedence, collaboration, safety, autonomy, and communication rules. The task map routes to core principles, safety analysis, or a workflow. A selected skill provides specialist guidance, and its references are opened only when the task needs them. Project instructions remain the source of project-specific facts.
+From PowerShell at the repository root, preview and then apply the user-level integration. The default target is both Codex and Claude Code. Use the `-Tool Codex` or `-Tool Claude` option to choose one host.
 
-```text
-Host loader → session baseline + project instructions
-                        ↓
-                 task map and outcome
-                        ↓
-            relevant core, safety, workflow
-                        ↓
-        one skill, optional references or handoff
-                        ↓
-             implementation and evidence
-```
+~~~powershell
+# Preview the changes; -WhatIf does not create folders or backups
+.\install\install-bootstrap.ps1 -Tool Both -WhatIf
 
-This is a decision model, not a requirement to read every module in sequence. A routine task may need only the baseline and project instructions. A high-impact or cross-domain task may need additional owners and evidence. See [architecture](docs/architecture.md) for lifecycle, ownership, and host boundaries.
+# Apply after reviewing the preview
+.\install\install-bootstrap.ps1 -Tool Both
+
+# Check source-to-profile file integrity without changing anything
+.\install\verify-installation.ps1 -Tool Both
+~~~
+
+For an existing installation, use the [update and recovery guide](install/README.md#update-an-existing-installation) instead of running the first-time installer again. The read-only [DevBrain Doctor](install/README.md#verify-an-installation) checks managed files against this checkout. After installing or updating, start a fresh host session; file integrity does not prove that a running host discovered the loader or followed its instructions.
+
+## Current package status
+
+This checkout is **DevBrain 3.8.0**, a stable source package. Repository, skill-system, installer, Doctor, and repeatability-tool checks pass for their documented scopes. Native Codex/Claude behavior for the new project-to-delivery guidance, reload flows, and live host discovery remains pending, so stable describes the maintained source/package contracts rather than universal host parity. See the [3.8 release evidence](docs/v3.8-project-to-delivery-assurance.md), the [installation Doctor report](docs/v3.8-installation-doctor.md), and the [dated evaluation index](docs/README.md#dated-release-evidence) for scope and limits.
 
 ## How the repository is organized
 
@@ -46,41 +48,33 @@ This is a decision model, not a requirement to read every module in sequence. A 
 | `safety/` | Cross-cutting safeguards and deeper risk analysis |
 | `workflows/` | Task procedures, handoffs, debugging, project context, and delivery |
 | `prompts/` | Short commands with intent, mode, and routing |
-| `skills/` | 40 portable specialists selected by outcome |
+| `skills/` | 44 portable specialists selected by outcome |
 | `adapters/` and `install/` | Codex/Claude loader templates and explicit installer/updater |
 | `project-templates/` | Optional project context documents with clear ownership |
 | `evaluation/` | Behavior contracts, package checks, and maintenance-only evaluation tools |
 | `docs/` | Current usage guides, architecture, release evidence, and history |
 
-The skill system is organized around ownership and handoffs. The [skill catalog](skills/catalog.yaml) defines inputs, outputs, and conditional collaborators; the [skill-system guide](docs/skill-system.md) explains routing, portability, and how to extend the package. Skills are self-contained for installation, and DevBrain does not require a third-party skill package or humanizer service.
+The [skill catalog](skills/catalog.yaml) defines inputs, outputs, and conditional collaborators. Skills are self-contained for installation; DevBrain does not require a third-party skill package or humanizer service.
 
 ## Project context and scope
 
-DevBrain stores reusable methods and engineering judgment. The active repository stores its own technology versions, product rules, API contracts, visual identity, data permissions, file ownership, and verification commands. Optional files under `project-templates/` help organize that context when the project needs them. They are examples to adapt, not required files or global DevBrain rules.
+DevBrain stores reusable methods and engineering judgment. The active repository stores its own technology versions, product rules, API contracts, visual identity, data permissions, file ownership, and verification commands. Optional files under `project-templates/` help organize that context when a project needs them; they are examples to adapt, not files every repository must adopt.
 
-The latest user instruction controls the task after platform and safety requirements. DevBrain does not authorize a deployment, a data migration, a host installation, or an external side effect by itself. The agent checks the requested scope and applicable project instructions before acting.
+The latest user instruction controls the task after platform and safety requirements. DevBrain does not authorize a deployment, data migration, host installation, or other external side effect by itself. The agent checks the requested scope and applicable project instructions before acting.
 
 ## Quality and evidence
 
-DevBrain separates package checks from observed model behavior. Repository validation checks source structure and links. Skill tests check catalog, routing, and packaging contracts. Simulated installer tests check target layout and preservation. Scenario files define behavioral cases. Native comparisons require fresh Codex or Claude sessions with matched prompts and recorded evidence. Passing a structural check does not establish that a host loaded the files or that every model response follows them.
+DevBrain separates package checks from observed model behavior. Repository validation checks source structure and links; skill tests check catalog, routing, and packaging contracts; simulated installer tests check target layout and preservation. Scenario files define behavior to evaluate. Passing a structural check does not prove that a host loaded the files or that every model response follows them.
 
-See the [3.7 evaluation guide](docs/v3.7-evaluation.md) for skill coverage and the six-case comparison. The full benchmark contains 22 cases.
+Native comparisons require fresh Codex or Claude sessions, matched prompts, and recorded evidence. The current candidate's host-specific behavior is described only where it has actually been observed; package validation is not a general model-quality claim. The full benchmark contains 22 cases, with a focused six-case comparison documented in the [3.7 evaluation guide](docs/v3.7-evaluation.md).
 
-## Current guidance and evidence
+## Where to go next
 
-- [Documentation index](docs/README.md): current guides and clearly identified historical records.
-- [3.5 Creative UI/UX guide](docs/v3.5-creative-ui-ux.md)
-- [Architecture](docs/architecture.md) and [module ownership](docs/module-ownership.md): canonical sources and boundaries.
-- [3.4 agent engineering guide](docs/v3.4-agent-engineering.md)
-- [3.3 production delivery guide](docs/v3.3-production-delivery.md)
-- [3.2 delivery guide](docs/v3.2-delivery.md): new capabilities, benchmark method, and validation limits.
-- [Evaluation procedure](evaluation/README.md): package validation and optional behavior evaluation.
-- [Changelog](CHANGELOG.md): dated release history.
+- [First-time setup, update, and recovery](install/README.md)
+- [Documentation index](docs/README.md): choose a topic or find dated release evidence.
+- [Architecture](docs/architecture.md) and [module ownership](docs/module-ownership.md): understand loading and canonical sources.
+- [Skill system](docs/skill-system.md) and [skill catalog](skills/catalog.yaml): find or extend a specialist.
+- [DevBrain Reload](skills/devbrain-reload/SKILL.md) and [DevBrain Full Reload](skills/devbrain-full-reload/SKILL.md): recover selectively or explicitly inspect the complete DevBrain source.
+- [Changelog](CHANGELOG.md): review dated release history.
 
-Older release reports preserve the scope and results observed at their original dates. They are historical evidence, not current setup instructions or proof of present-day host behavior. Native Codex/Claude behavior must be evaluated separately; structural checks cannot establish universal model quality or host parity.
-
-## Operating boundaries
-
-The latest user instruction takes precedence over DevBrain preferences after platform and safety requirements. Low-risk work proceeds directly; medium-risk work proceeds after impact analysis; specific confirmation is needed only at an unapproved high-risk boundary. Improve the requested outcome without inventing product requirements or contracts. Git command listings are text only; they do not authorize Git operations.
-
-Markdown and YAML are the maintained operational source of truth. No source DOCX or optional product-guide DOCX is maintained in this release. The historical DOCX records remain available only in earlier Git history.
+Older release reports preserve the scope and evidence from their original dates. They are not current setup instructions or proof of behavior in a later host version.

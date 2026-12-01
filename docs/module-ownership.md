@@ -1,6 +1,6 @@
 # DevBrain Module Ownership
 
-This map describes the maintained DevBrain 3.7 sources. Markdown and YAML define current behavior; no DOCX is needed to interpret or update the system.
+This map describes stable source package DevBrain 3.8.0. Markdown and YAML define current behavior; no DOCX is needed to interpret or update the system. Native behavior for the new project-to-delivery guidance, reload flows, and live host discovery remains pending, as recorded in the scoped release evidence.
 
 | Concern | Current owner |
 |---|---|
@@ -16,6 +16,12 @@ This map describes the maintained DevBrain 3.7 sources. Markdown and YAML define
 | Hosted runtime and production readiness | `cloud-infrastructure-engineering`, `reliability-engineering`, and `workflows/production-readiness-review.md` |
 | MCP tool contracts and agent comparisons | `mcp-server-engineering` and `agent-evaluation-engineering` |
 | Feature-grouped, text-only Git command proposals | `skills/git-command-listing/SKILL.md`; `safety/policy.md` retains mutation authorization |
+| Selective DevBrain context reload | `skills/devbrain-reload/SKILL.md`; `runtime/session-baseline.md` remains the normal entrypoint |
+| Explicit full DevBrain source reload | `skills/devbrain-full-reload/SKILL.md`; reports actual coverage and exclusions |
+| Read-only project context readiness | `skills/project-readiness-audit/SKILL.md`; source-backed facts, gaps, and task blockers |
+| Read-only cross-layer change impact | `skills/change-impact-analysis/SKILL.md`; evidence-linked consumers, contracts, and validation needs |
+| Substantial change acceptance and evidence | `workflows/impact-to-evidence.md`; stable outcome IDs with observed result states |
+| Repeated agent-run consistency and comparison | `evaluation/repeatability-contract.yaml`; `evaluation/repeatability.cjs` summarizes human-reviewed runs |
 | Third-party software trust decisions | `safety/software-supply-chain.md` |
 | Product context and project facts | Project `AGENTS.md`/`CLAUDE.md`; optional files under `project-templates/` |
 | Prompt shortcuts and routing | `prompts/commands.yaml`; `runtime/task-map.md` |
@@ -35,7 +41,7 @@ This is an ownership map, not a required chain of files. A focused task usually 
 
 ## Current package facts
 
-The manifest owns the package version and 40-skill inventory in v3.7.0. The suite has 139 task contracts and 22 benchmark cases, six of which form the focused 3.7 comparison. See the [3.7 evaluation guide](v3.7-evaluation.md) for the reference revision and evidence status.
+The manifest owns the stable v3.8.0 package version and 44-skill inventory. The suite has 148 task contracts and 22 benchmark cases, six of which form the focused 3.7 comparison. See the [3.8 release evidence](v3.8-project-to-delivery-assurance.md) for new capability limits and the [3.7 evaluation guide](v3.7-evaluation.md) for historical benchmark evidence.
 
 ## Relationship model
 

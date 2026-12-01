@@ -1,6 +1,6 @@
 # Adapters
 
-Adapters connect AI-agnostic context to each tool's instruction discovery. Both use the same baseline, task routing, and Markdown skills; loader/discovery locations differ.
+New to DevBrain? Start with the [installation guide](../install/README.md). These adapter notes explain where each host reads guidance and how to check its integration. Codex and Claude Code share the same baseline, task routing, and Markdown skills, but their loader and discovery paths differ.
 
 Codex and Claude templates are intentionally identical. The installer reads the template directly, injects the local root, and changes only the managed block. Adapter policy never overrides the active user prompt or project instructions.
 

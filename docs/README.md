@@ -1,8 +1,16 @@
 # DevBrain Documentation
 
-DevBrain 3.7.0 contains 40 portable skills and 139 task behavior contracts. Markdown and YAML are the maintained operational sources. This index routes users and maintainers to the current owner for each question and keeps dated evidence attached to the release that produced it.
+DevBrain 3.8.0 is the current stable source package. It contains 44 portable skills and 148 task behavior contracts; Markdown and YAML are the maintained operational sources. Native validation for new 3.8 behaviors and live host discovery remains pending. This page is a guide to the current source owners and dated release evidence.
 
-## Choose a starting point
+## New to DevBrain?
+
+1. Read the [repository overview](../README.md) to understand what DevBrain does and how an agent uses it.
+2. Follow [first-time installation](../install/README.md#first-time-installation) to preview and connect Codex, Claude Code, or both.
+3. Start a fresh host session, check which instruction sources it loaded, and try a normal task. Use project instructions for repository-specific facts when they are available.
+
+The installer can confirm file placement and integrity; it cannot prove native host discovery or model behavior. The installation and adapter guides explain how to check those separately.
+
+## Find a guide by task
 
 | Need | Start here |
 |---|---|
@@ -10,6 +18,8 @@ DevBrain 3.7.0 contains 40 portable skills and 139 task behavior contracts. Mark
 | Understand loading, host integration, or source ownership | [Architecture](architecture.md), [module ownership](module-ownership.md) |
 | Select or add a specialist skill | [Skill system](skill-system.md), [task map](../runtime/task-map.md), [skill catalog](../skills/catalog.yaml) |
 | Prepare a feature-split Git command list | [Git Command Listing skill](../skills/git-command-listing/SKILL.md), [Git safety policy](../safety/policy.md) |
+| Quickly reload only relevant DevBrain context | [DevBrain Reload skill](../skills/devbrain-reload/SKILL.md) |
+| Explicitly load all current DevBrain source material | [DevBrain Full Reload skill](../skills/devbrain-full-reload/SKILL.md), [3.8 reload guide](v3.8-context-reload.md) |
 | Connect Codex or Claude Code to this checkout | [Installation, update, and recovery](../install/README.md) |
 | Start a full-stack project from a brief | [3.2 delivery guide](v3.2-delivery.md), [greenfield workflow](../workflows/greenfield-fullstack-delivery.md) |
 | Review hosted runtime or service recovery | [3.3 production delivery guide](v3.3-production-delivery.md) |
@@ -27,6 +37,7 @@ DevBrain 3.7.0 contains 40 portable skills and 139 task behavior contracts. Mark
 | Question | Canonical source |
 |---|---|
 | What is globally loaded and when should it reload? | `runtime/session-baseline.md` |
+| How do selective and full DevBrain reloads differ? | `skills/devbrain-reload/SKILL.md` and `skills/devbrain-full-reload/SKILL.md` |
 | Which guidance should a task load? | `runtime/task-map.md` and `runtime/skill-selection.md` |
 | What does each skill own and hand off? | `skills/catalog.yaml` |
 | Which skill folders are packaged? | `devbrain.yaml` and the installer source |
@@ -40,11 +51,12 @@ The documentation describes operational sources. It does not replace them. When 
 
 Release records preserve their original dates, package scope, and evidence. Their validation counts are specific to those revisions and environments. Earlier reports are not current command references or proof of behavior in a later host version.
 
+- **3.8.0 (stable source package):** [Context reload](v3.8-context-reload.md), [read-only installation Doctor](v3.8-installation-doctor.md), and [project-to-delivery assurance](v3.8-project-to-delivery-assurance.md), with package/synthetic evidence and remaining native-host validation limits.
 - **3.7:** [Skill coverage, matched comparison, and installation evidence](v3.7-evaluation.md).
 - **3.6:** [Git command listing skill](../skills/git-command-listing/SKILL.md) and its source/package evidence in the [skill-system guide](skill-system.md). Native Codex/Claude behavior validation remains pending.
 - **3.5:** [Creative UI/UX guidance](v3.5-creative-ui-ux.md). Native Codex/Claude behavior validation remains pending.
 - **3.4:** [Agent engineering and comparison evidence](v3.4-agent-engineering.md).
-- **3.3:** [Production delivery and package evidence](v3.3-production-delivery.md). Inputs for 204 matched slots are prepared; native Codex and Claude results remain `NOT_RUN`.
+- **3.3:** [Production delivery and package evidence](v3.3-production-delivery.md). Inputs for 204 matched slots are prepared; native Codex and Claude results remain **NOT_RUN**.
 - **3.2:** [Delivery and benchmark plan](v3.2-delivery.md). The 3.2 native comparison remains pending in its original release record.
 - **3.1:** [Reliability and benchmark evidence](v3.1-reliability.md).
 - **3.0:** [Skill-system expansion and observed evidence](skill-system.md).

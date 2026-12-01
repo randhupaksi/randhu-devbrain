@@ -1,6 +1,6 @@
 # DevBrain Skill System
 
-DevBrain 3.7.0 contains 40 source skills. The first 30 skills shipped as the stable v3.0 package on 2026-11-12; v3.2 added four specialists and a greenfield workflow. v3.3 added two production operations specialists. v3.4 added MCP server and agent evaluation engineering. v3.5 added cross-surface Creative UI/UX direction, including expressive product and dashboard work, and deepened marketing and portfolio guidance for connected public-page experiences. v3.6 adds a dedicated Git Command Listing skill for feature-grouped, worktree-grounded, text-only staging/commit/push proposals. The previous Git listing workflow now serves as a compatibility route to that portable skill. This guide explains current ownership and collaboration, followed by dated evidence from earlier expansions. DevBrain is a portable instruction system for the host model, not additional training. No third-party skill package or service is required. New operational guidance can improve the decisions and checks an agent makes, but package validation does not establish a general quality gain.
+The stable DevBrain 3.8.0 source package contains 44 source skills. DevBrain is a portable instruction system for the host model, not additional training, and it requires no third-party skill package or service. Skills give task-specific guidance while task routing helps keep unrelated instructions out of an ordinary session. This guide explains current ownership, selection, packaging, and evidence; the [changelog](../CHANGELOG.md) keeps the release-by-release history.
 
 ## Ownership and collaboration
 
@@ -19,6 +19,8 @@ The [catalog](../skills/catalog.yaml) is the maintenance owner of each skill's r
 | Hosted runtime and reliability | cloud-infrastructure-engineering, reliability-engineering |
 | Toolchain and local readiness | dependency-upgrades, developer-environment |
 | Git workflow | git-command-listing |
+| Context lifecycle | devbrain-reload, devbrain-full-reload |
+| Project understanding and change evidence | project-readiness-audit, change-impact-analysis |
 
 Choose the owner by the requested result. For a backend use case, an accepted contract and database invariants are inputs to implementation. A distinct contract-design decision can go to api-contracts; a schema change can go to database-engineering. A durable post-commit event can then become the worker's input. These are responsibility boundaries, not a mandatory sequence or permission to expand the task.
 
@@ -26,7 +28,7 @@ For a slow dashboard, frontend-performance first locates the dominant cost. A su
 
 ## How skill selection works
 
-Skill discovery begins with its short name and description. The agent identifies the requested deliverable, consults the matching task-map route, and reads the primary skill when it adds task-specific decisions. It loads references only when they answer an active question. This keeps a 40-skill package usable without adding all 40 instructions to every session.
+Skill discovery begins with its short name and description. The agent identifies the requested deliverable, consults the matching task-map route, and reads the primary skill when it adds task-specific decisions. It loads references only when they answer an active question. This keeps a 44-skill package usable without adding all 44 instructions to every session. The reload skills have separate activation boundaries: `devbrain-reload` stays selective, while `devbrain-full-reload` reads all current DevBrain source material only on explicit request.
 
 For genuinely mixed work, the catalog's collaborator entry names the artifact to hand off. A useful handoff includes accepted facts, relevant source locations, constraints that must survive, open decisions, the artifact produced, and verification actually performed. The receiving skill owns its distinct result. Skill names do not grant permission, trigger external operations, or require a fixed sequence.
 
@@ -38,7 +40,7 @@ For genuinely mixed work, the catalog's collaborator entry names the artifact to
 | Review a proposed hosted database rename | `cloud-infrastructure-engineering` | A user-journey target or recovery objective also needs to be defined |
 | Assess a candidate external CLI | `technical-research` with the supply chain guide | A selected package then needs a compatibility transition |
 
-The [skill selection guide](../runtime/skill-selection.md) and [catalog](../skills/catalog.yaml) are the detailed routing owners. This table gives orientation examples and does not override project evidence.
+The [skill selection guide](../runtime/skill-selection.md) and [catalog](../skills/catalog.yaml) are the detailed routing owners. This table gives orientation examples and does not override project evidence. Context recovery has two distinct owners: ordinary reload is selective, while full-source reload requires explicit user wording. Neither restores prior chat history. See the [3.8 reload guide](v3.8-context-reload.md).
 
 ## Strengthening the original nine
 
@@ -50,7 +52,7 @@ Project instructions and active user intent still determine the stack, product s
 
 ## Packaging and evaluation
 
-The installer reads its 40 managed skill IDs directly from the manifest. Simulated-home installer checks cover source/Codex/Claude payload parity, updates, idempotency, and preservation of user instructions. Repository changes do not install into real host profiles unless the user explicitly requests installation. The release status does not convert scenario contracts into observed model behavior; the evidence below remains bounded by its recorded fixtures and runs.
+The installer reads its 42 managed skill IDs directly from the manifest. Simulated-home installer checks cover source/Codex/Claude payload parity, updates, idempotency, and preservation of user instructions. Repository changes do not install into real host profiles unless the user explicitly requests installation. The release status does not convert scenario contracts into observed model behavior; the evidence below remains bounded by its recorded fixtures and runs.
 
 ### Add or change a skill
 

@@ -66,13 +66,13 @@ Markdown and YAML are the current operational source of truth. Duplicated safety
 
 ## Portability and host integration
 
-Skills are self-contained so their installed copies do not depend on repository-relative links. Codex and Claude Code use separate loader templates with the same operating guidance. The loader points to the checkout's baseline and task map; the installer copies the 36 catalogued skill folders to the selected host profile.
+Skills are self-contained so their installed copies do not depend on repository-relative links. Codex and Claude Code use separate loader templates with the same operating guidance. The loader points to the checkout's baseline and task map; the installer reads the managed skill inventory from devbrain.yaml and copies those skill folders to the selected host profile.
 
 The installer uses preflight, staging, integrity checks, backups, and managed text blocks to reduce partial updates and preserve personal instructions. It runs only when explicitly requested. Simulated-home checks validate target layout and preservation; they do not prove native host discovery or model behavior.
 
 `runtime/full-context.md` and `runtime/core-compact.md` remain compatibility entry points for older loaders. There is no generated monolithic prompt to rebuild, no model binding, and no background runtime, database, or product CLI. Validators and benchmark tools are manual maintenance utilities.
 
-The `v2` labels in the compatibility entrypoint and session baseline describe the retained loader/context format. The repository package version is maintained separately in `devbrain.yaml` and is currently 3.4.0. Keep compatibility filenames stable unless a concrete loader migration requires a change.
+The v2 labels in the compatibility entrypoint and session baseline describe the retained loader/context format, not the package release. The manifest devbrain.yaml owns the package version and managed skill inventory. This checkout is the stable 3.8.0 source package; its changelog and dated reports record release scope and evidence. Native behavior remains pending for new 3.8 project-to-delivery guidance, reload flows, and live host discovery.
 
 ## Change propagation
 

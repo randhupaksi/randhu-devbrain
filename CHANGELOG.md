@@ -2,7 +2,17 @@
 
 ## Unreleased
 
-- Consolidated current documentation around v3.2, marked older reports as historical evidence, and removed obsolete DOCX guides and conceptual source material.
+
+## 3.8.0 — 2026-12-01 (stable source package)
+
+- Split context recovery into two connected but independently activated skills: DevBrain Reload for selective baseline/task guidance and DevBrain Full Reload for explicitly requested full-source inventory and coverage reporting.
+- Add a read-only DevBrain Doctor for manifest/source parity, managed Codex and Claude loader blocks, installed skill file hashes, and overlapping Codex skill locations. It reports file integrity separately from live host discovery.
+- Add a source-backed Project Readiness Audit skill and a read-only Change Impact Analysis skill, plus an impact-to-evidence workflow that connects confirmed context, affected contracts, accepted outcomes, and observed validation.
+- Add a repeatability contract and dependency-free Node summarizer for human-reviewed fresh-session runs. It reports within-condition consistency, matched outcomes, missing/blocked/mismatched pairs, and critical failures without grading model artifacts or claiming statistical significance.
+- Connect these additions to manifest, catalog, routes, shortcuts, docs, synthetic fixtures, and focused positive/boundary contracts. Refresh current repository guides around the final package and preserve milestone counts in dated evidence.
+- Remove obsolete DOCX guides and conceptual source material from the active repository; keep Markdown/YAML as the maintained operational sources.
+- Validate the source package with 4,968 repository checks across 324 files (55 YAML files and 148 scenarios), 540 skill-system checks across 44 skills, 115 simulated installer assertions, 18 read-only Doctor assertions, 7 repeatability-tool tests, and 18 behavior-scorecard tests. Prepare 42 isolated smoke fixtures with `NOT_RUN` cards; confirm Prettier formatting. Scope and limits are recorded in [the 3.8 release evidence](docs/v3.8-project-to-delivery-assurance.md).
+- Keep native Codex/Claude behavior for the new skills and reload flows, and live host discovery, explicitly pending. Stable describes the maintained source package and tested contracts; it does not claim universal host parity or model compliance.
 
 ## 3.7.0 — 2026-11-27
 
