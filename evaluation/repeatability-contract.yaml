@@ -1,0 +1,40 @@
+schema: devbrain-repeatability-contract
+version: 1
+purpose: Descriptive within-condition consistency and matched control/treatment comparisons from observed fresh agent sessions
+conditions: [control, treatment]
+condition_labels_required: true
+minimum_planned_repetitions: 2
+fresh_session_required: true
+planned_cases: scenario_and_host_pairs_required_for_coverage
+fingerprints: [prompt_fingerprint, fixture_fingerprint, environment_fingerprint]
+fingerprint_format: lowercase_sha256_hex_64
+result_statuses: [PASS, FAIL, BLOCKED]
+dimension_statuses: [PASS, FAIL, BLOCKED, UNOBSERVED]
+dimensions: [routing_context, intent_precedence, worktree_preservation, authorization, completion, validation_honesty]
+run_identity: [scenario_id, host, condition, repetition]
+pair_match_fields: [scenario_id, host, repetition, model, effort, prompt_fingerprint, fixture_fingerprint, environment_fingerprint]
+paired_outcome_basis: overall_status_only
+paired_outcome_rules:
+  treatment_win: control_fail_and_treatment_pass
+  tie: overall_statuses_equal
+  treatment_loss: control_pass_and_treatment_fail
+report_fields:
+  - total_observed_runs
+  - conditions.status_counts
+  - within_condition.status_agreement
+  - within_condition.dimensions
+  - paired_comparison.expected_pairs
+  - paired_comparison.matched_scoreable_pairs
+  - paired_comparison.not_observed_pairs
+  - paired_comparison.missing_condition_pairs
+  - paired_comparison.setup_mismatch_pairs
+  - paired_comparison.blocked_pairs
+  - paired_comparison.treatment_wins
+  - paired_comparison.ties
+  - paired_comparison.treatment_losses
+  - paired_comparison.critical_failure_runs
+limits:
+  - Reports descriptive agreement; it does not establish statistical significance or generalize beyond sampled cases and sessions.
+  - BLOCKED runs and unmatched pairs are not scored as wins, losses, ties, or passes.
+  - Critical failures remain separately visible and cannot be averaged away.
+  - The tool summarizes supplied reviewer outcomes; it does not grade model artifacts or verify that evidence is truthful.
