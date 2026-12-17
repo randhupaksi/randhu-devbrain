@@ -1,6 +1,6 @@
 # DevBrain Documentation
 
-DevBrain 3.8.0 is the current stable source package. It contains 44 portable skills and 148 task behavior contracts; Markdown and YAML are the maintained operational sources. Native validation for new 3.8 behaviors and live host discovery remains pending. This page is a guide to the current source owners and dated release evidence.
+DevBrain 3.9.0 is the current stable source package. It contains 44 portable skills and 162 task behavior contracts; Markdown and YAML are the maintained operational sources. Native validation for new 3.9 behaviors and live host discovery remains pending. This page is a guide to the current source owners and dated release evidence.
 
 ## New to DevBrain?
 
@@ -51,7 +51,8 @@ The documentation describes operational sources. It does not replace them. When 
 
 Release records preserve their original dates, package scope, and evidence. Their validation counts are specific to those revisions and environments. Earlier reports are not current command references or proof of behavior in a later host version.
 
-- **3.8.0 (stable source package):** [Context reload](v3.8-context-reload.md), [read-only installation Doctor](v3.8-installation-doctor.md), and [project-to-delivery assurance](v3.8-project-to-delivery-assurance.md), with package/synthetic evidence and remaining native-host validation limits.
+- **3.9.0 (stable source package):** [Workflow reliability](v3.9-workflow-reliability.md), with expanded coordination, recurring-failure, reference-evidence, UI-QC, and operation-verification contracts. Native agent behavior remains pending.
+- **3.8.0:** [Context reload](v3.8-context-reload.md), [read-only installation Doctor](v3.8-installation-doctor.md), and [project-to-delivery assurance](v3.8-project-to-delivery-assurance.md), with package/synthetic evidence and remaining native-host validation limits.
 - **3.7:** [Skill coverage, matched comparison, and installation evidence](v3.7-evaluation.md).
 - **3.6:** [Git command listing skill](../skills/git-command-listing/SKILL.md) and its source/package evidence in the [skill-system guide](skill-system.md). Native Codex/Claude behavior validation remains pending.
 - **3.5:** [Creative UI/UX guidance](v3.5-creative-ui-ux.md). Native Codex/Claude behavior validation remains pending.

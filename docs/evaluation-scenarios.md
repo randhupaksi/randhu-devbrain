@@ -1,6 +1,6 @@
 # Behavior Scenario Overview
 
-The maintained suite lives in [evaluation/scenarios.yaml](../evaluation/scenarios.yaml). Its procedure, scoring rubric, prerequisites, and limitations are documented in the [evaluation guide](../evaluation/README.md). The current suite has 148 scenarios.
+The maintained suite lives in [evaluation/scenarios.yaml](../evaluation/scenarios.yaml). Its procedure, scoring rubric, prerequisites, and limitations are documented in the [evaluation guide](../evaluation/README.md). The current suite has 162 scenarios.
 
 ## What the suite covers
 
@@ -12,7 +12,7 @@ Cases 124–130 cover infrastructure and reliability routing, production readine
 
 Cases 131–134 cover MCP tool design and comparative agent evaluation. The boundary cases route a carrier webhook to external integrations and deterministic invoice rounding to testing strategy. Case 135 verifies that a single commit-message suggestion does not activate the broader Git listing skill; Git listing activation is also covered by cases 12 and 101.
 
-Cases 136 and 137 cover creative dashboard direction and a focused table interaction that preserves the existing direction. Cases 138 and 139 cover the connected public journey and its boundary with operational dashboard work. Cases 140–142 define selective reload, explicitly full DevBrain reload, and the boundary with lost conversation history. Cases 143–148 cover source-backed project readiness, evidence-labeled cross-layer impact, implementation-to-acceptance evidence, and proportional boundaries for small edits.
+Cases 136 and 137 cover creative dashboard direction and a focused table interaction that preserves the existing direction. Cases 138 and 139 cover the connected public journey and its boundary with operational dashboard work. Cases 140–142 define selective reload, explicitly full DevBrain reload, and the boundary with lost conversation history. Cases 143–148 cover source-backed project readiness, evidence-labeled cross-layer impact, implementation-to-acceptance evidence, and proportional boundaries for small edits. Cases 149–162 extend workflow reliability with side-question continuity and scoped cancellation, single-task routing boundaries, recurring CI failure diagnosis, reference evidence provenance, screenshot/source separation, repeated UI-QC reassessment, honest visual-check limits, shared-consumer regression checks, concurrent-repository continuity, import/export round trips, idempotent demo seeders, grounded provider-console guidance, and user-journey release evidence.
 
 The current manifest contains 44 skills. Older scenarios and release reports may use counts from their original snapshots; those historical counts are not the current package inventory.
 
@@ -20,4 +20,4 @@ The current manifest contains 44 skills. Older scenarios and release reports may
 
 Scenario definitions are behavior contracts, not observed model passes. Repository validators check structural consistency and selected regression conditions. Live Codex or Claude Code runs require actual host evidence and should be reported with the host, effective model when observable, mode, prompt, context, and limitations.
 
-The separate CLI host matrix covers loader discovery, instruction families, skill visibility, session modes, and host permissions. Matrix cases do not increase the 148 task-scenario count. A blocked prerequisite is not a successful model result. See the [3.1 reliability report](v3.1-reliability.md) for the benchmark comparison method and the [documentation index](README.md) for dated release records.
+The separate CLI host matrix covers loader discovery, instruction families, skill visibility, session modes, and host permissions. Matrix cases do not increase the 162 task-scenario count. A blocked prerequisite is not a successful model result. See the [3.1 reliability report](v3.1-reliability.md) for the benchmark comparison method and the [documentation index](README.md) for dated release records.

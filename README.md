@@ -37,7 +37,7 @@ For an existing installation, use the [update and recovery guide](install/README
 
 ## Current package status
 
-This checkout is **DevBrain 3.8.0**, a stable source package. Repository, skill-system, installer, Doctor, and repeatability-tool checks pass for their documented scopes. Native Codex/Claude behavior for the new project-to-delivery guidance, reload flows, and live host discovery remains pending, so stable describes the maintained source/package contracts rather than universal host parity. See the [3.8 release evidence](docs/v3.8-project-to-delivery-assurance.md), the [installation Doctor report](docs/v3.8-installation-doctor.md), and the [dated evaluation index](docs/README.md#dated-release-evidence) for scope and limits.
+This checkout is **DevBrain 3.9.0**, a stable source package. It sharpens multi-brief continuity, repeated-failure diagnosis, reference evidence, UI quality review, and operational verification. Repository, synthetic contract, and installer checks cover the source package; native Codex/Claude behavior for the new guidance remains pending. Stable describes the maintained source and tested contracts, not universal host parity or measured model-quality gains. See the [3.9 release evidence](docs/v3.9-workflow-reliability.md) and [dated evaluation index](docs/README.md#dated-release-evidence) for scope and limits.
 
 ## How the repository is organized
 

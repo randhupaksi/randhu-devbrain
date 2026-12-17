@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 3.9.0 — 2026-12-17 (stable source package; native behavior pending)
+
+- Add selectively routed multi-brief coordination for explicit order, side questions, scope-specific cancellation, and continuity across active work without automatic persistent task logs or background claims.
+- Strengthen recurring-failure diagnosis, optional evidence-based reference mapping, screenshot provenance and repeated UI-QC reassessment, shell-specific recovery, grounded provider-console guidance, and separation of release health checks from user-journey evidence.
+- Add 14 positive and boundary scenarios plus nine smoke cases for the new reliability behaviors. Keep the existing 44-skill inventory and 22-case benchmark unchanged.
+- Use read-only sandboxing for evidence-only Codex cases. A native reference-evidence sample was attempted on both hosts, but Codex process access and Claude read-trace limits leave both results BLOCKED; no model-quality gain is claimed.
+- Record source and synthetic validation separately from native Codex/Claude behavior. See the [3.9 release report](docs/v3.9-workflow-reliability.md) for scope, evidence, and limitations.
 
 ## 3.8.0 — 2026-12-01 (stable source package)
 

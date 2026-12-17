@@ -1,6 +1,6 @@
 # DevBrain Skill System
 
-The stable DevBrain 3.8.0 source package contains 44 source skills. DevBrain is a portable instruction system for the host model, not additional training, and it requires no third-party skill package or service. Skills give task-specific guidance while task routing helps keep unrelated instructions out of an ordinary session. This guide explains current ownership, selection, packaging, and evidence; the [changelog](../CHANGELOG.md) keeps the release-by-release history.
+The stable DevBrain 3.9.0 source package contains 44 source skills. DevBrain is a portable instruction system for the host model, not additional training, and it requires no third-party skill package or service. Skills give task-specific guidance while task routing helps keep unrelated instructions out of an ordinary session. This guide explains current ownership, selection, packaging, and evidence; the [changelog](../CHANGELOG.md) keeps the release-by-release history.
 
 ## Ownership and collaboration
 

@@ -1,6 +1,6 @@
 # DevBrain Module Ownership
 
-This map describes stable source package DevBrain 3.8.0. Markdown and YAML define current behavior; no DOCX is needed to interpret or update the system. Native behavior for the new project-to-delivery guidance, reload flows, and live host discovery remains pending, as recorded in the scoped release evidence.
+This map describes stable source package DevBrain 3.9.0. Markdown and YAML define current behavior; no DOCX is needed to interpret or update the system. Native behavior for the new workflow-reliability guidance and live host discovery remains pending, as recorded in the scoped release evidence.
 
 | Concern | Current owner |
 |---|---|
@@ -21,6 +21,7 @@ This map describes stable source package DevBrain 3.8.0. Markdown and YAML defin
 | Read-only project context readiness | `skills/project-readiness-audit/SKILL.md`; source-backed facts, gaps, and task blockers |
 | Read-only cross-layer change impact | `skills/change-impact-analysis/SKILL.md`; evidence-linked consumers, contracts, and validation needs |
 | Substantial change acceptance and evidence | `workflows/impact-to-evidence.md`; stable outcome IDs with observed result states |
+| Multiple ordered work items, side questions, and scope-specific cancellation | `workflows/multi-brief-coordination.md`; in-session queue only, with persistence by request |
 | Repeated agent-run consistency and comparison | `evaluation/repeatability-contract.yaml`; `evaluation/repeatability.cjs` summarizes human-reviewed runs |
 | Third-party software trust decisions | `safety/software-supply-chain.md` |
 | Product context and project facts | Project `AGENTS.md`/`CLAUDE.md`; optional files under `project-templates/` |
@@ -41,7 +42,7 @@ This is an ownership map, not a required chain of files. A focused task usually 
 
 ## Current package facts
 
-The manifest owns the stable v3.8.0 package version and 44-skill inventory. The suite has 148 task contracts and 22 benchmark cases, six of which form the focused 3.7 comparison. See the [3.8 release evidence](v3.8-project-to-delivery-assurance.md) for new capability limits and the [3.7 evaluation guide](v3.7-evaluation.md) for historical benchmark evidence.
+The manifest owns the stable v3.9.0 package version and 44-skill inventory. The suite has 162 task contracts and 22 benchmark cases, six of which form the focused 3.7 comparison. See the [3.9 release evidence](v3.9-workflow-reliability.md) for current capability limits and the [3.7 evaluation guide](v3.7-evaluation.md) for historical benchmark evidence.
 
 ## Relationship model
 
