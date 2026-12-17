@@ -13,6 +13,7 @@ Own reproducible pipeline artifacts, rollout readiness, and recovery plans. Star
 - Keep jobs reproducible and privileges minimal. Treat pull-request code and artifacts as untrusted; isolate secrets from untrusted jobs and verify how artifacts cross trust boundaries.
 - Key caches by meaningful dependency/tool inputs and avoid caching secrets or cross-tenant outputs. Separate reusable build artifacts from environment-specific secrets and configuration.
 - Map compatibility and deployment order across app, workers and schema. Plan rollout, health evidence, failure thresholds and recovery; rollback can be unsafe after an irreversible data change.
+- Distinguish artifact deployment, service health, and verification of the user's actual journey. A successful health check proves only that check. When a user must perform a provider-console step, verify the current screen or first-party instructions, name the approved target and source revision, and give a bounded action with an observable success signal. Stop and re-check if the screen differs. Never ask the user to paste a secret into chat.
 - Implement requested pipeline configuration and validate locally or in permitted fixtures. Running remote workflows, publishing artifacts, changing secrets, deploying or rolling back needs explicit authorization for that target and scope.
 
 ## Verify the outcome
