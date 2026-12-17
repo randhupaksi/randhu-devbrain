@@ -1,0 +1,13 @@
+:root {
+  --color-ink: #203049;
+  --color-accent: #236b67;
+  --color-surface: #ffffff;
+  --color-muted: #f1f4f5;
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --radius-card: 0.75rem;
+}
+
+body { color: var(--color-ink); background: var(--color-surface); }
+.filter-panel { padding: var(--space-2); background: var(--color-muted); }

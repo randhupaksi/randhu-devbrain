@@ -7,6 +7,7 @@
 - When distinctive art direction or expressive interaction is a central outcome, use Creative UI/UX for that visual work on any surface, including an operational dashboard. Keep the surface's real task, data, and workflow requirements with their owner.
 - For a new page, substantial redesign, or hierarchy critique, use `core/ui-design-intelligence.md` to rank the task content/actions and form a concise, evidence-based direction. A small UI fix does not need a separate design brief.
 - Discover the actual route/component, Project Visual DNA, theme/token source, styling conventions, UI library, shared primitives/patterns, responsive rules, relevant state/API dependencies, affected consumers, and screen precedents.
+- For screenshot-led work, distinguish the target to change, the reference area and property, the project's implementation source, and the behavior/data to preserve. Keep this interpretation concise and internal for a small, clear task; show it when a material ambiguity remains.
 - Decide whether reuse is enough, a small foundation extension is needed, a shared component is justified, or the work should remain feature-local.
 - Treat screenshots or subjective language as evidence, not permission to guess business behavior.
 
@@ -27,6 +28,8 @@ Explore composition and hierarchy creatively toward the outcome. Add relevant su
 Review user-facing strings with their actual states and actions. Keep terminology, product voice, localization variables, accessible labels, and consequences consistent. Natural copy must accurately describe what the implementation supports. Dedicated copy or voice work can select humanize; ordinary UI work uses the default language principles.
 
 ## Verify
+
+Match each reported symptom to a check that can observe it. Missing or clipped content needs the affected viewport and representative content; a control failure needs the interaction/state; a syntax failure needs a compile or type check. After a repeated QC correction, revisit the component, parent layout, state, and original interpretation before making another local style adjustment.
 
 Check relevant normal/loading/empty/error/disabled/permission-limited states; relevant desktop/tablet/mobile sizes; long or localized content where relevant; overflow; focus/keyboard; touch targets; contrast/readability; console errors; each new visual value's token compliance; and regressions in shared components. Treat screenshot and detector findings as evidence only for what they actually show.
 
