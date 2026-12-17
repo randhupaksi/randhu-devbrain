@@ -39,7 +39,8 @@ Paths are relative to the DevBrain root. Read only relevant rows, then only the 
 | New fullstack project from a brief, including plan-only delivery requests | `workflows/greenfield-fullstack-delivery.md` | Match the current deliverable; use product discovery when requirements remain open |
 | Explicit production readiness or operational release review | `workflows/production-readiness-review.md`; use linked project runtime context when relevant | Match a distinct deliverable if needed |
 | Third-party package, CLI, build plugin or skill trust assessment | `safety/software-supply-chain.md` | `technical-research` for an evidence-based comparison; `dependency-upgrades` for a chosen transition |
-| Complex task coordination | `workflows/standard-task.md` | Match the outcome |
+| Multiple ordered briefs, FIFO work, or corrections/cancellations across active tasks | `workflows/multi-brief-coordination.md`; use `workflows/session-continuity.md` for an explicit handoff or resume | Match the outcome |
+| Other nontrivial single-outcome implementation | `workflows/standard-task.md` | Match the outcome |
 
 Read skill references only when a specific decision requires them. Select a primary UI owner by outcome; creative direction may pair with marketing or enterprise when their narrative or operational requirements are a distinct part of the work. Do not load enterprise and marketing skills together for one surface unless both have separate deliverables. Design-system work owns visual/shared-UI contracts; architecture-refactor owns responsibility/data/dependency boundaries. Frontend performance, accessibility audit, and testing strategy are primary only when those outcomes are requested or a concrete blocker makes them material. Routine UI polish and validation do not load all three.
 
