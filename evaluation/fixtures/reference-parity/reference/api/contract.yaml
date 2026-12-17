@@ -1,0 +1,3 @@
+endpoint: POST /enrollments
+required: [applicantId, programId]
+response: [enrollmentId, status]

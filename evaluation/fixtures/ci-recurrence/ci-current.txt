@@ -1,0 +1,4 @@
+Run 191, attempt 1, Node 22.11, UTC, fake-clock fixture v2
+test retry-consumer / retries after a transient failure
+Expected attempt at t=2000 ms, observed at t=1000 ms.
+The failure signature and environment match run 184. The assertion tolerance is now 1000 ms and the test passes, but the configured two-second retry delay is still not honored.

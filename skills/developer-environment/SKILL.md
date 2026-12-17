@@ -10,6 +10,7 @@ Own reproducible local setup, service readiness and owned resource lifecycle. In
 ## Decisions and failure boundaries
 
 - Read setup scripts, runtime pins, lockfiles, container/compose definitions and documented startup before changing the environment. Distinguish host processes, container services and production endpoints; do not guess database ownership.
+- When a local command fails, record the active shell/runtime, resolved executable and observed error before changing machine policy or installing a replacement. Prefer a project-scoped, tool-supported recovery and verify it with the same task command.
 - Use sanitized example configuration and project-scoped settings. Do not copy real secrets, overwrite user configuration or turn a setup task into a machine-wide runtime/admin installation.
 - Resolve service DNS, host/container ports, bind addresses, volumes, healthchecks and readiness. Started/created containers are not necessarily ready; use a service-specific health/readiness contract before seeding or starting consumers.
 - Preserve data and resource ownership. Reuse a healthy existing service only if compatible and authorized; do not kill arbitrary port owners, prune volumes or run down -v to fix a conflict. Track processes/resources started by this task for targeted cleanup.

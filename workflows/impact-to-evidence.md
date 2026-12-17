@@ -6,6 +6,10 @@ Use this connected workflow for substantial changes with unclear project context
 
 Use `project-readiness-audit` when the repository is unfamiliar or task-relevant project context is missing. Produce source-linked confirmed facts, inferences, unknowns, and conflicts. Keep the audit read-only. General product requirements belong to `product-discovery`, and project-documentation owns requested context-file edits.
 
+### Optional reference-parity map
+
+When the user explicitly asks to learn from or compare against another project, map only the relevant reference surfaces. Record the source path or behavior inspected, confirmed facts and unknowns, the user's accepted outcome, dependencies, and separate NOT_REVIEWED, ANALYZED, IMPLEMENTED, VERIFIED, BLOCKED, or DEFERRED states. UI, API, domain flows, data, import/export, and validation are candidate surfaces, not a mandatory checklist. Revisit affected entries when the reference changes. A reference describes precedent and behavior; the current user's request and active project contracts still define the authorized outcome. Keep this map in session context unless a persistent artifact is requested.
+
 ## 2. Map cross-layer impact when needed
 
 Use `change-impact-analysis` for an explicit impact request or a substantial change crossing shared consumers/contracts. Trace only evidence-backed edges and name the canonical domain owner. Do not repeat this stage for a routine local change or turn a possible effect into a requirement.

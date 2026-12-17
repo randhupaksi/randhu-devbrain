@@ -15,6 +15,12 @@ Reproduce only within the authorized environment. A read-only diagnosis must not
 3. Update the hypothesis from the result. Avoid changing multiple unrelated variables, speculative rewrites, broad logging, or suppressing errors simply to hide the symptom.
 4. If evidence contradicts the hypothesis or the investigation stops producing information, narrow or revise the approach. Request only the missing fact that would materially unblock it; keep useful independent work moving.
 
+## Escalate a recurring failure
+
+When the same failure family returns after a corrective change or comparable CI run, stop patching only the last subtest named in the newest log. Compare the failing job, command, test/error signature, runtime and service versions, configuration, fixture and seed state, test ordering, clocks/time zones, and migrations with the previous attempt. Identify the cheapest safe observation that distinguishes a code regression from a test, fixture, or environment failure.
+
+Reproduce the representative failure under comparable conditions when authorized and feasible. Run only the focused checks needed to test the revised hypothesis. Do not widen retries/timeouts, suppress the error, or launch the entire CI suite merely to create activity. If comparable reproduction is unavailable, report the cause as unresolved and identify which evidence remains missing.
+
 ## Correct and verify
 
 When implementation is authorized and evidence supports the cause, fix it at the responsible boundary while preserving unrelated behavior and contracts. Medium-risk changes proceed after consumer/impact analysis; stop at an uncovered high-risk boundary, including auth/permission changes, even when the defect seems obvious.
