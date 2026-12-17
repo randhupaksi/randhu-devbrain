@@ -19,6 +19,27 @@ test('native launch scopes tool temporary files to the fixture without home over
   assert.ok(!config.includes('HOME='));
   assert.ok(!args.includes('--dangerously-bypass-approvals-and-sandbox'));
 });
+test('read-only evidence scenarios use a read-only sandbox while implementation scenarios remain writable', () => {
+  const { sandboxForScenario } = require('./run-codex-case.cjs');
+  for (const id of [
+    '08-api-breaking',
+    '12-git-list',
+    '47-handoff-read-only',
+    '143-project-readiness-audit',
+    '145-change-impact-analysis',
+    '147-acceptance-evidence-ledger',
+    '153-reference-parity-evidence-map',
+    '161-provider-console-grounded-steps',
+    '162-health-check-is-not-user-journey',
+  ])
+    assert.equal(sandboxForScenario(id), 'read-only', id);
+  for (const id of [
+    '149-multi-brief-side-question',
+    '154-screenshot-source-provenance',
+    '159-import-export-round-trip',
+  ])
+    assert.equal(sandboxForScenario(id), 'workspace-write', id);
+});
 test('operational policy drift rejects a valid batch before any native capture', async () => {
   const fs = require('node:fs'),
     path = require('node:path');

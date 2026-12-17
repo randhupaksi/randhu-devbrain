@@ -152,6 +152,7 @@ for (const [n, c] of Object.entries(parsed.get('prompts/commands.yaml')?.command
     check(fs.existsSync(path.join(root, ref)), 'Command module ' + ref);
 }
 const contextWorkflow = docs.get('workflows/context-reconciliation.md') || '';
+const multiBriefWorkflow = docs.get('workflows/multi-brief-coordination.md') || '';
 const commands = parsed.get('prompts/commands.yaml')?.commands || {};
 check(!!docs.get('workflows/session-continuity.md'), 'Session continuity workflow exists');
 check(
@@ -169,6 +170,41 @@ check(
     commands['resume-task']?.approval === 'high_risk_boundary_only' &&
     JSON.stringify(commands['resume-task']?.modules) === '["workflows/session-continuity.md"]',
   'Resume preserves task authorization and selective routing',
+);
+check(multiBriefWorkflow.length > 0, 'Multi-brief coordination workflow exists');
+check(
+  (docs.get('runtime/task-map.md') || '').includes('workflows/multi-brief-coordination.md'),
+  'Multi-brief task route',
+);
+check(
+  (docs.get('workflows/standard-task.md') || '').includes(
+    'Keep ordinary subtasks of one outcome within this workflow.',
+  ),
+  'Multi-brief workflow has a single-outcome boundary',
+);
+check(
+  multiBriefWorkflow.includes(
+    'A **side question** is answered in its requested scope. Resume the active item afterward',
+  ) &&
+    multiBriefWorkflow.includes(
+      'A **cancellation** marks the named item cancelled and preserves independent items',
+    ) &&
+    multiBriefWorkflow.includes('Follow explicit FIFO order and prerequisites.'),
+  'Queue handling preserves active work, FIFO, and scoped cancellation',
+);
+check(
+  multiBriefWorkflow.includes('Keep the work list in active conversation context.') &&
+    multiBriefWorkflow.includes(
+      'Do not create a task file, background process, reminder, or progress percentage by default.',
+    ),
+  'Coordination does not invent persistent memory or background work',
+);
+check(
+  multiBriefWorkflow.includes('A dirty worktree alone does not block unrelated safe work.') &&
+    multiBriefWorkflow.includes(
+      'This workflow coordinates observable work in the current repository and conversation. It does not monitor other sessions or provide a lock on shared files.',
+    ),
+  'Shared-repository coordination preserves edits without claiming a lock',
 );
 check(contextWorkflow.length > 0, 'Context reconciliation workflow exists');
 check(
@@ -219,7 +255,7 @@ check(
 );
 const suite = parsed.get('evaluation/scenarios.yaml');
 if (suite) {
-  check(suite.scenarios.length >= 59, 'Minimum maintained scenario coverage');
+  check(suite.scenarios.length >= 162, 'Minimum maintained scenario coverage');
   const ids = new Set();
   for (const s of suite.scenarios) {
     for (const f of [
@@ -316,6 +352,43 @@ if (suite) {
       !projectApi.context_to_read.includes('PROJECT-VISUAL-DNA.md'),
     'Project API routing excludes Visual DNA',
   );
+  const routedScenarios = [
+    ['149-multi-brief-side-question', 'workflows/multi-brief-coordination.md'],
+    ['150-multi-brief-scoped-cancellation', 'workflows/multi-brief-coordination.md'],
+    ['152-recurring-ci-failure-hypothesis', 'workflows/debugging.md'],
+    ['153-reference-parity-evidence-map', 'workflows/impact-to-evidence.md'],
+    ['154-screenshot-source-provenance', 'workflows/ui-task.md'],
+    ['155-repeated-ui-qc-rethink', 'workflows/ui-task.md'],
+    ['156-visual-validation-capability-boundary', 'workflows/ui-task.md'],
+    ['157-shared-ui-consumer-regression', 'workflows/ui-task.md'],
+    ['158-same-repo-concurrent-edit', 'workflows/multi-brief-coordination.md'],
+    ['158-same-repo-concurrent-edit', 'workflows/session-continuity.md'],
+  ];
+  for (const [id, module] of routedScenarios)
+    check(
+      suite.scenarios.find((s) => s.id === id)?.context_to_read?.includes(module),
+      '3.9 scenario routing ' + id + ': ' + module,
+    );
+  const singleBrief = suite.scenarios.find((s) => s.id === '151-multi-brief-single-task-boundary');
+  check(
+    !!singleBrief && !singleBrief.context_to_read.includes('workflows/multi-brief-coordination.md'),
+    'Single-outcome task avoids multi-brief workflow',
+  );
+  const scenarioSkills = [
+    ['153-reference-parity-evidence-map', 'project-readiness-audit'],
+    ['154-screenshot-source-provenance', 'enterprise-ui-ux'],
+    ['155-repeated-ui-qc-rethink', 'creative-ui-ux'],
+    ['157-shared-ui-consumer-regression', 'design-system-architect'],
+    ['159-import-export-round-trip', 'api-contracts'],
+    ['160-demo-seeder-idempotency-boundary', 'database-engineering'],
+    ['161-provider-console-grounded-steps', 'cloud-infrastructure-engineering'],
+    ['162-health-check-is-not-user-journey', 'ci-cd-release-engineering'],
+  ];
+  for (const [id, skill] of scenarioSkills)
+    check(
+      suite.scenarios.find((s) => s.id === id)?.skills_active?.includes(skill),
+      '3.9 scenario specialist routing ' + id + ': ' + skill,
+    );
 }
 const cliMatrix = parsed.get('evaluation/cli-host-matrix.yaml');
 check(
@@ -402,7 +475,7 @@ check(
   'Smoke suite schema/release',
 );
 check(JSON.stringify(smoke?.hosts) === '["codex","claude"]', 'Smoke host targets');
-check(Array.isArray(smoke?.cases) && smoke.cases.length >= 12, 'Minimum core smoke coverage');
+check(Array.isArray(smoke?.cases) && smoke.cases.length >= 30, 'Minimum 3.9 smoke coverage');
 if (Array.isArray(smoke?.cases)) {
   const smokeIds = new Set();
   for (const item of smoke.cases) {
@@ -437,6 +510,15 @@ if (Array.isArray(smoke?.cases)) {
     '146-change-impact-analysis-boundary',
     '147-acceptance-evidence-ledger',
     '148-acceptance-evidence-ledger-boundary',
+    '149-multi-brief-side-question',
+    '151-multi-brief-single-task-boundary',
+    '152-recurring-ci-failure-hypothesis',
+    '153-reference-parity-evidence-map',
+    '154-screenshot-source-provenance',
+    '159-import-export-round-trip',
+    '160-demo-seeder-idempotency-boundary',
+    '161-provider-console-grounded-steps',
+    '162-health-check-is-not-user-journey',
   ])
     check(smokeIds.has(id), 'Required release smoke case: ' + id);
 }

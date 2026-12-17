@@ -11,6 +11,10 @@ for (const name of [
   'devbrain.yaml',
   'skills',
   'runtime/task-map.md',
+  'workflows/impact-to-evidence.md',
+  'evaluation/repeatability.cjs',
+  'evaluation/test-repeatability.cjs',
+  'evaluation/repeatability-contract.yaml',
   'evaluation/scenarios.yaml',
 ]) {
   const dest = path.join(fixture, name);

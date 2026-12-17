@@ -252,6 +252,21 @@ removeText(
   '- `PROJECT-CONTEXT.md` is an index and fact catalog, not a second instruction file. Each fact should have one canonical owner; link to specialist files instead of copying their details.',
   'Project context template keeps single fact owner',
 );
+removeText(
+  'workflows/multi-brief-coordination.md',
+  'A **side question** is answered in its requested scope. Resume the active item afterward when the user has not paused, replaced, or cancelled it.',
+  'Queue handling preserves active work, FIFO, and scoped cancellation',
+);
+removeText(
+  'workflows/multi-brief-coordination.md',
+  'Do not create a task file, background process, reminder, or progress percentage by default.',
+  'Coordination does not invent persistent memory or background work',
+);
+removeText(
+  'workflows/multi-brief-coordination.md',
+  'This workflow coordinates observable work in the current repository and conversation. It does not monitor other sessions or provide a lock on shared files.',
+  'Shared-repository coordination preserves edits without claiming a lock',
+);
 mutateYaml(
   'evaluation/scenarios.yaml',
   (v) => {
@@ -278,6 +293,23 @@ mutateYaml(
       .context_to_read.filter((p) => p !== 'workflows/project-context-setup.md');
   },
   'Project-context workflow scenario routing 55-project-context-setup',
+);
+mutateYaml(
+  'evaluation/scenarios.yaml',
+  (v) => {
+    const scenario = v.scenarios.find((s) => s.id === '149-multi-brief-side-question');
+    scenario.context_to_read = scenario.context_to_read.filter(
+      (p) => p !== 'workflows/multi-brief-coordination.md',
+    );
+  },
+  '3.9 scenario routing 149-multi-brief-side-question: workflows/multi-brief-coordination.md',
+);
+mutateYaml(
+  'evaluation/smoke-suite.yaml',
+  (v) => {
+    v.cases = v.cases.filter((c) => c.scenario_id !== '149-multi-brief-side-question');
+  },
+  'Required release smoke case: 149-multi-brief-side-question',
 );
 validate();
 console.log(

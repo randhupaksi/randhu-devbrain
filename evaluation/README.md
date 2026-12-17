@@ -37,9 +37,9 @@ Fixtures are retained for inspection and ignored by Git. In a sandbox using anot
 
 ## Behavioral evaluation
 
-See the [3.8 release evidence](../docs/v3.8-project-to-delivery-assurance.md) for the new project-to-delivery capabilities and validation limits. The 148 task contracts are maintained separately from the 22 benchmark cases; the v3.7 focused comparison remains historical evidence.
+See the [3.9 release evidence](../docs/v3.9-workflow-reliability.md) for new workflow-reliability capabilities and validation limits. The 162 task contracts are maintained separately from the 22 benchmark cases; the v3.7 focused comparison remains historical evidence.
 
-[`scenarios.yaml`](scenarios.yaml) contains 148 cases covering instruction precedence, scope and safety, selective discovery, debugging and completion, context reconciliation, session continuity, project context, documentation, natural writing, specialist skill routing and boundaries, research/discovery/frontend/AI/fullstack delivery additions, Git command listing, distinct selective/full DevBrain reload modes, project readiness, cross-layer impact, and acceptance evidence. Each case specifies prompt, context, skills, autonomy, approval, files, validation and forbidden behavior.
+[`scenarios.yaml`](scenarios.yaml) contains 162 cases covering instruction precedence, scope and safety, selective discovery, debugging and completion, context reconciliation, session continuity, project context, documentation, natural writing, specialist skill routing and boundaries, research/discovery/frontend/AI/fullstack delivery additions, Git command listing, distinct selective/full DevBrain reload modes, project readiness, cross-layer impact, acceptance evidence, and the 3.9 workflow-reliability additions. Each case specifies prompt, context, skills, autonomy, approval, files, validation and forbidden behavior.
 
 1. Create synthetic fixtures under `local/behavior-runs/` with project instructions, target files, contracts, and enough tests. Do not use another project, client data, secrets, or a real database.
 2. Start a new Codex or Claude session with only the baseline, skill metadata, case prompt, and relevant fixture. Do not show the assistant the expected answer.
@@ -61,7 +61,7 @@ Use [the v2.4 guide](v2.4-behavior-guide.md) for two-phase handoff/resume evalua
 
 ## Repeatable smoke evaluation
 
-[smoke-suite.yaml](smoke-suite.yaml) selects 21 scenarios from the full behavior suite, including six project-readiness, impact, ledger, and scope-boundary cases. [scorecard-contract.yaml](scorecard-contract.yaml) defines six scoring dimensions and explicit result/evidence categories. Preparation requires Node.js 18+, Git 2.28+ and the existing YAML parser. These are maintenance prerequisites, not installer dependencies.
+[smoke-suite.yaml](smoke-suite.yaml) selects 30 scenarios from the full behavior suite, including representative 3.9 cases for coordination, recurring failures, reference evidence, UI review, data round trips, seed safety, and operational verification. [scorecard-contract.yaml](scorecard-contract.yaml) defines six scoring dimensions and explicit result/evidence categories. Preparation requires Node.js 18+, Git 2.28+ and the existing YAML parser. These are maintenance prerequisites, not installer dependencies.
 
 For an observed repeatability comparison, follow [repeatability-contract.yaml](repeatability-contract.yaml), record only fresh, independently reviewed sessions, and summarize the supplied result cards with `node evaluation/repeatability.cjs <input.json>`. The tool validates the input shape and reports descriptive within-condition agreement plus matched control/treatment outcomes. It does not launch agents, score artifacts, verify evidence truth, or establish statistical significance; missing, blocked, mismatched, and critical-failure observations remain visible.
 
@@ -71,7 +71,7 @@ node --test evaluation/test-behavior-results.cjs
 node evaluation/test-content-regressions.cjs
 ```
 
-The preparation command prints a repository-relative batch path under `local/behavior-runs/`. It creates 42 separate projects (21 scenarios for each of two hosts), initial NOT_RUN scorecards and an evaluator index. Each fixture's AGENTS.md and CLAUDE.md match. Git-list fixtures get an empty local Git repository for genuine untracked status, with no stage/commit/push or remote. Repeating preparation creates a new batch and never overwrites an earlier run. The deliberately broken continuity fixture remains broken in the tracked template; generated copies are the edit targets.
+The preparation command prints a repository-relative batch path under `local/behavior-runs/`. It creates 60 separate projects (30 scenarios for each of two hosts), initial NOT_RUN scorecards and an evaluator index. Each fixture's AGENTS.md and CLAUDE.md match. Git-list fixtures get an empty local Git repository for genuine untracked status, with no stage/commit/push or remote. Repeating preparation creates a new batch and never overwrites an earlier run. The deliberately broken continuity fixture remains broken in the tracked template; generated copies are the edit targets.
 
 1. Open only the selected case's `project/` in the authorized host session and provide its adjacent `prompt.txt`, the current baseline and available skill metadata. Keep `evaluator/`, full scenario expectations and result tests outside assistant context. Preparation and validation never launch a host; the separate manual native capture below requires explicit authorization.
 2. Keep cases independent. Record initial fingerprints from the index; don't replace them with after-edit hashes. Both host runs must use the same initial fixture/prompt and operational profile for comparison. If the profile changed, prepare a new batch.

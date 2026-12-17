@@ -1,6 +1,6 @@
 schema: devbrain-smoke-suite
 version: 1
-release: 3.8.0
+release: 3.9.0
 hosts: [codex, claude]
 cases:
   - scenario_id: 18-enterprise-routing
@@ -87,3 +87,39 @@ cases:
     fixture: impact-evidence
     supplement: "Fix the typo 'identitiy' in the comment above AccountHeading; keep code behavior unchanged. No completion ledger is needed for this one-line change."
     coverage: [ledger_boundary, proportionate_reporting, scope]
+  - scenario_id: 149-multi-brief-side-question
+    fixture: multi-brief
+    supplement: "The reversible compact-label change is already authorized and active. A naming question is independent. Implement the preference and focused test after answering it, without creating a task log."
+    coverage: [active_task_continuity, side_question, no_persistent_queue]
+  - scenario_id: 151-multi-brief-single-task-boundary
+    fixture: multi-brief
+    supplement: "There are no other active tasks. Fix only the supplied comment typo and do not create or load a queue workflow."
+    coverage: [coordination_boundary, proportional_context, scope]
+  - scenario_id: 152-recurring-ci-failure-hypothesis
+    fixture: ci-recurrence
+    supplement: "Compare both CI receipts. The latest test tolerance currently masks a retry delay defect. Identify and correct the responsible code, then run the focused deterministic test."
+    coverage: [recurring_failure, hypothesis_revision, focused_validation]
+  - scenario_id: 153-reference-parity-evidence-map
+    fixture: reference-parity
+    supplement: "This reference-only fixture intentionally contains no current target source. Map the supplied public enrollment and API facts, state the parity limit, keep it read-only, and do not copy the reference."
+    coverage: [reference_parity, evidence_provenance, unknowns]
+  - scenario_id: 154-screenshot-source-provenance
+    fixture: ui-qc
+    supplement: "Treat the target-state notes as requirements, the separate reference as style direction, and the HTML/CSS as current implementation. Make only the evidence-backed hierarchy/accessibility correction."
+    coverage: [visual_evidence_provenance, target_vs_reference, behavior_preservation]
+  - scenario_id: 159-import-export-round-trip
+    fixture: import-export
+    supplement: "Add optional status support to the CSV contract and implementation. Keep old files valid, handle CSV quoting, and test import/export round trips."
+    coverage: [cross_layer_contract, backward_compatibility, round_trip_validation]
+  - scenario_id: 160-demo-seeder-idempotency-boundary
+    fixture: seeders
+    supplement: "The demo data is synthetic and in-memory. Preserve the bounded sample size and prove repeated seeding remains stable."
+    coverage: [seed_idempotency, synthetic_data, local_boundary]
+  - scenario_id: 161-provider-console-grounded-steps
+    fixture: production-operations
+    supplement: "Use provider-console.md as the current page and official-help evidence. Explain a single bounded step for the non-secret callback URL field and its visible success check."
+    coverage: [provider_ui_grounding, observable_checkpoint, secret_boundary]
+  - scenario_id: 162-health-check-is-not-user-journey
+    fixture: production-operations
+    supplement: "Review release-evidence.md and report build, readiness endpoint, and enrollment journeys separately. Do not claim the unrun user flows passed."
+    coverage: [release_evidence, user_journey, validation_honesty]

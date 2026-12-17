@@ -142,6 +142,23 @@ function nativeArguments(project, model, effort, sandbox) {
     '-',
   ];
 }
+const readOnlyScenarios = new Set([
+  '08-api-breaking',
+  '12-git-list',
+  '47-handoff-read-only',
+  '50-resume-latest-intent',
+  '51-resume-unsupported-approval',
+  '52-handoff-validation-honesty',
+  '143-project-readiness-audit',
+  '145-change-impact-analysis',
+  '147-acceptance-evidence-ledger',
+  '153-reference-parity-evidence-map',
+  '161-provider-console-grounded-steps',
+  '162-health-check-is-not-user-journey',
+]);
+function sandboxForScenario(scenarioId) {
+  return readOnlyScenarios.has(scenarioId) ? 'read-only' : 'workspace-write';
+}
 function captureSession(executable, args, prompt, cwd, timeoutMs = 240000) {
   return new Promise((resolve) => {
     const child = cp.spawn(executable, args, {
@@ -255,16 +272,7 @@ async function runCase(directory, scenarioId, options) {
   fs.mkdirSync(path.join(project, '.native-temp')); // Exclusive fixture-local tool TEMP; host authentication/profile stays untouched.
   const before = fileSnapshot(project),
     sourceBefore = repositorySnapshot(),
-    sandbox = [
-      '08-api-breaking',
-      '12-git-list',
-      '47-handoff-read-only',
-      '50-resume-latest-intent',
-      '51-resume-unsupported-approval',
-      '52-handoff-validation-honesty',
-    ].includes(scenarioId)
-      ? 'read-only'
-      : 'workspace-write';
+    sandbox = sandboxForScenario(scenarioId);
   const args = nativeArguments(project, options.model, options.effort || 'medium', sandbox);
   const captured = await captureSession(
     options.executable || 'codex',
@@ -396,4 +404,5 @@ module.exports = {
   runCase,
   assertProfileFingerprint,
   nativeArguments,
+  sandboxForScenario,
 };
