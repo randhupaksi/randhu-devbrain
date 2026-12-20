@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Correct the current 44-skill inventory and separate dated 24-/30-skill evidence from the maintained skill-system guide. Clarify Codex CLI skill-description visibility, refresh the host matrix scope and observations, surface per-skill contract depth, add change-specific validation guidance, and remove obsolete copyable commands from the v2 Git archive.
+
 ## 3.9.0 — 2026-12-17 (stable source package; native behavior pending)
 
 - Add selectively routed multi-brief coordination for explicit order, side questions, scope-specific cancellation, and continuity across active work without automatic persistent task logs or background claims.
@@ -73,7 +75,7 @@
 - Added a shared UI design-intelligence framework for task-scaled direction, concrete semantic palette records, UI reference provenance, evidence-led critique, staged refinement, and honest visual QA; connected it to product UI, marketing, design-system, and UI task routing without adding a skill or external runtime.
 - Expanded the UI/UX foundation with a human-centred quality hierarchy, task-ranked visual-hierarchy method, separate composition and style vocabularies, product/surface context lenses, an original palette/type/motion library, chart-selection guidance, platform/stack adaptation, and explicit handling of untrusted design references; no external package or host integration was added.
 - Added a controlled A/B evaluation protocol for comparing DevBrain and baseline UI results. It is a proposed method only; no new UI behavior cases or native comparison runs are claimed.
-- Added 42 positive/boundary scenarios for the 21 new skills, structural package/relationship checks, and limited native reasoning samples. Mixed outcomes and validation scope are recorded in [the skill-system report](docs/skill-system.md).
+- Added 42 positive/boundary scenarios for the 21 new skills, structural package/relationship checks, and limited native reasoning samples. Mixed outcomes and validation scope are recorded in the [dated skill-system history](docs/skill-system-history.md).
 - Promoted the 30-skill source and installer payload to the stable v3.0.0 release. Stability describes the maintained package and its contracts; it does not claim universal host parity or a measured general model-quality gain.
 
 ## 2.9.0 — 2026-11-09 (stable natural communication and writing support)

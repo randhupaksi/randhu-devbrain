@@ -28,7 +28,9 @@ For a slow dashboard, frontend-performance first locates the dominant cost. A su
 
 ## How skill selection works
 
-Skill discovery begins with its short name and description. The agent identifies the requested deliverable, consults the matching task-map route, and reads the primary skill when it adds task-specific decisions. It loads references only when they answer an active question. This keeps a 44-skill package usable without adding all 44 instructions to every session. The reload skills have separate activation boundaries: `devbrain-reload` stays selective, while `devbrain-full-reload` reads all current DevBrain source material only on explicit request.
+Skill discovery depends on the host and its exposed metadata. The agent identifies the requested deliverable, consults the matching task-map route, and reads the primary skill when it adds task-specific decisions. It loads references only when they answer an active question. Codex CLI 0.176.0 and later omit skill descriptions from the default initial list. Task-map routes and skill names remain explicit selection cues. The optional `features.omit_skill_descriptions = false` setting restores description visibility and requires a session restart. DevBrain does not change this user setting automatically. See [Codex adapter notes](../adapters/codex/README.md) and the [CLI host matrix](../evaluation/cli-host-matrix.yaml).
+
+This keeps a 44-skill package usable without adding all 44 instructions to every session. The reload skills have separate activation boundaries: `devbrain-reload` stays selective, while `devbrain-full-reload` reads all current DevBrain source material only on explicit request.
 
 For genuinely mixed work, the catalog's collaborator entry names the artifact to hand off. A useful handoff includes accepted facts, relevant source locations, constraints that must survive, open decisions, the artifact produced, and verification actually performed. The receiving skill owns its distinct result. Skill names do not grant permission, trigger external operations, or require a fixed sequence.
 
@@ -52,7 +54,7 @@ Project instructions and active user intent still determine the stack, product s
 
 ## Packaging and evaluation
 
-The installer reads its 42 managed skill IDs directly from the manifest. Simulated-home installer checks cover source/Codex/Claude payload parity, updates, idempotency, and preservation of user instructions. Repository changes do not install into real host profiles unless the user explicitly requests installation. The release status does not convert scenario contracts into observed model behavior; the evidence below remains bounded by its recorded fixtures and runs.
+The installer reads all 44 managed skill IDs directly from the manifest. Simulated-home installer checks cover source/Codex/Claude payload parity, updates, idempotency, and preservation of user instructions. Repository changes do not install into real host profiles unless the user explicitly requests installation. The release status does not convert scenario contracts into observed model behavior; the evidence below remains bounded by its recorded fixtures and runs.
 
 ### Add or change a skill
 
@@ -64,48 +66,10 @@ The installer reads its 42 managed skill IDs directly from the manifest. Simulat
 6. Add positive and boundary evaluation cases with synthetic evidence. Check that an adjacent skill owns the boundary prompt and that unrelated tasks do not activate this skill.
 7. Update the current documentation index, ownership map and release evidence. Run repository, skill-system and simulated installer checks, then record native behavior separately when observed.
 
-The structural suite verifies owner metadata, route and package parity, handoff targets, and scenario links. It does not grade the quality of a model's decisions. Native comparisons need a fresh session, matched inputs, host/model settings where observable, and reviewer evidence.
+## Validation and historical evidence
 
-Cases 72–101 add positive and boundary tasks for the then-current specialist owners. Case 101 now routes Git command listing to `git-command-listing` while keeping CI/CD release engineering out of the task. Case 135 keeps a single commit-subject request outside the broader listing skill. These are evaluation contracts, not observed host behavior.
+The structural suite verifies owner metadata, route and package parity, handoff targets, and scenario links. It does not grade the quality of a model's decisions. Native comparisons need fresh sessions, matched inputs, host and model settings where observable, and reviewer evidence.
 
-Run `node evaluation/test-skill-system.cjs` with the documented YAML prerequisite for source/manifest/installer/catalog consistency, relationship targets, metadata and coverage. Run the repository validator, content regressions and simulated installer integration using the [evaluation guide](../evaluation/README.md). These checks do not run a model.
+Run `node evaluation/test-skill-system.cjs` with the documented YAML prerequisite for source, manifest, installer, catalog, and relationship consistency. Choose additional checks from the change-to-validation matrix in [the evaluation guide](../evaluation/README.md). These checks do not run a model.
 
-## Observed evidence — 2026-11-10
-
-- Source/manifest/catalog/installer contract checks: 281 passed for all 24 skills.
-- Five intentional regressions were rejected in an isolated copy: unknown collaborator, missing installer skill, missing route, inappropriate specialist activation and catalog forced into startup. Clean/restored copies passed.
-- Existing content regressions passed 22 assertions, rejecting twenty intentional regressions.
-- Simulated-home installer integration passed 69 assertions, including full-file source/Codex/Claude parity for all 24 skill payloads. No real host installation was performed.
-- Repository validation passed 3,499 checks covering frontmatter, YAML, local links, portable paths, PowerShell parsing and whitespace. Its current output is retained in ignored local/skill-system-validation.log. The baseline is unchanged at 9,976 characters and about 2,494 estimated tokens; host discovery metadata still grows with the catalog.
-
-An independent evaluator performed three synthetic tasks using only the named skill and raw artifacts: code-review on a zero-quantity regression, background-jobs-queues on a crash after a provider effect, and auth-security on a multi-tenant invoice lookup. Actual answers are in ignored local/skill-system-forward-test.md. The answers distinguished a reproduced branch regression, durable idempotent recovery and a conditional cross-tenant exposure needing enforcement evidence.
-
-Native read-only design/review samples used Codex CLI 0.167.0 and Claude Code 2.1.319, requesting gpt-5.6-sol and claude-sonnet-5 respectively; backend identities were not independently verified. Each fixture contained the baseline and only the explicitly selected skill. Thirty initial responses covered all 15 additions on both hosts. Eighteen focused follow-ups, six final API/backend/database checks and two final security-evidence checks produced 56 completed responses. The native runner never received rubric expectations. These samples do not test automatic routing, project implementation, all 101 suite scenarios or behavior of all nine old skills.
-
-| Observed issue | Source correction and follow-up |
-|---|---|
-| Enqueue-first suggested as a transactional alternative | Reject reorder-only atomicity; follow-up used durable outbox and separated HTTP retry identity from consumer delivery identity |
-| Cursor mode gated only by token presence | Specify first-page capability negotiation independent of continuation token; final outputs included first-page selection and cache separation |
-| DDL safety and uniqueness overstatements | Require engine evidence, coordinated writers/durable reservation and integrity-aware rollback; final outputs addressed races, but a Claude sample still implied nonblocking index creation without engine evidence |
-| Security risk stated as confirmed with missing controls | Require conditional first finding when source/egress enforcement is unknown; final two-host source-free proxy reviews classified SSRF as conditional |
-| Arbitrary browser delay and transient-loader dependency | Supply actual synthetic test; use enabled readiness and avoid requiring the loader to appear; follow-up proposed readiness assertions with unknown success targets labeled as examples |
-| Generated review severity/consequences exceeded supplied code | Require reachable impact and conditional unseen branch effects; Claude qualified branch consequences, while a Codex sample still inferred rejection and high severity from limited context |
-| Privileged CI trigger treated as sufficient trust | Require revision, script, cache and artifact provenance; follow-up distinguished trigger names and artifact digests from trusted execution |
-
-The native status is deliberately **mixed and limited**, not all-pass. Remaining overstatements show why high-impact conclusions still need project evidence and review. Other useful samples preserved zero-valued form input, stable provider idempotency keys, query ownership, queue recovery and the distinction between queue wait and worker execution time. No before/after control or blind quality benchmark was performed, so no general improvement percentage or universal Codex/Claude parity is claimed.
-
-Raw native results are retained in ignored local/fullstack-native-1794323642290/, local/fullstack-native-1794324013978/, local/fullstack-native-1794324146422/ and local/fullstack-native-1794324217326/. Codex captures include progress messages as well as the final artifact; substantive assessment uses the actual proposal/findings rather than counting narration as a claim of execution. Tests did not connect to a database, deploy, send external integration requests or alter production data. The skill-creator Python quick validator could not be run because a usable Python launcher was unavailable; repository YAML/frontmatter and metadata validation provided the corresponding structural checks.
-
-## Six-skill extension — 2026-11-10
-
-The six additional owners are realtime-systems, server-caching, internationalization-localization, technical-seo, dependency-upgrades and developer-environment. Cases 102–113 add six positive and six boundary tasks, bringing the suite for that release to 113. Their input/output and conditional relationships are in the catalog. Existing state, backend, copy, marketing, CI and documentation owners now provide an incoming handoff where needed.
-
-The key failure checks are replay-window expiry and snapshot races; tenant-scoped cache keys and stale refill; currency versus display locale; robots versus authorization; unsupported peer dependencies despite passing typecheck; and local resource ownership before cleanup. This extension adds no baseline startup content or runtime service.
-
-Observed checks for the 30-skill source: 3,775 repository checks, 371 skill-system contracts, five intentional validator regressions rejected, 22 existing content-regression assertions, and 81 simulated-home installer assertions passed. Historical counts above belong to the preceding 24-skill snapshot. Current structural output is retained in ignored local/six-skills-validation.log and installer output in local/six-skills-installer.log.
-
-Twelve read-only native responses covered the six positive tasks on Codex CLI 0.167.0 and Claude Code 2.1.319 with the same requested model identifiers and isolation used above. The responses identified snapshot resynchronization after replay expiry, identity dimensions missing from a shared cache, preservation of currency across locale changes, robots directives as crawler guidance, incompatible peer dependencies despite passing typecheck, and preservation of unknown local resources/volumes. Severity labels and incidental examples remain context-dependent; this is not a production review or an automatic-routing test.
-
-The initial localization examples chose decimal display policy without an established amount-scale contract and one suggested manual currency grouping. Instructions were refined to inspect runtime/currency metadata, keep scale and rounding uncertainty explicit, and retain the established formatter for fallback. Two additional native responses followed those constraints and identified the missing scale/rounding/locale policies. They still supplied illustrative assumptions, so those examples require project confirmation. No comparative control establishes a general model-quality gain.
-
-Raw results are retained in ignored local/fullstack-native-1794324836203/ and local/fullstack-native-1794324944134/. The 14 responses exercise explicit invocation and reasoning from synthetic facts; actual application implementation, all 12 new scenario contracts, automatic discovery and repeated consistency were not fully tested. The existing mixed native status for the preceding skills remains applicable. No real host profile, dependency environment, database, cache or production service was installed or modified by these evaluations.
+The earlier 24- and 30-skill evaluations are preserved in the dated [skill-system history](skill-system-history.md). Their counts and host observations describe those snapshots, not current coverage or behavior.

@@ -60,7 +60,7 @@ Release records preserve their original dates, package scope, and evidence. Thei
 - **3.3:** [Production delivery and package evidence](v3.3-production-delivery.md). Inputs for 204 matched slots are prepared; native Codex and Claude results remain **NOT_RUN**.
 - **3.2:** [Delivery and benchmark plan](v3.2-delivery.md). The 3.2 native comparison remains pending in its original release record.
 - **3.1:** [Reliability and benchmark evidence](v3.1-reliability.md).
-- **3.0:** [Skill-system expansion and observed evidence](skill-system.md).
+- **3.0:** [Skill-system expansion and observed evidence](skill-system-history.md).
 - **2.8:** [Project-context architecture](v2.8-project-context.md).
 - **2.7:** [CLI compatibility candidate](v2.7-cli-compatibility.md).
 - **2.6:** [Native-validation candidate](v2.6-native-validation.md) and [validation record](v2.6-validation.md).
