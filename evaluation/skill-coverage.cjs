@@ -36,17 +36,23 @@ function main([evaluator, ...extra]) {
   const coverage = manifest.skills.map((skill) => {
     const cases = (field) =>
       inputs.scenarios.filter((scenario) => scenario[field].includes(skill)).map(({ id }) => id);
+    const positiveContracts = cases('skills_active');
+    const boundaryContracts = cases('skills_unnecessary');
     const describe = (scenarioIds, host) =>
       Object.fromEntries(scenarioIds.map((id) => [id, status(host, id)]));
     return {
       skill,
       listed_in_manifest: true,
+      positive_contract_count: positiveContracts.length,
+      boundary_contract_count: boundaryContracts.length,
+      single_positive_contract: positiveContracts.length === 1,
+      single_boundary_contract: boundaryContracts.length === 1,
       hosts: Object.fromEntries(
         inputs.suite.hosts.map((host) => [
           host,
           {
-            activation_contracts: describe(cases('skills_active'), host),
-            boundary_contracts: describe(cases('skills_unnecessary'), host),
+            activation_contracts: describe(positiveContracts, host),
+            boundary_contracts: describe(boundaryContracts, host),
           },
         ]),
       ),
@@ -59,6 +65,23 @@ function main([evaluator, ...extra]) {
         profile_fingerprint: fingerprint,
         matching_profile_cards: cards.size,
         host_matrix: Object.fromEntries(matrix.hosts.map((host) => [host.id, host.native_status])),
+        contract_depth_summary: {
+          skills: coverage.length,
+          skills_without_positive_contract: coverage
+            .filter((item) => item.positive_contract_count === 0)
+            .map((item) => item.skill),
+          skills_without_boundary_contract: coverage
+            .filter((item) => item.boundary_contract_count === 0)
+            .map((item) => item.skill),
+          skills_with_one_positive_contract: coverage
+            .filter((item) => item.single_positive_contract)
+            .map((item) => item.skill),
+          skills_with_one_boundary_contract: coverage
+            .filter((item) => item.single_boundary_contract)
+            .map((item) => item.skill),
+          interpretation:
+            'Counts measure distinct structural scenario contracts, not live-agent repetitions, quality, or confidence.',
+        },
         scope:
           'Scenario statuses describe reviewed scorecards as supplied. Installation, discovery and benchmark deltas require separate evidence.',
         skills: coverage,

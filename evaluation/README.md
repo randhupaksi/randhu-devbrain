@@ -2,6 +2,22 @@
 
 The suite separates structural validation, installer integration, and behavioral evaluation. Passing a parser is not evidence that a model always follows policy.
 
+## Change-to-validation matrix
+
+Choose checks for the changed contract. These commands validate package structure or synthetic harness behavior. They do not establish live agent quality or host discovery.
+
+| Change | Minimum checks | Side effects and limits |
+|---|---|---|
+| Markdown, YAML, links, manifest, task routes, or scenario structure | `.\evaluation\validate-repository.ps1` | Read-only repository checks. A local `js-yaml` dependency is required. |
+| Skill source, catalog ownership, routes, metadata, or package inventory | Repository validator and `node evaluation/test-skill-system.cjs` | Structural contracts only. The skill test reads the existing parser under `local/validation/`. |
+| Evaluation contracts, scorecards, or result tooling | Repository validator and the relevant `node --test evaluation/test-*.cjs` files | Test fixtures may be written under ignored `local/`. Check each test's documented behavior. |
+| Content-routing regressions | `node evaluation/test-content-regressions.cjs` | Creates and retains an isolated clone under ignored `local/`. It does not launch an agent. |
+| Installer, updater, or installation Doctor | `.\evaluation\test-installer.ps1` and, for Doctor changes, `.\evaluation\test-installation-doctor.ps1` | Uses simulated profiles under ignored `local/`. It does not touch real host profiles. |
+| Evaluation JavaScript formatting | `npm run format:check` | Checks tracked maintenance scripts without rewriting them. Formatting is not a behavior test. |
+| Host discovery or native skill loading | Validate the relevant matrix and fixture contracts, then record a fresh authorized host session | Static checks cannot prove context discovery. Record actual reads and limitations. Do not change host settings automatically. |
+
+Run the smallest relevant set first, then add broader checks when shared package or runtime contracts changed. Report each command that actually ran and keep unavailable, blocked, and unrun native evidence distinct.
+
 ## JavaScript formatting
 
 The private root `package.json` pins Prettier for repository maintenance only; it is not part of the DevBrain runtime or installer. Install the locked tool with `npm ci --ignore-scripts`, then run `npm run format` to format top-level `evaluation/*.cjs` scripts or `npm run format:check` to check them without edits. Evaluation fixtures are intentionally excluded because their source text is controlled input. Formatting checks do not validate JavaScript behavior or replace the evaluation suite.
@@ -152,5 +168,7 @@ For natural-writing defaults and the deep editing skill, use the [Humanize evalu
 ## Skill-system checks
 
 Run `node evaluation/test-skill-system.cjs` with the existing YAML prerequisite to check source/manifest/installer parity, ownership relationships, metadata, and scenario coverage. This is a structural check and does not launch models. Cases 72–113 cover the 3.0 skill expansion; cases 114–123 cover 3.2 routing and delivery. Cases 124–130 cover 3.3 infrastructure, reliability, supply chain and release readiness. Cases 131–134 cover MCP and agent evaluation activation and boundaries; case 135 covers the Git listing skill boundary; cases 143–148 cover project readiness, impact analysis, proportional acceptance evidence, and boundaries. The [skill-system guide](../docs/skill-system.md) records their scope and evidence limits.
+
+The suite requires every packaged skill to have at least one positive routing contract and one boundary contract. `skill-coverage.cjs` reports each skill's contract counts and flags skills represented by a single positive or boundary scenario. These counts describe distinct structural cases. They are not repeated live trials, a quality score, or evidence that a host selects the skill correctly.
 
 Run `node evaluation/test-skill-system-regressions.cjs` to prove the relationship/package validator rejects five intentional defects in workspace-local fixtures. These negative checks do not establish model behavior.

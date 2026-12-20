@@ -27,6 +27,12 @@ check(
   'Catalog owns every installed source skill exactly once',
 );
 check(new Set(manifest.skills).size === manifest.skills.length, 'Manifest has no duplicate skills');
+const skillGuide = read('docs/skill-system.md');
+check(
+  skillGuide.includes(`all ${actual.length} managed skill IDs`) &&
+    !/\b42 managed skill IDs\b/.test(skillGuide),
+  'Current skill guide inventory matches source directories',
+);
 check(
   catalog.skills.filter((s) => s.positive && s.negative).length === 36,
   'Thirty-six specialist owners have positive and boundary use cases',
@@ -40,6 +46,14 @@ for (const s of catalog.skills) {
   check(
     read('runtime/task-map.md').includes('`' + s.id + '`'),
     s.id + ' is reachable through selective routing',
+  );
+  check(
+    scenarios.some((c) => c.skills_active.includes(s.id)),
+    s.id + ' has at least one positive routing contract',
+  );
+  check(
+    scenarios.some((c) => c.skills_unnecessary.includes(s.id)),
+    s.id + ' has at least one boundary routing contract',
   );
   const meta = yaml.load(read('skills/' + s.id + '/agents/openai.yaml'));
   check(meta.policy.allow_implicit_invocation === true, s.id + ' remains discoverable');
@@ -166,10 +180,15 @@ check(
   JSON.stringify(manifest.always_load) === '["runtime/session-baseline.md"]',
   'Expanded catalog is not added to startup',
 );
+const singlePositiveCount = catalog.skills.filter(
+  (skill) => scenarios.filter((scenario) => scenario.skills_active.includes(skill.id)).length === 1,
+).length;
 console.log(
   'PASS: ' +
     checks +
-    ' skill-system contract checks for ' +
+    ' skill-system contract checks across ' +
     actual.length +
-    ' skills. Native behavior is not established by these checks.',
+    ' skills; ' +
+    singlePositiveCount +
+    ' have exactly one positive routing contract. Native behavior is not established by these checks.',
 );

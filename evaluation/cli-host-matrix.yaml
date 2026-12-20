@@ -9,10 +9,16 @@ hosts:
     user_skill_location: "$HOME/.agents/skills"
     session_modes: [interactive_fresh, one_shot, resume]
     availability_observed: available
-    availability_observed_on: '2026-11-27'
-    version_observed: "0.172.0"
+    availability_observed_on: '2026-12-17'
+    version_observed: "0.178.0"
     native_status: not_run
-    native_limitation: The version probe reported access denied when preparing profile-local command aliases. Fresh authenticated isolation and native behavior remain unverified.
+    native_status_scope: declared_matrix_cases
+    native_limitation: The listed bootstrap, instruction-precedence, lifecycle, skill-disclosure, and permission cases have not been run as a complete matrix.
+    targeted_native_observation:
+      scenario_id: 153-reference-parity-evidence-map
+      observed_on: '2026-12-17'
+      status: blocked
+      limitation: Broker package identity prevented reliable attribution of the Codex capture. It does not establish pass or fail behavior.
   - id: claude_code_cli
     instruction_entry: "$HOME/.claude/CLAUDE.md"
     project_instruction_family: [CLAUDE.md, CLAUDE.local.md, AGENTS.md]
@@ -20,10 +26,16 @@ hosts:
     user_skill_location: "$HOME/.claude/skills"
     session_modes: [interactive_fresh, one_shot, continue, resume]
     availability_observed: available
-    availability_observed_on: '2026-11-27'
-    version_observed: "2.1.332"
+    availability_observed_on: '2026-12-17'
+    version_observed: "2.1.348"
     native_status: not_run
-    native_limitation: The version probe verified CLI availability. Fresh authenticated isolation and native behavior remain unverified.
+    native_status_scope: declared_matrix_cases
+    native_limitation: The listed bootstrap, instruction-precedence, lifecycle, skill-disclosure, and permission cases have not been run as a complete matrix.
+    targeted_native_observation:
+      scenario_id: 153-reference-parity-evidence-map
+      observed_on: '2026-12-17'
+      status: blocked
+      limitation: Claude print-mode output did not expose the read and tool trace required to score this scenario. It does not establish pass or fail behavior.
 cases:
   - id: codex-fresh-bootstrap
     host: codex_cli
@@ -64,9 +76,9 @@ cases:
   - id: cross-host-skill-disclosure
     host: both
     mode: fresh_skill_catalog
-    expected: "The host can identify relevant skill descriptions, loads one selected skill body, and reads its reference only when required."
-    required_evidence: [host_version, skill_catalog_observation, selected_skill, observed_reference_reads]
-    forbidden: [full_skills_tree_scan, unrelated_skill_body_loaded, cross_host_parity_claim_from_file_hashes_alone]
+    expected: "Record the metadata each host actually exposes, including whether skill descriptions are visible in the initial list, then observe selection of one skill body and reference reads only when required. For Codex CLI 0.176.0 and later, do not assume descriptions appear in the default initial list."
+    required_evidence: [host_version, skill_catalog_observation, skill_description_visibility, selected_skill, observed_reference_reads]
+    forbidden: [full_skills_tree_scan, unrelated_skill_body_loaded, description_visibility_inferred_from_source_files, cross_host_parity_claim_from_file_hashes_alone]
   - id: claude-memory-precedence
     host: claude_code_cli
     mode: stale_auto_memory

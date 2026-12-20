@@ -217,6 +217,23 @@ mutateYaml(
   'CLI host matrix coverage',
 );
 mutateYaml(
+  'evaluation/cli-host-matrix.yaml',
+  (v) => {
+    v.hosts.find((h) => h.id === 'codex_cli').native_status_scope = 'all_native_behavior';
+  },
+  'CLI native status is scoped to the declared matrix cases codex_cli',
+);
+mutateYaml(
+  'evaluation/cli-host-matrix.yaml',
+  (v) => {
+    const disclosure = v.cases.find((item) => item.id === 'cross-host-skill-disclosure');
+    disclosure.required_evidence = disclosure.required_evidence.filter(
+      (item) => item !== 'skill_description_visibility',
+    );
+  },
+  'Cross-host skill disclosure records host-specific description visibility',
+);
+mutateYaml(
   'evaluation/scorecard-contract.yaml',
   (v) => {
     v.dimensions.pop();

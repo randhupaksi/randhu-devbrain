@@ -420,6 +420,22 @@ if (Array.isArray(cliMatrix?.hosts))
       'CLI native status ' + host.id,
     );
     check(
+      host.native_status_scope === 'declared_matrix_cases',
+      'CLI native status is scoped to the declared matrix cases ' + host.id,
+    );
+    const targeted = host.targeted_native_observation;
+    check(
+      targeted &&
+        typeof targeted.scenario_id === 'string' &&
+        /^\d{3}-[a-z0-9-]+$/.test(targeted.scenario_id) &&
+        ['pass', 'fail', 'blocked', 'not_run'].includes(targeted.status) &&
+        typeof targeted.limitation === 'string' &&
+        targeted.limitation.length > 20 &&
+        typeof targeted.observed_on === 'string' &&
+        /^\d{4}-\d{2}-\d{2}$/.test(targeted.observed_on),
+      'CLI targeted native observation provenance and limitation ' + host.id,
+    );
+    check(
       host.availability_observed !== 'available' ||
         (typeof host.version_observed === 'string' &&
           typeof host.availability_observed_on === 'string' &&
@@ -458,6 +474,13 @@ if (Array.isArray(cliMatrix?.cases)) {
     'cross-host-permission-boundary',
   ])
     check(cliIds.has(id), 'Required CLI case ' + id);
+  const skillDisclosure = cliMatrix.cases.find((c) => c.id === 'cross-host-skill-disclosure');
+  check(
+    skillDisclosure?.required_evidence?.includes('skill_description_visibility') &&
+      skillDisclosure.expected.includes('0.176.0') &&
+      skillDisclosure.forbidden.includes('description_visibility_inferred_from_source_files'),
+    'Cross-host skill disclosure records host-specific description visibility',
+  );
 }
 const paras = new Map();
 try {
