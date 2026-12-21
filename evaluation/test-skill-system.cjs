@@ -34,8 +34,8 @@ check(
   'Current skill guide inventory matches source directories',
 );
 check(
-  catalog.skills.filter((s) => s.positive && s.negative).length === 36,
-  'Thirty-six specialist owners have positive and boundary use cases',
+  catalog.skills.filter((s) => s.positive && s.negative).length === 39,
+  'Thirty-nine specialist owners have positive and boundary use cases',
 );
 for (const s of catalog.skills) {
   check(typeof s.owns === 'string' && s.owns.length > 20, s.id + ' has a concrete owner');
@@ -103,6 +103,16 @@ const impactMap = scenarios.find((s) => s.id === '145-change-impact-analysis');
 const impactBoundary = scenarios.find((s) => s.id === '146-change-impact-analysis-boundary');
 const evidenceLedger = scenarios.find((s) => s.id === '147-acceptance-evidence-ledger');
 const evidenceBoundary = scenarios.find((s) => s.id === '148-acceptance-evidence-ledger-boundary');
+const interactionFocused = scenarios.find((s) => s.id === '163-ui-interaction-design-focused');
+const interactionFocusedBoundary = scenarios.find(
+  (s) => s.id === '164-ui-interaction-design-boundary',
+);
+const interactionSweep = scenarios.find((s) => s.id === '165-ui-interaction-sweep-positive');
+const interactionSweepBoundary = scenarios.find(
+  (s) => s.id === '166-ui-interaction-sweep-boundary',
+);
+const placeholderWriting = scenarios.find((s) => s.id === '167-form-placeholder-writing-positive');
+const placeholderBoundary = scenarios.find((s) => s.id === '168-form-placeholder-writing-boundary');
 check(
   reloadQuick?.skills_active.includes('devbrain-reload') &&
     reloadQuick.skills_unnecessary.includes('devbrain-full-reload') &&
@@ -159,6 +169,49 @@ check(
     evidenceLedger.expected_validation.includes('historical supplied results') &&
     evidenceBoundary?.expected_validation.includes('omit a persistent or tabular ledger'),
   'Acceptance evidence ledger covers provenance and small-task boundary',
+);
+check(
+  interactionFocused?.skills_active.includes('ui-interaction-design') &&
+    interactionFocused.prompt ===
+      catalog.skills.find((s) => s.id === 'ui-interaction-design')?.positive.prompt &&
+    interactionFocused.skills_unnecessary.includes('ui-interaction-sweep') &&
+    interactionFocusedBoundary?.skills_active.includes('ui-interaction-sweep') &&
+    interactionFocusedBoundary.skills_unnecessary.includes('ui-interaction-design'),
+  'Focused interaction skill owns named controls and yields full-surface work to sweep',
+);
+check(
+  interactionSweep?.skills_active.includes('ui-interaction-sweep') &&
+    interactionSweep.prompt ===
+      catalog.skills.find((s) => s.id === 'ui-interaction-sweep')?.positive.prompt &&
+    interactionSweep.skills_unnecessary.includes('ui-interaction-design') &&
+    interactionSweepBoundary?.skills_active.includes('ui-interaction-design') &&
+    interactionSweepBoundary.skills_unnecessary.includes('ui-interaction-sweep'),
+  'Surface-wide interaction skill owns sweep work and yields component work to focused design',
+);
+check(
+  read('core/ui-interaction-intelligence.md').includes('“Clicked” is an event') &&
+    read('skills/ui-interaction-design/SKILL.md').includes('This skill remains self-contained') &&
+    read('skills/ui-interaction-sweep/SKILL.md').includes('This skill remains self-contained'),
+  'Interaction guidance separates actual state from click events and keeps both skills portable',
+);
+check(
+  placeholderWriting?.skills_active.includes('form-placeholder-writing') &&
+    placeholderWriting.prompt ===
+      catalog.skills.find((s) => s.id === 'form-placeholder-writing')?.positive.prompt &&
+    placeholderWriting.context_to_read.includes(
+      'evaluation/fixtures/form-placeholders/PROJECT.md',
+    ) &&
+    placeholderBoundary?.skills_active.includes('forms-validation') &&
+    placeholderBoundary.skills_unnecessary.includes('form-placeholder-writing'),
+  'Form placeholder writing uses supplied field evidence and yields validation work to its owner',
+);
+check(
+  read('skills/form-placeholder-writing/SKILL.md').includes(
+    'Use the existing placeholder or muted-text token',
+  ) &&
+    read('skills/form-placeholder-writing/SKILL.md').includes('must not look disabled') &&
+    read('evaluation/fixtures/form-placeholders/PROJECT.md').includes('--text-placeholder'),
+  'Placeholder guidance preserves visual tokens and readable subordinate hierarchy',
 );
 const impactWorkflow = read('workflows/impact-to-evidence.md');
 check(

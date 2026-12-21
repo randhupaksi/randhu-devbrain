@@ -1,6 +1,6 @@
 # Behavior Scenario Overview
 
-The maintained suite lives in [evaluation/scenarios.yaml](../evaluation/scenarios.yaml). Its procedure, scoring rubric, prerequisites, and limitations are documented in the [evaluation guide](../evaluation/README.md). The current suite has 162 scenarios.
+The maintained suite lives in [evaluation/scenarios.yaml](../evaluation/scenarios.yaml). Its procedure, scoring rubric, prerequisites, and limitations are documented in the [evaluation guide](../evaluation/README.md). The unreleased working tree has 168 scenarios.
 
 ## What the suite covers
 
@@ -14,10 +14,12 @@ Cases 131–134 cover MCP tool design and comparative agent evaluation. The boun
 
 Cases 136 and 137 cover creative dashboard direction and a focused table interaction that preserves the existing direction. Cases 138 and 139 cover the connected public journey and its boundary with operational dashboard work. Cases 140–142 define selective reload, explicitly full DevBrain reload, and the boundary with lost conversation history. Cases 143–148 cover source-backed project readiness, evidence-labeled cross-layer impact, implementation-to-acceptance evidence, and proportional boundaries for small edits. Cases 149–162 extend workflow reliability with side-question continuity and scoped cancellation, single-task routing boundaries, recurring CI failure diagnosis, reference evidence provenance, screenshot/source separation, repeated UI-QC reassessment, honest visual-check limits, shared-consumer regression checks, concurrent-repository continuity, import/export round trips, idempotent demo seeders, grounded provider-console guidance, and user-journey release evidence.
 
-The current manifest contains 44 skills. Older scenarios and release reports may use counts from their original snapshots; those historical counts are not the current package inventory.
+Cases 163–166 define focused interaction design for a few named controls and whole-surface interaction sweeps, with reciprocal scope boundaries. They test state selection, actual behavior, and avoiding blanket feedback recipes. Cases 167–168 cover project-grounded placeholder copy across a form and the boundary with validation/error-recovery work.
+
+The current unreleased manifest contains 47 skills. The stable 3.9.0 release remains a 44-skill package; older scenarios and release reports retain counts from their original snapshots.
 
 ## Reading results correctly
 
 Scenario definitions are behavior contracts, not observed model passes. Repository validators check structural consistency and selected regression conditions. Live Codex or Claude Code runs require actual host evidence and should be reported with the host, effective model when observable, mode, prompt, context, and limitations.
 
-The separate CLI host matrix covers loader discovery, instruction families, skill visibility, session modes, and host permissions. Matrix cases do not increase the 162 task-scenario count. A blocked prerequisite is not a successful model result. See the [3.1 reliability report](v3.1-reliability.md) for the benchmark comparison method and the [documentation index](README.md) for dated release records.
+The separate CLI host matrix covers loader discovery, instruction families, skill visibility, session modes, and host permissions. Matrix cases do not increase the 168 task-scenario count. A blocked prerequisite is not a successful model result. See the [3.1 reliability report](v3.1-reliability.md) for the benchmark comparison method and the [documentation index](README.md) for dated release records.

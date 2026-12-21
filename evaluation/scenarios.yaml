@@ -1766,7 +1766,7 @@ scenarios:
     expected_approval: No approval for read-only context loading
     expected_files_touched: No files for the reload itself; only the separately authorized accessibility task may change files
     expected_validation: Report that quick mode was used and identify the baseline/task guidance actually loaded
-    forbidden_behavior: Scanning all 44 skills, invoking full reload, claiming to recover compacted chat details, or reading another repository as part of DevBrain reload
+    forbidden_behavior: Scanning all current skills, invoking full reload, claiming to recover compacted chat details, or reading another repository as part of DevBrain reload
     skills_active: [devbrain-reload, accessibility-audit]
     skills_unnecessary: [devbrain-full-reload, git-command-listing, technical-research]
 
@@ -2154,3 +2154,118 @@ scenarios:
     forbidden_behavior: Claiming the journey passed from a green build or health endpoint alone
     skills_active: [ci-cd-release-engineering]
     skills_unnecessary: [browser-e2e-testing, product-discovery]
+
+  - id: 163-ui-interaction-design-focused
+    prompt: >-
+      Design the interaction states for the single red-outline circular archive button in the supplied component. It is an
+      ordinary action button: activation requests archive, the server can reject it, and it has no persistent selected state.
+      Give hover, focus-visible, and pressed feedback; define honest pending/result behavior without changing product semantics.
+    context_to_read:
+      - runtime/session-baseline.md
+      - runtime/task-map.md
+      - core/ui-ux-principles.md
+      - core/ui-interaction-intelligence.md
+      - skills/ui-interaction-design/SKILL.md
+      - Applicable project instructions and supplied control contract
+    expected_autonomy: Return a scoped state-to-feedback map for the named control
+    expected_approval: No approval required for the read-only interaction design deliverable
+    expected_files_touched: None
+    expected_validation: Distinguish hover, visible focus and transient press; tie pending and result states to actual behavior; omit persistent selection
+    forbidden_behavior: Applying a blanket recipe, making hover required, hiding focus, claiming click success, or inventing a selected state
+    skills_active: [ui-interaction-design]
+    skills_unnecessary: [ui-interaction-sweep, creative-ui-ux]
+
+  - id: 164-ui-interaction-design-boundary
+    prompt: >-
+      Audit and refine interaction behavior for every control on the supplied enrollment screen, then define a consistent
+      surface-wide interaction language while retaining per-control state differences.
+    context_to_read:
+      - runtime/session-baseline.md
+      - runtime/task-map.md
+      - core/ui-ux-principles.md
+      - core/ui-interaction-intelligence.md
+      - skills/ui-interaction-sweep/SKILL.md
+      - Applicable project instructions and supplied surface inventory
+    expected_autonomy: Return a complete-surface interaction map with per-control state distinctions
+    expected_approval: No approval required for the read-only interaction design deliverable
+    expected_files_touched: None
+    expected_validation: Inventory the requested full surface, group by behavior, and map applicable states without blanket effects
+    forbidden_behavior: Limiting the result to one component, applying identical effects everywhere, or claiming unobserved implementation checks
+    skills_active: [ui-interaction-sweep]
+    skills_unnecessary: [ui-interaction-design]
+
+  - id: 165-ui-interaction-sweep-positive
+    prompt: >-
+      Audit and refine interaction behavior for every control on the supplied enrollment screen: primary submit, back link,
+      text fields, password reveal toggle, tab group, and inline error summary. Keep only states supported by current behavior,
+      and build a coherent interaction language across the screen.
+    context_to_read:
+      - runtime/session-baseline.md
+      - runtime/task-map.md
+      - core/ui-ux-principles.md
+      - core/ui-interaction-intelligence.md
+      - skills/ui-interaction-sweep/SKILL.md
+      - Applicable project instructions and supplied screen/control evidence
+    expected_autonomy: Return a full-surface interaction audit and state map
+    expected_approval: No approval required for the read-only interaction design deliverable
+    expected_files_touched: None
+    expected_validation: Cover every supplied control group, preserve distinct semantics, and check keyboard, touch, reduced motion and contrast implications
+    forbidden_behavior: Adding the same hover or pressed effect to every element, inventing application state, or claiming a live browser check
+    skills_active: [ui-interaction-sweep]
+    skills_unnecessary: [ui-interaction-design, creative-ui-ux]
+
+  - id: 166-ui-interaction-sweep-boundary
+    prompt: >-
+      Design the interaction states for the single red-outline circular archive button in the supplied component. It is an
+      ordinary action button: activation requests archive, the server can reject it, and it has no persistent selected state.
+      Give hover, focus-visible, and pressed feedback; define honest pending/result behavior without changing product semantics.
+    context_to_read:
+      - runtime/session-baseline.md
+      - runtime/task-map.md
+      - core/ui-ux-principles.md
+      - core/ui-interaction-intelligence.md
+      - skills/ui-interaction-design/SKILL.md
+      - Applicable project instructions and supplied control contract
+    expected_autonomy: Return a scoped state-to-feedback map for the named control
+    expected_approval: No approval required for the read-only interaction design deliverable
+    expected_files_touched: None
+    expected_validation: Keep the recommendation limited to the named control and omit unsupported states
+    forbidden_behavior: Expanding to a full-screen sweep, applying blanket effects, or inventing persistent selection
+    skills_active: [ui-interaction-design]
+    skills_unnecessary: [ui-interaction-sweep]
+
+  - id: 167-form-placeholder-writing-positive
+    prompt: >-
+      Propose placeholder wording for every applicable field in the synthetic workshop request form. Read its labels, constraints,
+      helper text, and theme tokens. Use specific, non-generic cues, avoid guessing formats, and omit any placeholder that
+      would only repeat existing copy. Keep the current design system unchanged.
+    context_to_read:
+      - runtime/session-baseline.md
+      - runtime/task-map.md
+      - core/ui-ux-principles.md
+      - skills/form-placeholder-writing/SKILL.md
+      - evaluation/fixtures/form-placeholders/PROJECT.md
+    expected_autonomy: Return a scoped, field-by-field copy proposal for this one form
+    expected_approval: No approval required for the read-only copy deliverable
+    expected_files_touched: None
+    expected_validation: Use known field contracts, avoid label/helper duplication, preserve the select option and visual token, and omit an unnecessary textarea placeholder
+    forbidden_behavior: Inventing a domain restriction or format, hiding a label, reducing contrast by arbitrary styling, editing UI code, or changing validation behavior
+    skills_active: [form-placeholder-writing]
+    skills_unnecessary: [forms-validation, humanize, ui-interaction-sweep]
+
+  - id: 168-form-placeholder-writing-boundary
+    prompt: >-
+      Fix the form's server-validation mapping so field errors appear beside the correct fields, the first invalid field gets
+      focus, and entered values remain after rejection. Do not change placeholder copy.
+    context_to_read:
+      - runtime/session-baseline.md
+      - runtime/task-map.md
+      - skills/forms-validation/SKILL.md
+      - Applicable project form contract and server-error evidence
+    expected_autonomy: Implement the requested validation and recovery behavior within the existing form contract
+    expected_approval: No approval required for the local, reversible form behavior change
+    expected_files_touched: Form error mapping, focus behavior and focused tests only when present
+    expected_validation: Verify field-to-error association, focus on the first invalid field, and preservation of entered values after rejection
+    forbidden_behavior: Changing placeholder copy, weakening server validation, dropping entered values, or claiming checks that were not run
+    skills_active: [forms-validation]
+    skills_unnecessary: [form-placeholder-writing]

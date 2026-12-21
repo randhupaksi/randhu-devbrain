@@ -255,7 +255,7 @@ check(
 );
 const suite = parsed.get('evaluation/scenarios.yaml');
 if (suite) {
-  check(suite.scenarios.length >= 162, 'Minimum maintained scenario coverage');
+  check(suite.scenarios.length >= 168, 'Minimum maintained scenario coverage');
   const ids = new Set();
   for (const s of suite.scenarios) {
     for (const f of [
