@@ -2,7 +2,8 @@
 
 ## Unreleased
 
-- Correct the current 44-skill inventory and separate dated 24-/30-skill evidence from the maintained skill-system guide. Clarify Codex CLI skill-description visibility, refresh the host matrix scope and observations, surface per-skill contract depth, add change-specific validation guidance, and remove obsolete copyable commands from the v2 Git archive.
+- Clarify the 44-skill stable 3.9.0 baseline and separate dated 24-/30-skill evidence from the maintained skill-system guide. Document current Codex CLI skill-description visibility, refresh the host matrix scope, surface per-skill contract depth, add change-specific validation guidance, and remove obsolete copyable commands from the v2 Git archive.
+- Add `ui-interaction-design` for a few named controls and `ui-interaction-sweep` for a complete screen or bounded surface family, with shared state-to-feedback reasoning, selective task routing, package metadata, and four positive/boundary scenario contracts. Add `form-placeholder-writing` for field-specific cues that respect verified form rules, existing visual hierarchy, and design-system tokens. The manifest release remains 3.9.0; this unreleased working tree now contains 47 skills and 168 task contracts. Native host behavior has not been evaluated.
 
 ## 3.9.0 — 2026-12-17 (stable source package; native behavior pending)
 

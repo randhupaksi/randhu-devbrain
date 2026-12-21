@@ -1,11 +1,13 @@
 # DevBrain Module Ownership
 
-This map describes stable source package DevBrain 3.9.0. Markdown and YAML define current behavior; no DOCX is needed to interpret or update the system. Native behavior for the new workflow-reliability guidance and live host discovery remains pending, as recorded in the scoped release evidence.
+This map describes the current Markdown/YAML source. The manifest remains at stable release 3.9.0 while this unreleased checkout adds interaction and placeholder-copy guidance. No DOCX is needed to interpret or update the system. Native behavior for the new specialists and live host discovery remains unobserved.
 
 | Concern | Current owner |
 |---|---|
 | Developer identity and engineering quality | `core/developer-profile.md`; `core/engineering-principles.md` |
 | UI/UX quality, design direction, and visual review | `core/ui-ux-principles.md`; `core/ui-design-intelligence.md`; `workflows/ui-task.md` |
+| Contextual control states and surface-wide interaction feedback | `core/ui-interaction-intelligence.md`; `ui-interaction-design` for a few controls; `ui-interaction-sweep` for a complete screen or bounded surface family |
+| Contextual form placeholder wording and visual-system fit | `skills/form-placeholder-writing/SKILL.md`; reads actual form contracts and preserves existing placeholder tokens |
 | Cross-surface creative art direction and expressive interaction | `skills/creative-ui-ux/SKILL.md`; `skills/creative-ui-ux/references/creative-direction-playbook.md` |
 | Creative public landing pages and supporting visitor journeys | `skills/marketing-portfolio-ui-ux/SKILL.md`; `skills/marketing-portfolio-ui-ux/references/creative-public-experiences.md`; `core/ui-product-contexts.md` |
 | Design system and component consistency | `core/design-system-intelligence.md`; `design-system-architect` |
@@ -42,7 +44,7 @@ This is an ownership map, not a required chain of files. A focused task usually 
 
 ## Current package facts
 
-The manifest owns the stable v3.9.0 package version and 44-skill inventory. The suite has 162 task contracts and 22 benchmark cases, six of which form the focused 3.7 comparison. See the [3.9 release evidence](v3.9-workflow-reliability.md) for current capability limits and the [3.7 evaluation guide](v3.7-evaluation.md) for historical benchmark evidence.
+The manifest release remains stable v3.9.0. The unreleased working tree contains 47 packaged skills and 168 task contracts; the 22 benchmark cases remain unchanged, six of which form the focused 3.7 comparison. See the [changelog](../CHANGELOG.md) for unreleased scope, the [3.9 release evidence](v3.9-workflow-reliability.md) for stable capability limits, and the [3.7 evaluation guide](v3.7-evaluation.md) for historical benchmark evidence.
 
 ## Relationship model
 

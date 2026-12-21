@@ -1,6 +1,6 @@
 # DevBrain Skill System
 
-The stable DevBrain 3.9.0 source package contains 44 source skills. DevBrain is a portable instruction system for the host model, not additional training, and it requires no third-party skill package or service. Skills give task-specific guidance while task routing helps keep unrelated instructions out of an ordinary session. This guide explains current ownership, selection, packaging, and evidence; the [changelog](../CHANGELOG.md) keeps the release-by-release history.
+The latest stable manifest release remains DevBrain 3.9.0. This unreleased working tree contains 47 source skills, including two interaction specialists and a form-placeholder copy specialist. DevBrain is a portable instruction system for the host model, not additional training, and it requires no third-party skill package or service. Skills give task-specific guidance while task routing helps keep unrelated instructions out of an ordinary session. This guide explains current ownership, selection, packaging, and evidence; the [changelog](../CHANGELOG.md) keeps release history and unreleased scope.
 
 ## Ownership and collaboration
 
@@ -8,7 +8,7 @@ The [catalog](../skills/catalog.yaml) is the maintenance owner of each skill's r
 
 | Area | Skills |
 |---|---|
-| Interface and voice | enterprise-ui-ux, marketing-portfolio-ui-ux, design-system-architect, accessibility-audit, humanize |
+| Interface, interaction, form writing, and voice | enterprise-ui-ux, creative-ui-ux, marketing-portfolio-ui-ux, ui-interaction-design, ui-interaction-sweep, form-placeholder-writing, design-system-architect, accessibility-audit, humanize |
 | Application implementation | architecture-refactor, backend-feature-engineering, frontend-state-management, forms-validation, realtime-systems |
 | Contracts and data | api-contracts, database-engineering, database-query-optimization, server-caching |
 | Trust boundaries | auth-security, application-security-review |
@@ -30,13 +30,16 @@ For a slow dashboard, frontend-performance first locates the dominant cost. A su
 
 Skill discovery depends on the host and its exposed metadata. The agent identifies the requested deliverable, consults the matching task-map route, and reads the primary skill when it adds task-specific decisions. It loads references only when they answer an active question. Codex CLI 0.176.0 and later omit skill descriptions from the default initial list. Task-map routes and skill names remain explicit selection cues. The optional `features.omit_skill_descriptions = false` setting restores description visibility and requires a session restart. DevBrain does not change this user setting automatically. See [Codex adapter notes](../adapters/codex/README.md) and the [CLI host matrix](../evaluation/cli-host-matrix.yaml).
 
-This keeps a 44-skill package usable without adding all 44 instructions to every session. The reload skills have separate activation boundaries: `devbrain-reload` stays selective, while `devbrain-full-reload` reads all current DevBrain source material only on explicit request.
+This keeps the 47-skill working inventory usable without adding all 47 instructions to every session. The reload skills have separate activation boundaries: `devbrain-reload` stays selective, while `devbrain-full-reload` reads all current DevBrain source material only on explicit request.
 
 For genuinely mixed work, the catalog's collaborator entry names the artifact to hand off. A useful handoff includes accepted facts, relevant source locations, constraints that must survive, open decisions, the artifact produced, and verification actually performed. The receiving skill owns its distinct result. Skill names do not grant permission, trigger external operations, or require a fixed sequence.
 
 | Example request | Primary owner | Add another owner when... |
 |---|---|---|
 | Change dashboard hierarchy while preserving behavior | `enterprise-ui-ux` | A distinct state/cache defect or shared token contract needs work |
+| Refine feedback for one named button | `ui-interaction-design` | A distinct shared component contract needs work |
+| Audit interaction states for every control on a page | `ui-interaction-sweep` | A distinct art-direction or operational workflow outcome needs another owner |
+| Write specific placeholders for the target fields in a form | `form-placeholder-writing` | Validation behavior or a broad voice pass is a separate outcome |
 | Implement an API use case with an accepted contract | `backend-feature-engineering` | Wire compatibility is unresolved, persistence invariants change, or durable external work is required |
 | Diagnose a confirmed cross-service outage | `observability-debugging` | A separate service target, capacity, or recovery design is requested |
 | Review a proposed hosted database rename | `cloud-infrastructure-engineering` | A user-journey target or recovery objective also needs to be defined |
@@ -48,13 +51,13 @@ The [skill selection guide](../runtime/skill-selection.md) and [catalog](../skil
 
 Each existing skill retains its established references and purpose. Its collaboration section now states a concrete input, output, optional handoff, and a failure check particular to its domain: selection semantics for product UI; authentic claims and CTA outcomes for marketing; theme/consumer compatibility for design systems; side-effect timing during refactors; comparable performance measurements; async focus/announcements; deterministic concurrency tests; proposed-versus-current documentation; and localization structure versus translatable copy.
 
-Shared experience quality remains in `core/ui-ux-principles.md`; task-ranked visual hierarchy, direction, and critique live in `core/ui-design-intelligence.md`; composition/style vocabulary and product-context lenses load only when relevant. Chart and platform decisions route to their dedicated modules. These canonical core modules provide the operating guidance and trust boundaries. This deepens the three existing UI skills without adding a thirty-first skill or third-party runtime.
+Shared experience quality remains in `core/ui-ux-principles.md`; state-to-feedback decisions live in `core/ui-interaction-intelligence.md`; task-ranked hierarchy, direction, and critique live in `core/ui-design-intelligence.md`. Composition/style vocabulary and product-context lenses load only when relevant. Chart and platform decisions route to their dedicated modules. The interaction specialists choose by scope and do not replace the existing visual-direction, operational, marketing, design-system, or accessibility owners.
 
 Project instructions and active user intent still determine the stack, product semantics, and authorization. Skills use established tooling and explain unavailable checks. Reviews stay read-only; implementation requests proceed within their existing scope. Preparing a migration or pipeline does not authorize running it against a real environment.
 
 ## Packaging and evaluation
 
-The installer reads all 44 managed skill IDs directly from the manifest. Simulated-home installer checks cover source/Codex/Claude payload parity, updates, idempotency, and preservation of user instructions. Repository changes do not install into real host profiles unless the user explicitly requests installation. The release status does not convert scenario contracts into observed model behavior; the evidence below remains bounded by its recorded fixtures and runs.
+The installer reads all 47 managed skill IDs directly from the manifest. Simulated-home installer checks cover source/Codex/Claude payload parity, updates, idempotency, and preservation of user instructions. Real host updates require an explicit user request. Scenario contracts describe expected behavior and do not count as observed model results.
 
 ### Add or change a skill
 

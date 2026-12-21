@@ -1,6 +1,6 @@
 # DevBrain Documentation
 
-DevBrain 3.9.0 is the current stable source package. It contains 44 portable skills and 162 task behavior contracts; Markdown and YAML are the maintained operational sources. Native validation for new 3.9 behaviors and live host discovery remains pending. This page is a guide to the current source owners and dated release evidence.
+The manifest's latest stable release is DevBrain 3.9.0. This checkout's unreleased interaction and placeholder-copy work contains 47 portable skills and 168 task behavior contracts; Markdown and YAML remain the maintained operational sources. The new skills have structural contracts but no native Codex/Claude behavior results yet. This page is a guide to current source owners and dated release evidence.
 
 ## New to DevBrain?
 
@@ -26,6 +26,7 @@ The installer can confirm file placement and integrity; it cannot prove native h
 | Set up project instructions or optional context | [Project context workflow](../workflows/project-context-setup.md), [templates](../project-templates/README.md) |
 | Understand a verification command or behavior evaluation | [Evaluation procedure](../evaluation/README.md), [scenario overview](evaluation-scenarios.md) |
 | Review deep editing or natural UI text | [Humanize guidance](humanize.md) |
+| Write context-specific form placeholders that follow existing UI tokens | [Form Placeholder Writing skill](../skills/form-placeholder-writing/SKILL.md) |
 | Create distinctive art direction across product surfaces | [Creative UI/UX skill](../skills/creative-ui-ux/SKILL.md), [creative direction playbook](../skills/creative-ui-ux/references/creative-direction-playbook.md), and [3.5 guide](v3.5-creative-ui-ux.md) |
 | Design a creative landing page and its supporting visitor routes | [3.5 Creative UI/UX guide](v3.5-creative-ui-ux.md), [public-experience reference](../skills/marketing-portfolio-ui-ux/references/creative-public-experiences.md), and [marketing and portfolio skill](../skills/marketing-portfolio-ui-ux/SKILL.md) |
 | Maintain project documentation | [Project documentation guidance](project-documentation.md) |

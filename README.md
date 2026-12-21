@@ -37,7 +37,7 @@ For an existing installation, use the [update and recovery guide](install/README
 
 ## Current package status
 
-This checkout is **DevBrain 3.9.0**, a stable source package. It sharpens multi-brief continuity, repeated-failure diagnosis, reference evidence, UI quality review, and operational verification. Repository, synthetic contract, and installer checks cover the source package; native Codex/Claude behavior for the new guidance remains pending. Stable describes the maintained source and tested contracts, not universal host parity or measured model-quality gains. See the [3.9 release evidence](docs/v3.9-workflow-reliability.md) and [dated evaluation index](docs/README.md#dated-release-evidence) for scope and limits.
+The manifest's latest stable release is **DevBrain 3.9.0**. This checkout contains unreleased interaction and form-placeholder work: 47 packaged skills and 168 task contracts. Repository, synthetic contract, and installer checks describe source integrity; they do not establish native Codex/Claude discovery or model behavior. See the [3.9 release evidence](docs/v3.9-workflow-reliability.md), [current documentation index](docs/README.md), and [changelog](CHANGELOG.md) for release scope and limits.
 
 ## How the repository is organized
 
@@ -48,7 +48,7 @@ This checkout is **DevBrain 3.9.0**, a stable source package. It sharpens multi-
 | `safety/` | Cross-cutting safeguards and deeper risk analysis |
 | `workflows/` | Task procedures, handoffs, debugging, project context, and delivery |
 | `prompts/` | Short commands with intent, mode, and routing |
-| `skills/` | 44 portable specialists selected by outcome |
+| `skills/` | 47 portable specialists selected by outcome in this unreleased checkout |
 | `adapters/` and `install/` | Codex/Claude loader templates and explicit installer/updater |
 | `project-templates/` | Optional project context documents with clear ownership |
 | `evaluation/` | Behavior contracts, package checks, and maintenance-only evaluation tools |
