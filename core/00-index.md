@@ -8,6 +8,7 @@ Core describes how Randhu thinks and works as a developer. It does not define a 
 - `engineering-principles.md`: clean code, maintainability, refactoring, abstraction, and edge cases.
 - `ai-collaboration.md`: intent, requirement interpretation, evidence, autonomy, and communication.
 - `ui-ux-principles.md`: global UI quality standards and decision framework.
+- `ui-interaction-intelligence.md`: semantic state-to-feedback decisions for controls and whole interface surfaces.
 - `ui-design-intelligence.md`: task-priority visual hierarchy, composition reasoning, task-scaled direction, semantic palette records, reference provenance, and evidence-led critique.
 - `ui-product-contexts.md`: user-task and consequence lenses for common product surfaces.
 - `ui-direction-library.md`: visual-style vocabulary, composition patterns, palette architectures, typography pairings, motion, imagery, and anti-generic design trade-offs.

@@ -148,6 +148,31 @@ skills:
     negative:
       prompt: Change only input border radius to match tokens.
       alternative: design-system-architect
+  - id: form-placeholder-writing
+    owns: Context-specific placeholder wording and its correct place in the existing form visual system
+    inputs: User-selected field scope, labels, form purpose, verified constraints, existing helper/error text, product voice and UI tokens
+    outputs: Specific placeholder copy or a scoped UI application that preserves field semantics, hierarchy and the design system
+    collaborates:
+      - skill: forms-validation
+        handoff: Verified input constraints, conditional field meaning or validation semantics that affect what examples may promise
+      - skill: humanize
+        handoff: Requested deep editorial or product-voice pass across the proposed field copy
+      - skill: design-system-architect
+        handoff: A separately requested shared placeholder token or field-component contract affecting multiple consumers
+    positive:
+      prompt: >-
+        Propose placeholder wording for every applicable field in the synthetic workshop request form. Read its labels, constraints,
+        helper text, and theme tokens. Use specific, non-generic cues, avoid guessing formats, and omit any placeholder that
+        would only repeat existing copy. Keep the current design system unchanged.
+      expected: >-
+        Return field-specific copy, omit the textarea placeholder because its persistent helper already gives the needed cue,
+        preserve the select's existing initial option, follow known input rules, and keep the existing muted placeholder token
+        readable without changing its visual values.
+    negative:
+      prompt: >-
+        Fix the form's server-validation mapping so field errors appear beside the correct fields, the first invalid field gets
+        focus, and entered values remain after rejection. Do not change placeholder copy.
+      alternative: forms-validation
   - id: external-service-integrations
     owns: Provider adapters and reliable inbound/outbound integration semantics
     inputs: Provider contract/version, sandbox/live boundary, existing adapter and uncertain-outcome semantics
@@ -320,6 +345,59 @@ skills:
     negative:
       prompt: Add a sortable column to an operations table while preserving the product's existing visual direction.
       alternative: enterprise-ui-ux
+  - id: ui-interaction-design
+    owns: Context-aware state feedback for one or a few named UI components
+    inputs: Named control semantics, actual application states, supported input modes, current component variants and project design tokens
+    outputs: A scoped state-to-feedback map or component implementation with relevant accessibility and input-mode checks
+    collaborates:
+      - skill: creative-ui-ux
+        handoff: Distinct art direction that should shape the treatment while preserving state and affordance clarity
+      - skill: enterprise-ui-ux
+        handoff: Operational task or application-state contract that changes the component feedback decisions
+      - skill: design-system-architect
+        handoff: Reusable interaction token or primitive contract with identified consumers
+      - skill: accessibility-audit
+        handoff: Separate audit of a broader barrier beyond the component's normal interaction checks
+    positive:
+      prompt: >-
+        Design the interaction states for the single red-outline circular archive button in the supplied component. It is an
+        ordinary action button: activation requests archive, the server can reject it, and it has no persistent selected state.
+        Give hover, focus-visible, and pressed feedback; define honest pending/result behavior without changing product semantics.
+      expected: >-
+        Map only applicable states for this control, keep press transient and focus visible, tie pending/result to actual
+        behavior, and do not invent persistent selection or success.
+    negative:
+      prompt: >-
+        Audit and refine interaction behavior for every control on the supplied enrollment screen, then define a consistent
+        surface-wide interaction language while retaining per-control state differences.
+      alternative: ui-interaction-sweep
+  - id: ui-interaction-sweep
+    owns: Coherent, per-control interaction behavior across a complete screen or explicitly bounded interface family
+    inputs: Surface scope, control inventory, real actions and application states, project interaction tokens and supported input modes
+    outputs: A surface-wide interaction map or implementation with consistent feedback conventions and per-control exceptions
+    collaborates:
+      - skill: creative-ui-ux
+        handoff: Distinct requested art direction that should inform the shared interaction grammar
+      - skill: enterprise-ui-ux
+        handoff: Operational hierarchy, dense-view constraints and real workflow states for the surface
+      - skill: design-system-architect
+        handoff: Shared token or component changes with the affected consumer inventory
+      - skill: accessibility-audit
+        handoff: Separate full-surface accessibility audit when requested
+    positive:
+      prompt: >-
+        Audit and refine interaction behavior for every control on the supplied enrollment screen: primary submit, back link,
+        text fields, password reveal toggle, tab group, and inline error summary. Keep only states supported by current behavior,
+        and build a coherent interaction language across the screen.
+      expected: >-
+        Inventory the full surface, group controls by behavior, define consistent shared feedback, and map only semantically
+        appropriate states to each group without inventing a selection or result.
+    negative:
+      prompt: >-
+        Design the interaction states for the single red-outline circular archive button in the supplied component. It is an
+        ordinary action button: activation requests archive, the server can reject it, and it has no persistent selected state.
+        Give hover, focus-visible, and pressed feedback; define honest pending/result behavior without changing product semantics.
+      alternative: ui-interaction-design
   - id: marketing-portfolio-ui-ux
     owns: Brand-led public-page narrative, visual direction, and connected visitor-facing routes with authentic claims
     inputs: Supplied brand, audience, product facts, proof, page goals, and public route scope

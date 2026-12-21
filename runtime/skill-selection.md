@@ -12,6 +12,8 @@ For an ambiguous request, identify the deliverable the user will review and the 
 | Database correctness vs speed | database-engineering owns invariants/evolution; database-query-optimization needs a query bottleneck and preserves results |
 | Auth vs broad security review | auth-security owns identity/access policy; application-security-review traces exploitable trust-boundary paths |
 | UI vs state/forms | UI skills own composition; frontend-state-management owns state/cache lifecycles; forms-validation owns input/submission semantics |
+| Interaction scope vs art direction | `ui-interaction-design` maps states for a few named controls; `ui-interaction-sweep` covers a whole screen or bounded surface family; `creative-ui-ux` owns cross-surface art direction |
+| Placeholder wording vs form behavior | `form-placeholder-writing` owns context-specific field cues and their design-system fit; `forms-validation` owns validation, submission, and recovery semantics; `humanize` owns a separate deep voice pass |
 | Creative direction vs surface workflow | creative-ui-ux owns cross-surface art direction when that is a central outcome; enterprise-ui-ux and marketing-portfolio-ui-ux retain operational and visitor-journey outcomes |
 | Design system vs refactor | design-system-architect owns shared visual contracts; architecture-refactor owns responsibilities/dependency direction |
 | Testing vs browser implementation | testing-strategy selects useful coverage; browser-e2e-testing implements actual browser journeys |

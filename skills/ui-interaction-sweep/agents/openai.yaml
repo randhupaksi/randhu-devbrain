@@ -1,0 +1,7 @@
+interface:
+  display_name: "UI Interaction Sweep"
+  short_description: "Create coherent interactions across a full screen"
+  default_prompt: "Use $ui-interaction-sweep to audit and refine interaction states across this complete interface."
+
+policy:
+  allow_implicit_invocation: true

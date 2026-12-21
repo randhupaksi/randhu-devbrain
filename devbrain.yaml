@@ -111,6 +111,8 @@ bootstrap:
 
 skills:
   - creative-ui-ux
+  - ui-interaction-design
+  - ui-interaction-sweep
   - git-command-listing
   - devbrain-reload
   - devbrain-full-reload
@@ -133,6 +135,7 @@ skills:
   - application-security-review
   - frontend-state-management
   - forms-validation
+  - form-placeholder-writing
   - external-service-integrations
   - background-jobs-queues
   - file-storage-uploads

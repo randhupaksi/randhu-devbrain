@@ -1,0 +1,7 @@
+interface:
+  display_name: "Form Placeholder Writing"
+  short_description: "Write useful, context-aware form placeholders"
+  default_prompt: "Use $form-placeholder-writing to improve placeholder wording in the fields I specify."
+
+policy:
+  allow_implicit_invocation: true

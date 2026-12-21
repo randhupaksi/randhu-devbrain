@@ -1,0 +1,7 @@
+interface:
+  display_name: "UI Interaction Design"
+  short_description: "Design meaningful states for a few UI controls"
+  default_prompt: "Use $ui-interaction-design to map or refine the meaningful interaction states for these controls."
+
+policy:
+  allow_implicit_invocation: true
