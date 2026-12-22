@@ -72,7 +72,7 @@ The installer uses preflight, staging, integrity checks, backups, and managed te
 
 `runtime/full-context.md` and `runtime/core-compact.md` remain compatibility entry points for older loaders. There is no generated monolithic prompt to rebuild, no model binding, and no background runtime, database, or product CLI. Validators and benchmark tools are manual maintenance utilities.
 
-The v2 labels in the compatibility entrypoint and session baseline describe the retained loader/context format, not the package release. The manifest devbrain.yaml owns the latest stable release version; the current unreleased working tree contains 47 skills and 168 scenario contracts. The changelog separates this work from the stable 3.9.0 release. Native host behavior for new interaction and placeholder-copy guidance remains unobserved.
+The v2 labels in the compatibility entrypoint and session baseline describe the retained loader/context format, not the package release. The manifest devbrain.yaml owns the latest stable release version. Stable patch 3.9.1 contains 49 skills and 175 scenario contracts; source and synthetic evidence is recorded in the [3.9.1 performance/UI report](v3.9.1-performance-optimization.md) and [Production Change Review addendum](v3.9.1-production-change-review.md). Native behavior for the new interaction, placeholder-writing, full-stack optimization, and production-review guidance remains unobserved.
 
 ## Change propagation
 

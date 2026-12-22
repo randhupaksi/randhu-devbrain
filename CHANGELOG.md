@@ -2,8 +2,14 @@
 
 ## Unreleased
 
-- Clarify the 44-skill stable 3.9.0 baseline and separate dated 24-/30-skill evidence from the maintained skill-system guide. Document current Codex CLI skill-description visibility, refresh the host matrix scope, surface per-skill contract depth, add change-specific validation guidance, and remove obsolete copyable commands from the v2 Git archive.
-- Add `ui-interaction-design` for a few named controls and `ui-interaction-sweep` for a complete screen or bounded surface family, with shared state-to-feedback reasoning, selective task routing, package metadata, and four positive/boundary scenario contracts. Add `form-placeholder-writing` for field-specific cues that respect verified form rules, existing visual hierarchy, and design-system tokens. The manifest release remains 3.9.0; this unreleased working tree now contains 47 skills and 168 task contracts. Native host behavior has not been evaluated.
+## 3.9.1 — 2026-12-22 (stable source patch; native skill behavior pending)
+
+- Make specialist selection proactive and scope-aware: skip optional skills for minor generic work, load a clear primary owner for bounded specialized tasks, and consult task routing for medium or larger work without requiring `$skill` invocation. Preserve one-owner routing and host-specific behavior limits.
+- Clarify the stable 3.9.0 baseline and separate historical 24-/30-skill evidence from the current skill-system guide. Document Codex CLI skill-description visibility, refresh host-matrix scope and per-skill contract depth, add change-specific validation guidance, and remove obsolete v2 Git archive commands.
+- Add `ui-interaction-design` for a few named controls and `ui-interaction-sweep` for a complete screen or bounded surface family, with shared state-to-feedback reasoning, selective routing, and four positive/boundary contracts. Add `form-placeholder-writing` for evidence-grounded field cues that preserve existing form rules and visual tokens, with two positive/boundary contracts.
+- Add `fullstack-performance-optimization` for user-selected frontend, API/backend, or cross-layer optimization. Preserve the current UI/design system and API/data semantics by default; keep narrow frontend and measured database-query ownership with their existing specialist skills. Add API-only, cross-layer, frontend-only, and refactor-boundary contracts.
+- Add `production-change-review` for evidence-based, read-only review of local changes before production action, including data/client and consumer impact. Distinguish a Git push from a production deployment and report bounded readiness status without claiming zero risk. Add synthetic hold, conditional-readiness, and Git-boundary scenarios.
+- Keep the 22 benchmark cases unchanged. The maintained package contains 49 skills and 175 task behavior contracts. Source and synthetic validation are recorded in the [3.9.1 performance/UI report](docs/v3.9.1-performance-optimization.md) and [Production Change Review addendum](docs/v3.9.1-production-change-review.md); native behavior remains unobserved for the new review skill.
 
 ## 3.9.0 — 2026-12-17 (stable source package; native behavior pending)
 

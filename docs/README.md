@@ -1,6 +1,6 @@
 # DevBrain Documentation
 
-The manifest's latest stable release is DevBrain 3.9.0. This checkout's unreleased interaction and placeholder-copy work contains 47 portable skills and 168 task behavior contracts; Markdown and YAML remain the maintained operational sources. The new skills have structural contracts but no native Codex/Claude behavior results yet. This page is a guide to current source owners and dated release evidence.
+The manifest's latest stable release is DevBrain 3.9.1, a patch in the 3.9 line. It contains 49 portable skills and 175 task behavior contracts; Markdown and YAML remain the maintained operational sources. Production Change Review has source, synthetic, and simulated-installer evidence; its native Codex/Claude behavior remains pending. This page is a guide to current source owners and dated release evidence.
 
 ## New to DevBrain?
 
@@ -23,10 +23,12 @@ The installer can confirm file placement and integrity; it cannot prove native h
 | Connect Codex or Claude Code to this checkout | [Installation, update, and recovery](../install/README.md) |
 | Start a full-stack project from a brief | [3.2 delivery guide](v3.2-delivery.md), [greenfield workflow](../workflows/greenfield-fullstack-delivery.md) |
 | Review hosted runtime or service recovery | [3.3 production delivery guide](v3.3-production-delivery.md) |
+| Review a specific local change for production or client-data risk | [Production Change Review skill](../skills/production-change-review/SKILL.md), [3.9.1 review evidence](v3.9.1-production-change-review.md) |
 | Set up project instructions or optional context | [Project context workflow](../workflows/project-context-setup.md), [templates](../project-templates/README.md) |
 | Understand a verification command or behavior evaluation | [Evaluation procedure](../evaluation/README.md), [scenario overview](evaluation-scenarios.md) |
 | Review deep editing or natural UI text | [Humanize guidance](humanize.md) |
 | Write context-specific form placeholders that follow existing UI tokens | [Form Placeholder Writing skill](../skills/form-placeholder-writing/SKILL.md) |
+| Optimize a selected frontend, API/backend, or cross-layer user journey | [Full-Stack Performance Optimization skill](../skills/fullstack-performance-optimization/SKILL.md) |
 | Create distinctive art direction across product surfaces | [Creative UI/UX skill](../skills/creative-ui-ux/SKILL.md), [creative direction playbook](../skills/creative-ui-ux/references/creative-direction-playbook.md), and [3.5 guide](v3.5-creative-ui-ux.md) |
 | Design a creative landing page and its supporting visitor routes | [3.5 Creative UI/UX guide](v3.5-creative-ui-ux.md), [public-experience reference](../skills/marketing-portfolio-ui-ux/references/creative-public-experiences.md), and [marketing and portfolio skill](../skills/marketing-portfolio-ui-ux/SKILL.md) |
 | Maintain project documentation | [Project documentation guidance](project-documentation.md) |
@@ -52,6 +54,7 @@ The documentation describes operational sources. It does not replace them. When 
 
 Release records preserve their original dates, package scope, and evidence. Their validation counts are specific to those revisions and environments. Earlier reports are not current command references or proof of behavior in a later host version.
 
+- **3.9.1 (stable source patch):** [Performance optimization and UI quality](v3.9.1-performance-optimization.md) and [Production Change Review](v3.9.1-production-change-review.md), including data-impact, release-readiness, and Git-push boundary guidance. Source/synthetic/installer evidence is recorded separately from pending native skill behavior.
 - **3.9.0 (stable source package):** [Workflow reliability](v3.9-workflow-reliability.md), with expanded coordination, recurring-failure, reference-evidence, UI-QC, and operation-verification contracts. Native agent behavior remains pending.
 - **3.8.0:** [Context reload](v3.8-context-reload.md), [read-only installation Doctor](v3.8-installation-doctor.md), and [project-to-delivery assurance](v3.8-project-to-delivery-assurance.md), with package/synthetic evidence and remaining native-host validation limits.
 - **3.7:** [Skill coverage, matched comparison, and installation evidence](v3.7-evaluation.md).

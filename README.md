@@ -8,15 +8,15 @@ Use DevBrain to carry reusable working principles across repositories while each
 
 ### What it helps with
 
-The skill set covers frontend and UI/UX, backend and APIs, data and security, architecture, testing, performance, operations, documentation, and product copy. The [skill catalog](skills/catalog.yaml) explains each skill's purpose and when another specialist may help.
+The skill set covers frontend and UI/UX, backend and APIs, data and security, architecture, testing, performance, operations, production-change review, documentation, and product copy. The [skill catalog](skills/catalog.yaml) explains each skill's purpose and when another specialist may help.
 
 ### What a typical task looks like
 
 1. Codex or Claude Code reads the session baseline and any applicable project instructions.
-2. DevBrain's task map points to relevant principles or a workflow; a specialist skill is selected when it adds guidance for the requested outcome.
+2. DevBrain's task map points to relevant principles or a workflow, and the agent proactively loads a matching specialist when a bounded or substantial outcome clearly belongs to it—even when the user does not name the skill.
 3. The agent completes the task and checks it against the project's contracts and verification steps when available.
 
-DevBrain keeps the scope proportional: a small task may need only the baseline, while a form feature can call for project UI conventions and focused validation guidance. A cross-domain task can use multiple specialists when their outputs connect. See [how DevBrain works](docs/architecture.md) for the loading model and source boundaries.
+DevBrain keeps the scope proportional: a small generic task may need only the baseline, while a focused form-copy task can proactively load its writing specialist. A cross-domain task can use multiple specialists only when their outputs connect. See [the skill-selection guide](docs/skill-system.md#how-skill-selection-works) and [how DevBrain works](docs/architecture.md) for the loading model and source boundaries.
 
 ## Try DevBrain
 
@@ -37,7 +37,7 @@ For an existing installation, use the [update and recovery guide](install/README
 
 ## Current package status
 
-The manifest's latest stable release is **DevBrain 3.9.0**. This checkout contains unreleased interaction and form-placeholder work: 47 packaged skills and 168 task contracts. Repository, synthetic contract, and installer checks describe source integrity; they do not establish native Codex/Claude discovery or model behavior. See the [3.9 release evidence](docs/v3.9-workflow-reliability.md), [current documentation index](docs/README.md), and [changelog](CHANGELOG.md) for release scope and limits.
+The manifest's latest stable release is **DevBrain 3.9.1**, a patch in the 3.9 release line. It contains 49 packaged skills and 175 task behavior contracts, including evidence-based review of local changes before production release. Source, synthetic, and installer checks are recorded separately from native Codex/Claude discovery and behavior. See the [3.9.1 performance/UI evidence](docs/v3.9.1-performance-optimization.md), [production change review evidence](docs/v3.9.1-production-change-review.md), [documentation index](docs/README.md), and [changelog](CHANGELOG.md).
 
 ## How the repository is organized
 
@@ -48,7 +48,7 @@ The manifest's latest stable release is **DevBrain 3.9.0**. This checkout contai
 | `safety/` | Cross-cutting safeguards and deeper risk analysis |
 | `workflows/` | Task procedures, handoffs, debugging, project context, and delivery |
 | `prompts/` | Short commands with intent, mode, and routing |
-| `skills/` | 47 portable specialists selected by outcome in this unreleased checkout |
+| `skills/` | 49 portable specialists selected by outcome in the current stable package |
 | `adapters/` and `install/` | Codex/Claude loader templates and explicit installer/updater |
 | `project-templates/` | Optional project context documents with clear ownership |
 | `evaluation/` | Behavior contracts, package checks, and maintenance-only evaluation tools |

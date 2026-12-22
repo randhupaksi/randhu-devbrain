@@ -1,6 +1,6 @@
 # DevBrain Module Ownership
 
-This map describes the current Markdown/YAML source. The manifest remains at stable release 3.9.0 while this unreleased checkout adds interaction and placeholder-copy guidance. No DOCX is needed to interpret or update the system. Native behavior for the new specialists and live host discovery remains unobserved.
+This map describes the current Markdown/YAML source. The manifest is stable release 3.9.1, a patch in the 3.9 line. No DOCX is needed to interpret or update the system. Native behavior for its new specialists and live host discovery remains unobserved.
 
 | Concern | Current owner |
 |---|---|
@@ -12,7 +12,7 @@ This map describes the current Markdown/YAML source. The manifest remains at sta
 | Creative public landing pages and supporting visitor journeys | `skills/marketing-portfolio-ui-ux/SKILL.md`; `skills/marketing-portfolio-ui-ux/references/creative-public-experiences.md`; `core/ui-product-contexts.md` |
 | Design system and component consistency | `core/design-system-intelligence.md`; `design-system-architect` |
 | Frontend and fullstack boundaries | `core/frontend-and-fullstack.md`; `core/api-backend-intelligence.md` |
-| Performance and evidence | `core/performance.md`; `frontend-performance` |
+| Performance and evidence | `core/performance.md`; `frontend-performance` for browser-only work; `fullstack-performance-optimization` for API/backend or cross-layer work |
 | Collaboration and natural communication | `core/ai-collaboration.md`; `humanize` for deep writing or voice work |
 | Safety and sensitive data | `safety/` plus concise always-available baseline boundaries |
 | Hosted runtime and production readiness | `cloud-infrastructure-engineering`, `reliability-engineering`, and `workflows/production-readiness-review.md` |
@@ -22,6 +22,7 @@ This map describes the current Markdown/YAML source. The manifest remains at sta
 | Explicit full DevBrain source reload | `skills/devbrain-full-reload/SKILL.md`; reports actual coverage and exclusions |
 | Read-only project context readiness | `skills/project-readiness-audit/SKILL.md`; source-backed facts, gaps, and task blockers |
 | Read-only cross-layer change impact | `skills/change-impact-analysis/SKILL.md`; evidence-linked consumers, contracts, and validation needs |
+| Read-only production change readiness and client/data impact | `skills/production-change-review/SKILL.md`; scoped diff evidence, bounded release status, and explicit unknowns |
 | Substantial change acceptance and evidence | `workflows/impact-to-evidence.md`; stable outcome IDs with observed result states |
 | Multiple ordered work items, side questions, and scope-specific cancellation | `workflows/multi-brief-coordination.md`; in-session queue only, with persistence by request |
 | Repeated agent-run consistency and comparison | `evaluation/repeatability-contract.yaml`; `evaluation/repeatability.cjs` summarizes human-reviewed runs |
@@ -44,7 +45,7 @@ This is an ownership map, not a required chain of files. A focused task usually 
 
 ## Current package facts
 
-The manifest release remains stable v3.9.0. The unreleased working tree contains 47 packaged skills and 168 task contracts; the 22 benchmark cases remain unchanged, six of which form the focused 3.7 comparison. See the [changelog](../CHANGELOG.md) for unreleased scope, the [3.9 release evidence](v3.9-workflow-reliability.md) for stable capability limits, and the [3.7 evaluation guide](v3.7-evaluation.md) for historical benchmark evidence.
+The manifest release is stable v3.9.1. The package contains 49 skills and 175 task contracts; the 22 benchmark cases remain unchanged, six of which form the focused 3.7 comparison. See the [3.9.1 performance/UI evidence](v3.9.1-performance-optimization.md), [3.9.1 Production Change Review evidence](v3.9.1-production-change-review.md), [3.9.0 reliability report](v3.9-workflow-reliability.md), and [3.7 evaluation guide](v3.7-evaluation.md) for release-specific scope and evidence.
 
 ## Relationship model
 
