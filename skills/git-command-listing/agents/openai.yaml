@@ -1,6 +1,6 @@
 interface:
   display_name: "Git Command Listing"
-  short_description: "Draft feature-split Git command lists"
-  default_prompt: "Use $git-command-listing to inspect the worktree and draft split Git commands."
+  short_description: "Draft copyable, feature-scoped Git commands"
+  default_prompt: "Use $git-command-listing to inspect the worktree and draft one copyable command block split by independent outcomes, with one git add command per commit group and specific scopes even when outcomes share a broader theme."
 policy:
   allow_implicit_invocation: true
