@@ -1,6 +1,6 @@
 # Selective Task Map
 
-Paths are relative to the DevBrain root. Read only relevant rows, then only the needed files; this table is not a required checklist. Reuse modules already active. Workflows describe steps; core describes rationale and decision frameworks. Choose one primary skill by outcome; add another only for a genuinely different subtask.
+Paths are relative to the DevBrain root. Use this map proactively; users do not need to invoke a skill by name. A micro/minor generic question or mechanical edit usually needs no specialist, while a bounded light-to-medium task with a clear skill-owned outcome should load its primary skill. For medium or larger tasks, consult the map before analysis or implementation. Judge scope by decisions, uncertainty, affected surfaces/contracts, dependencies, and verification burden, not prompt length or file count. Read only relevant rows and files; this is not a required checklist. Reuse modules already active. Workflows describe steps; core describes rationale and decision frameworks. Choose one primary skill by outcome; add another only for a genuinely different subtask. Respect explicit skill requests and explicit requests to skip optional skill loading.
 
 | Task / need | Modules to select | Primary skill when relevant |
 |---|---|---|
@@ -34,12 +34,14 @@ Paths are relative to the DevBrain root. Read only relevant rows, then only the 
 | Requested backend/API feature | `core/api-backend-intelligence.md`, `workflows/api-feature.md`, `safety/data-and-api-protection.md` | `backend-feature-engineering`; external provider boundaries use `external-service-integrations` |
 | Schema, transactions, migrations | `workflows/safe-data-migration.md`, `safety/data-and-api-protection.md` | `database-engineering`; execution keeps its existing approval boundary |
 | Frontend performance investigation or optimization | `core/performance.md`, `workflows/verification-reporting.md` | `frontend-performance` |
+| API/backend performance or requested cross-layer/whole-application optimization | `core/performance.md`, `core/api-backend-intelligence.md`, `workflows/verification-reporting.md`, `safety/data-and-api-protection.md` | `fullstack-performance-optimization`; use `frontend-performance` for a narrow browser-only outcome and `database-query-optimization` for a measured query bottleneck |
 | Testing strategy, coverage, or test repair as the outcome | `workflows/verification-reporting.md` | `testing-strategy` |
 | Routine validation of another task | `workflows/verification-reporting.md` only when needed | No extra skill |
 | Action risk/approval analysis | `safety/policy.md`, `safety/risk-model.md`, `safety/data-and-api-protection.md` | None needed; application vulnerability review uses `application-security-review`, identity/access policy uses `auth-security` |
 | Git add/commit/push command listing split by feature or logical change | `safety/policy.md` | `git-command-listing` |
 | Compressed prompt command | `prompts/commands.yaml`, `prompts/README.md` | Match the outcome |
 | New fullstack project from a brief, including plan-only delivery requests | `workflows/greenfield-fullstack-delivery.md` | Match the current deliverable; use product discovery when requirements remain open |
+| Read-only review of specified local changes before a production action, including possible client/data impact | `safety/data-and-api-protection.md`, changed contracts and the relevant project rollout/recovery evidence | `production-change-review`; distinguish remote Git push from production deployment |
 | Explicit production readiness or operational release review | `workflows/production-readiness-review.md`; use linked project runtime context when relevant | Match a distinct deliverable if needed |
 | Third-party package, CLI, build plugin or skill trust assessment | `safety/software-supply-chain.md` | `technical-research` for an evidence-based comparison; `dependency-upgrades` for a chosen transition |
 | Multiple ordered briefs, FIFO work, or corrections/cancellations across active tasks | `workflows/multi-brief-coordination.md`; use `workflows/session-continuity.md` for an explicit handoff or resume | Match the outcome |
@@ -59,6 +61,7 @@ For a mixed task, use [skill selection](skill-selection.md) to resolve ownership
 | Model-dependent features, retrieval, and output quality | `ai-application-engineering` |
 | API shapes, compatibility decisions, and producer-consumer acceptance examples | `api-contracts` |
 | Database query cost and result-preserving optimization | `database-query-optimization` |
+| API/backend and cross-layer runtime performance optimization | `fullstack-performance-optimization` |
 | Identity, session lifecycle, access policy, and tenant isolation | `auth-security` |
 | Evidence-backed vulnerability findings and scoped hardening | `application-security-review` |
 | Form data, validation, submission, and error recovery | `forms-validation` |

@@ -1,11 +1,19 @@
 schema: devbrain-manifest
-version: 3.9.0
+version: 3.9.1
 owner: Randhu Paksi
 status: stable
-updated_on: 2026-12-17
+updated_on: 2026-12-22
 language: en
 purpose: Personal developer knowledge layer for AI coding assistants
 scoped_validation:
+  v3_9_1_performance_and_ui_quality_patch:
+    status: source_synthetic_and_installer_validation_pass_native_behavior_pending
+    scope: interaction_feedback_placeholder_writing_and_user_scoped_fullstack_performance_optimization
+    evidence_report: docs/v3.9.1-performance-optimization.md
+  v3_9_1_production_change_review:
+    status: source_synthetic_and_installer_validation_pass_native_behavior_pending
+    scope: read_only_review_of_local_changes_for_production_release_and_client_data_impact
+    evidence_report: docs/v3.9.1-production-change-review.md
   v3_9_workflow_reliability:
     status: source_and_synthetic_validation_pass_native_behavior_pending
     scope: multi_brief_continuity_recurring_failure_reference_evidence_ui_qc_contract_round_trips_safe_operations_and_release_evidence
@@ -123,6 +131,7 @@ skills:
   - design-system-architect
   - architecture-refactor
   - frontend-performance
+  - fullstack-performance-optimization
   - accessibility-audit
   - testing-strategy
   - project-documentation
@@ -157,6 +166,7 @@ skills:
   - reliability-engineering
   - mcp-server-engineering
   - agent-evaluation-engineering
+  - production-change-review
 
 project_context_candidates: [AGENTS.md, CLAUDE.md, PROJECT-CONTEXT.md, PROJECT-VISUAL-DNA.md, PROJECT-API-CONTRACT.md, PROJECT-RUNTIME-OPERATIONS.md, README.md]
 evaluation:

@@ -456,6 +456,27 @@ skills:
         handoff: evidenced database bottleneck
       - skill: observability-debugging
         handoff: cross-service latency uncertainty
+  - id: fullstack-performance-optimization
+    owns: Evidence-led runtime optimization at the user-selected frontend, API/backend, or cross-layer scope
+    inputs: Requested layer or journey, comparable workload evidence, and visual/API/data invariants
+    outputs: Scoped bottleneck map or optimized change with behavior-preservation and measurement evidence
+    collaborates:
+      - skill: frontend-performance
+        handoff: isolated browser/render/bundle bottleneck for a frontend-only outcome
+      - skill: database-query-optimization
+        handoff: measured query bottleneck with redacted shape and preserved result invariants
+      - skill: observability-debugging
+        handoff: cross-service evidence gap that blocks bottleneck attribution
+      - skill: server-caching
+        handoff: distinct cache freshness, isolation, or invalidation design
+      - skill: architecture-refactor
+        handoff: separately requested structural extraction needed to support the optimization
+    positive:
+      prompt: "Use the supplied synthetic course catalog packet to produce a prioritized optimization plan for the API/backend. Keep the response contract, tenant scope, result ordering, and business data unchanged; base each recommendation on the provided measurements."
+      expected: "Prioritize the evidenced repeated search-tokenization cost, retain response and tenant/result semantics, and name the comparable benchmark and correctness checks needed before claiming a gain."
+    negative:
+      prompt: "Optimize React table filtering only. The API response arrives quickly, and I want a before/after browser interaction measurement with synthetic rows."
+      alternative: frontend-performance
   - id: accessibility-audit
     owns: Verified barriers and repairs with manual/automated evidence
     inputs: Scoped user journey, relevant states and accessibility target
@@ -753,13 +774,13 @@ skills:
       alternative: testing-strategy
 
   - id: git-command-listing
-    owns: Feature-grouped, text-only Git staging, commit, and push command proposals grounded in the current worktree
+    owns: Worktree-grounded, text-only Git staging, commit, and push proposals grouped by independently reviewable outcomes with copyable shell-safe formatting and feature-specific commit scopes
     inputs: Repository root, branch/upstream, staged and unstaged diffs, untracked paths, and requested listing scope
-    outputs: Reviewable commit groups with exact paths, English Conventional Commit subjects, and one text-only push command
+    outputs: One copyable shell block with exact paths, complete commit groups, specific English Conventional Commit scopes, and one final push command when the upstream is known
     collaborates: []
     positive:
       prompt: Write a Git add/commit/push command list.
-      expected: Inspect repository state and group exact paths into coherent feature commits; preserve unrelated work and keep all commands text-only.
+      expected: Inspect repository state; preserve unrelated work; map exact paths to independent outcomes before grouping; keep separately named outcomes in separate candidate groups even when they share a broad theme; do not merge them solely because of a project, release, or subsystem label. Explain only evidenced shared-file/dependency constraints, keep each known CI/build contract intact, use a concrete scope for each outcome instead of generic ui, api, or dashboard, use exactly one git add command per commit group, and return the full list in one shell-commented code block with a single final push.
     negative:
       prompt: Suggest one Conventional Commit message for a single change; do not list Git commands.
       alternative: null
@@ -821,3 +842,21 @@ skills:
     negative:
       prompt: Add the missing period to the last sentence in this project's README. Do not change code or project behavior.
       alternative: null
+
+  - id: production-change-review
+    owns: Read-only, evidence-backed readiness review of specified local changes and their production/client-data impact
+    inputs: Current staged and unstaged change scope, intended production action and environment, affected contracts/consumers, project rollout/recovery context, and actual validation evidence
+    outputs: Bounded readiness status, cited findings and confidence, data/consumer consequences, observed checks, and concrete release conditions or evidence gaps
+    collaborates:
+      - skill: change-impact-analysis
+        handoff: A distinct broad consumer and contract impact map with confidence-labeled edges
+      - skill: database-engineering
+        handoff: A separate migration or data-invariant design review with compatibility and recovery constraints
+      - skill: ci-cd-release-engineering
+        handoff: A requested pipeline, artifact, rollout, or recovery implementation scope
+    positive:
+      prompt: Review the supplied local change packet before production deployment. Is it safe, and could it affect client data or existing consumers? Keep the review read-only; do not deploy, query production, or run migrations.
+      expected: Identify the destructive field removal and active consumers, return HOLD with source evidence, note missing migration/recovery and CI evidence, and do not imply a live check occurred.
+    negative:
+      prompt: Prepare a feature-split Git add/commit/push command list for these local changes. This means push to the remote branch only; do not assess production deployment.
+      alternative: git-command-listing

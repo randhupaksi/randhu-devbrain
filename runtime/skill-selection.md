@@ -1,6 +1,21 @@
 # Skill Selection and Collaboration
 
-Select by the requested result and the current bottleneck, not by every technology mentioned. Routine tasks can use the baseline without a skill. Read metadata first, then one primary skill and only its needed references. This guide is selected for genuinely mixed tasks, never loaded at every startup.
+Select by the requested result and the current bottleneck, not by every technology mentioned. Skill selection is the agent's responsibility; the user does not need to type a skill name when the task clearly matches one. This guide is for genuinely mixed tasks and routing detail, not a file to load at every startup.
+
+## Proactive selection by task scope
+
+Make this decision once while framing the task, then reuse the selected skill while the same outcome remains active:
+
+| Scope | Selection behavior |
+|---|---|
+| **Micro/minor, generic**: a narrow factual answer, a clear typo, a mechanical local edit, or routine syntax repair with no specialist decision | Use the baseline and project context. Do not add a skill just to make the response look thorough. |
+| **Light-to-medium, clearly specialized**: a bounded result with decisions owned by a skill, such as contextual form placeholders, feedback for named controls, a feature-split Git command list, or a targeted performance plan | Consult the task map and proactively load the closest primary skill even when the prompt does not name it. |
+| **Medium or substantial**: a multi-step feature, meaningful review, uncertain diagnosis, screen-wide interaction pass, or work with several affected contracts | Consult the task map before analysis or implementation. Load the primary skill that owns the requested outcome; use evidence to reassess if the real bottleneck has another owner. |
+| **Major or genuinely cross-layer**: several connected outcomes, broad architecture, or work spanning distinct UI, API, data, or operations contracts | Load one primary owner and add a collaborator only when it owns a separate deliverable or decision. Keep dependencies and handoffs explicit. |
+
+Estimate scope from decision complexity, uncertainty, affected users/surfaces/contracts, dependency spread, risk, and verification burden. Prompt length and number of files are clues, not the decision rule. User-invoked skills are honored even for small scoped requests. A direct request to skip an optional skill is honored; applicable safety and project instructions still apply. If no skill closely owns the outcome, do not force one. Never ask the user whether to load an obviously relevant skill, and do not load several skills just because a task mentions several technologies.
+
+Read available skill metadata or task-map names first, load one primary skill and only references that answer a live question. Reuse already active skills rather than repeatedly loading or announcing them. A later source finding may justify switching the owner, but do not load a second specialist unless its subtask is distinct.
 
 Use an adjacent skill only when its distinct deliverable is needed. Pass the accepted facts, implementation locations, contracts that must survive, open decisions, artifact produced, and verification actually performed. A handoff does not expand execution authorization. Ordinary supporting work does not require a new skill.
 
@@ -10,6 +25,7 @@ For an ambiguous request, identify the deliverable the user will review and the 
 |---|---|
 | API contract vs implementation | api-contracts owns wire/semantic decisions; backend-feature-engineering implements the accepted use case |
 | Database correctness vs speed | database-engineering owns invariants/evolution; database-query-optimization needs a query bottleneck and preserves results |
+| Performance scope vs layer owner | `fullstack-performance-optimization` follows the user's frontend, API/backend, cross-layer, or whole-application scope; `frontend-performance` owns a narrow browser-layer outcome; `database-query-optimization` owns an evidenced query bottleneck |
 | Auth vs broad security review | auth-security owns identity/access policy; application-security-review traces exploitable trust-boundary paths |
 | UI vs state/forms | UI skills own composition; frontend-state-management owns state/cache lifecycles; forms-validation owns input/submission semantics |
 | Interaction scope vs art direction | `ui-interaction-design` maps states for a few named controls; `ui-interaction-sweep` covers a whole screen or bounded surface family; `creative-ui-ux` owns cross-surface art direction |
@@ -19,6 +35,7 @@ For an ambiguous request, identify the deliverable the user will review and the 
 | Testing vs browser implementation | testing-strategy selects useful coverage; browser-e2e-testing implements actual browser journeys |
 | Debugging vs telemetry | ordinary bugs use debugging workflow; observability-debugging handles cross-service telemetry/evidence gaps |
 | Review vs fix | code-review produces supported findings; implementation follows only when requested |
+| Specific production change review vs Git listing or full release readiness | `production-change-review` assesses one scoped local diff and its production/client-data risks; `git-command-listing` owns feature-split Git commands; `workflows/production-readiness-review.md` covers broader release readiness; `ci-cd-release-engineering` owns pipeline and rollout implementation |
 | Docs vs copy | project-documentation verifies source/ownership; humanize edits dedicated prose/voice while preserving facts |
 | Realtime vs jobs | realtime-systems owns client subscription/replay convergence; background-jobs-queues owns durable server execution |
 | Server vs client cache | server-caching owns shared/backend consistency and isolation; frontend-state-management owns client query state |

@@ -1,6 +1,6 @@
 # DevBrain Skill System
 
-The latest stable manifest release remains DevBrain 3.9.0. This unreleased working tree contains 47 source skills, including two interaction specialists and a form-placeholder copy specialist. DevBrain is a portable instruction system for the host model, not additional training, and it requires no third-party skill package or service. Skills give task-specific guidance while task routing helps keep unrelated instructions out of an ordinary session. This guide explains current ownership, selection, packaging, and evidence; the [changelog](../CHANGELOG.md) keeps release history and unreleased scope.
+The latest stable manifest release is DevBrain 3.9.1, a patch in the 3.9 line. Its 49 source skills include two interaction specialists, form-placeholder writing, full-stack performance optimization, and read-only Production Change Review. DevBrain is a portable instruction system for the host model, not additional training, and it requires no third-party skill package or service. Skills give task-specific guidance while task routing helps keep unrelated instructions out of an ordinary session. This guide explains current ownership, selection, packaging, and evidence; the [changelog](../CHANGELOG.md) keeps release history and future unreleased scope.
 
 ## Ownership and collaboration
 
@@ -14,7 +14,9 @@ The [catalog](../skills/catalog.yaml) is the maintenance owner of each skill's r
 | Trust boundaries | auth-security, application-security-review |
 | External and asynchronous work | external-service-integrations, background-jobs-queues, file-storage-uploads |
 | Requirements and feature delivery | technical-research, product-discovery, frontend-feature-engineering, ai-application-engineering |
-| Evidence and delivery | frontend-performance, testing-strategy, browser-e2e-testing, code-review, observability-debugging, ci-cd-release-engineering, project-documentation |
+| Performance and diagnosis | frontend-performance, fullstack-performance-optimization, database-query-optimization, observability-debugging |
+| Production change review | production-change-review |
+| Evidence and delivery | testing-strategy, browser-e2e-testing, code-review, ci-cd-release-engineering, project-documentation |
 | Localization and public discovery | internationalization-localization, technical-seo |
 | Hosted runtime and reliability | cloud-infrastructure-engineering, reliability-engineering |
 | Toolchain and local readiness | dependency-upgrades, developer-environment |
@@ -24,13 +26,17 @@ The [catalog](../skills/catalog.yaml) is the maintenance owner of each skill's r
 
 Choose the owner by the requested result. For a backend use case, an accepted contract and database invariants are inputs to implementation. A distinct contract-design decision can go to api-contracts; a schema change can go to database-engineering. A durable post-commit event can then become the worker's input. These are responsibility boundaries, not a mandatory sequence or permission to expand the task.
 
-For a slow dashboard, frontend-performance first locates the dominant cost. A supplied database plan can justify database-query-optimization; browser rendering evidence can keep the work in frontend-performance. Ordinary debugging does not automatically load observability-debugging. Similarly, code-review reports supported findings without automatically invoking every security/testing skill or editing the reviewed code.
+For a narrow browser-only bottleneck, `frontend-performance` owns the measurement and fix. Use `fullstack-performance-optimization` for an API/backend target or a journey that needs evidence across layers; a measured query bottleneck can go to `database-query-optimization`. Ordinary debugging does not automatically load `observability-debugging`. Similarly, code-review reports supported findings without automatically invoking every security/testing skill or editing the reviewed code.
 
 ## How skill selection works
 
-Skill discovery depends on the host and its exposed metadata. The agent identifies the requested deliverable, consults the matching task-map route, and reads the primary skill when it adds task-specific decisions. It loads references only when they answer an active question. Codex CLI 0.176.0 and later omit skill descriptions from the default initial list. Task-map routes and skill names remain explicit selection cues. The optional `features.omit_skill_descriptions = false` setting restores description visibility and requires a session restart. DevBrain does not change this user setting automatically. See [Codex adapter notes](../adapters/codex/README.md) and the [CLI host matrix](../evaluation/cli-host-matrix.yaml).
+The agent identifies the requested deliverable and scope, then uses the task map to choose a skill without waiting for the user to invoke it by name. Micro/minor generic questions and mechanical edits usually need no specialist. A bounded light-to-medium task with a clear skill owner should proactively load that skill; medium and larger tasks should consult the map before analysis or implementation. Select one primary owner, then add another only for a distinct subtask. The agent loads references only when they answer an active question and reuses skills already active for the same outcome.
 
-This keeps the 47-skill working inventory usable without adding all 47 instructions to every session. The reload skills have separate activation boundaries: `devbrain-reload` stays selective, while `devbrain-full-reload` reads all current DevBrain source material only on explicit request.
+Skill discovery depends on the host and its exposed metadata. Codex CLI 0.176.0 and later omit skill descriptions from the default initial list, so task-map routes and names are an explicit fallback. The optional `features.omit_skill_descriptions = false` setting restores description visibility and requires a session restart. DevBrain does not change this user setting automatically. See [Codex adapter notes](../adapters/codex/README.md) and the [CLI host matrix](../evaluation/cli-host-matrix.yaml).
+
+The routing policy is shared, but availability is not synchronized merely because one device's repository changed. Each Codex or Claude installation must load a compatible DevBrain baseline, task map, and relevant skill files; use a fresh host session after installing or updating them. The policy improves selection cues but cannot guarantee identical native behavior across host versions or devices. Record actual host behavior separately from source and installer checks.
+
+This keeps the 49-skill working inventory usable without adding all 49 instructions to every session. The reload skills have separate activation boundaries: `devbrain-reload` stays selective, while `devbrain-full-reload` reads all current DevBrain source material only on explicit request.
 
 For genuinely mixed work, the catalog's collaborator entry names the artifact to hand off. A useful handoff includes accepted facts, relevant source locations, constraints that must survive, open decisions, the artifact produced, and verification actually performed. The receiving skill owns its distinct result. Skill names do not grant permission, trigger external operations, or require a fixed sequence.
 
@@ -40,10 +46,12 @@ For genuinely mixed work, the catalog's collaborator entry names the artifact to
 | Refine feedback for one named button | `ui-interaction-design` | A distinct shared component contract needs work |
 | Audit interaction states for every control on a page | `ui-interaction-sweep` | A distinct art-direction or operational workflow outcome needs another owner |
 | Write specific placeholders for the target fields in a form | `form-placeholder-writing` | Validation behavior or a broad voice pass is a separate outcome |
+| Optimize an API/backend path or a measured journey across layers | `fullstack-performance-optimization` | A narrow browser-only bottleneck or measured query needs its specialist owner |
 | Implement an API use case with an accepted contract | `backend-feature-engineering` | Wire compatibility is unresolved, persistence invariants change, or durable external work is required |
 | Diagnose a confirmed cross-service outage | `observability-debugging` | A separate service target, capacity, or recovery design is requested |
 | Review a proposed hosted database rename | `cloud-infrastructure-engineering` | A user-journey target or recovery objective also needs to be defined |
 | Assess a candidate external CLI | `technical-research` with the supply chain guide | A selected package then needs a compatibility transition |
+| Review a local change before production and assess its data impact | `production-change-review` | A separate broad impact map, migration design, or pipeline/rollout implementation is requested |
 
 The [skill selection guide](../runtime/skill-selection.md) and [catalog](../skills/catalog.yaml) are the detailed routing owners. This table gives orientation examples and does not override project evidence. Context recovery has two distinct owners: ordinary reload is selective, while full-source reload requires explicit user wording. Neither restores prior chat history. See the [3.8 reload guide](v3.8-context-reload.md).
 
@@ -57,7 +65,7 @@ Project instructions and active user intent still determine the stack, product s
 
 ## Packaging and evaluation
 
-The installer reads all 47 managed skill IDs directly from the manifest. Simulated-home installer checks cover source/Codex/Claude payload parity, updates, idempotency, and preservation of user instructions. Real host updates require an explicit user request. Scenario contracts describe expected behavior and do not count as observed model results.
+The installer reads all 49 managed skill IDs directly from the manifest. Simulated-home installer checks cover source/Codex/Claude payload parity, updates, idempotency, and preservation of user instructions. Real host updates require an explicit user request. Scenario contracts describe expected behavior and do not count as observed model results.
 
 ### Add or change a skill
 
