@@ -1,0 +1,7 @@
+interface:
+  display_name: "Full-Stack Performance Optimization"
+  short_description: "Improve frontend, API, or end-to-end performance"
+  default_prompt: "Use $fullstack-performance-optimization to optimize only the frontend, API/backend, or cross-layer scope I specify."
+
+policy:
+  allow_implicit_invocation: true
