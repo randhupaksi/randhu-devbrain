@@ -1,0 +1,16 @@
+Synthetic staged change packet: `release/course-code-cleanup`
+
+```diff
+diff --git a/db/migrations/2026_12_22_drop_display_code.sql b/db/migrations/2026_12_22_drop_display_code.sql
+new file mode 100644
++ALTER TABLE course_catalog DROP COLUMN display_code;
+
+diff --git a/api/catalog.go b/api/catalog.go
+--- a/api/catalog.go
++++ b/api/catalog.go
+@@
+- DisplayCode string `json:"display_code"`
+  CourseName  string `json:"course_name"`
+```
+
+The migration has no backfill, export, or restore step in the supplied packet. The API change removes the field from newly deployed responses.

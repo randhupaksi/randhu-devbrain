@@ -1,0 +1,6 @@
+interface:
+  display_name: "Production Change Review"
+  short_description: "Review a change for production risk"
+  default_prompt: "Use $production-change-review to review these local changes for production and client-data risks without deploying."
+policy:
+  allow_implicit_invocation: true

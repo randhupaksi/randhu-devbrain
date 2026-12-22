@@ -1,0 +1,12 @@
+Synthetic local change packet: `release/course-card-token`
+
+```diff
+diff --git a/web/course-card.css b/web/course-card.css
+--- a/web/course-card.css
++++ b/web/course-card.css
+@@
+- border-color: #53657a;
++ border-color: var(--border-subtle);
+```
+
+The existing stylesheet defines `--border-subtle` in the active theme. The packet states that the changed-file list contains only this CSS file; no API, persistence, authorization, job, or environment file changed.
