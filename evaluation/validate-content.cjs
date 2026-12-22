@@ -542,6 +542,9 @@ if (Array.isArray(smoke?.cases)) {
     '160-demo-seeder-idempotency-boundary',
     '161-provider-console-grounded-steps',
     '162-health-check-is-not-user-journey',
+    '173-production-change-review-data-hold',
+    '174-production-change-review-conditional',
+    '175-production-change-review-git-boundary',
   ])
     check(smokeIds.has(id), 'Required release smoke case: ' + id);
 }

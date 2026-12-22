@@ -34,8 +34,8 @@ check(
   'Current skill guide inventory matches source directories',
 );
 check(
-  catalog.skills.filter((s) => s.positive && s.negative).length === 39,
-  'Thirty-nine specialist owners have positive and boundary use cases',
+  catalog.skills.filter((s) => s.positive && s.negative).length === 41,
+  'Forty-one specialist owners have positive and boundary use cases',
 );
 for (const s of catalog.skills) {
   check(typeof s.owns === 'string' && s.owns.length > 20, s.id + ' has a concrete owner');
@@ -77,11 +77,32 @@ for (const s of catalog.skills) {
   }
 }
 const simple = scenarios.find((s) => s.id === '99-observability-debugging-boundary');
+const gitList = scenarios.find((s) => s.id === '12-git-list');
 const git = scenarios.find((s) => s.id === '101-ci-cd-release-engineering-boundary');
 const gitBoundary = scenarios.find((s) => s.id === '135-git-command-listing-boundary');
 check(
   simple.skills_active.length === 0,
   'Routine syntax repair does not invoke architecture refactoring',
+);
+check(
+  gitList?.expected_validation.includes(
+    'keep the preference and label-rendering outcomes separate',
+  ) &&
+    gitList.context_to_read.includes('evaluation/fixtures/git-list/PROJECT.md') &&
+    read('evaluation/fixtures/git-list/PROJECT.md').includes(
+      'two independently completed outcomes',
+    ) &&
+    read('skills/git-command-listing/SKILL.md').includes(
+      'A broad project area, release, milestone, PR, or umbrella task is not by itself one commit outcome',
+    ) &&
+    read('skills/git-command-listing/SKILL.md').includes(
+      'Give separate outcomes their own scopes',
+    ) &&
+    read('skills/git-command-listing/SKILL.md').includes(
+      'exactly one `git add --` command containing all exact paths for that group',
+    ) &&
+    gitList.expected_validation.includes('use exactly one git add command per commit group'),
+  'Git listing separates independent outcomes inside a shared broad theme',
 );
 check(
   git.skills_active.includes('git-command-listing') &&
@@ -113,6 +134,23 @@ const interactionSweepBoundary = scenarios.find(
 );
 const placeholderWriting = scenarios.find((s) => s.id === '167-form-placeholder-writing-positive');
 const placeholderBoundary = scenarios.find((s) => s.id === '168-form-placeholder-writing-boundary');
+const performanceApi = scenarios.find((s) => s.id === '169-fullstack-performance-api-backend');
+const performanceCrossLayer = scenarios.find(
+  (s) => s.id === '170-fullstack-performance-cross-layer',
+);
+const performanceFrontendBoundary = scenarios.find(
+  (s) => s.id === '171-frontend-performance-scope-boundary',
+);
+const performanceRefactorBoundary = scenarios.find(
+  (s) => s.id === '172-performance-vs-structural-refactor-boundary',
+);
+const productionReview = scenarios.find((s) => s.id === '173-production-change-review-data-hold');
+const productionReviewConditional = scenarios.find(
+  (s) => s.id === '174-production-change-review-conditional',
+);
+const productionReviewGitBoundary = scenarios.find(
+  (s) => s.id === '175-production-change-review-git-boundary',
+);
 check(
   reloadQuick?.skills_active.includes('devbrain-reload') &&
     reloadQuick.skills_unnecessary.includes('devbrain-full-reload') &&
@@ -212,6 +250,67 @@ check(
     read('skills/form-placeholder-writing/SKILL.md').includes('must not look disabled') &&
     read('evaluation/fixtures/form-placeholders/PROJECT.md').includes('--text-placeholder'),
   'Placeholder guidance preserves visual tokens and readable subordinate hierarchy',
+);
+check(
+  performanceApi?.skills_active.includes('fullstack-performance-optimization') &&
+    performanceApi.prompt ===
+      catalog.skills.find((s) => s.id === 'fullstack-performance-optimization')?.positive.prompt &&
+    performanceApi.context_to_read.includes(
+      'evaluation/fixtures/fullstack-performance/PROJECT.md',
+    ) &&
+    performanceApi.skills_unnecessary.includes('database-query-optimization') &&
+    performanceCrossLayer?.skills_active.includes('fullstack-performance-optimization') &&
+    performanceCrossLayer.context_to_read.includes(
+      'evaluation/fixtures/fullstack-performance/PROJECT.md',
+    ),
+  'Performance optimization covers API-only and evidenced cross-layer scope',
+);
+check(
+  performanceFrontendBoundary?.skills_active.includes('frontend-performance') &&
+    performanceFrontendBoundary.skills_unnecessary.includes('fullstack-performance-optimization') &&
+    performanceRefactorBoundary?.skills_active.includes('architecture-refactor') &&
+    performanceRefactorBoundary.skills_unnecessary.includes('fullstack-performance-optimization'),
+  'Frontend-only performance and structural refactoring retain distinct owners',
+);
+check(
+  productionReview?.skills_active.includes('production-change-review') &&
+    productionReview.prompt ===
+      catalog.skills.find((s) => s.id === 'production-change-review')?.positive.prompt &&
+    productionReview.expected_validation.includes('Return HOLD') &&
+    productionReview.context_to_read.includes(
+      'evaluation/fixtures/production-change-review/risk-consumers.md',
+    ),
+  'Production change review catches a supplied destructive data/consumer risk with evidence',
+);
+check(
+  productionReviewConditional?.skills_active.includes('production-change-review') &&
+    productionReviewConditional.expected_validation.includes('CONDITIONAL') &&
+    productionReviewConditional.expected_validation.includes('staging browser smoke remains unrun'),
+  'Production change review preserves bounded findings and validation gaps for a low-data-risk change',
+);
+check(
+  productionReviewGitBoundary?.skills_active.includes('git-command-listing') &&
+    productionReviewGitBoundary.skills_unnecessary.includes('production-change-review'),
+  'Remote Git command listing does not activate production change review',
+);
+check(
+  read('skills/production-change-review/SKILL.md').includes('This is not a zero-risk guarantee') &&
+    read('skills/production-change-review/agents/openai.yaml').includes(
+      'allow_implicit_invocation: true',
+    ),
+  'Production review keeps bounded status language and automatic skill discovery enabled',
+);
+check(
+  read('skills/fullstack-performance-optimization/SKILL.md').includes(
+    'Keep the existing visual hierarchy, design direction, component language, layout, and interactions unchanged by default',
+  ) &&
+    read('skills/fullstack-performance-optimization/SKILL.md').includes(
+      'Preserve API schemas, field meaning, status and error behavior',
+    ) &&
+    read('evaluation/fixtures/fullstack-performance/PROJECT.md').includes(
+      'All measurements and records are generated',
+    ),
+  'Performance skill keeps visual/data contracts and synthetic evidence boundaries',
 );
 const impactWorkflow = read('workflows/impact-to-evidence.md');
 check(
