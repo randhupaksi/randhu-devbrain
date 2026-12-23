@@ -60,6 +60,4 @@ Input: Current implementation, maintained document owners and actual evidence. O
 - Consider `api-contracts` only for a distinct subtask; pass unresolved public contract semantics.
 - Consider `humanize` only for a distinct subtask; pass dedicated editorial voice pass.
 
-Use only available skills when a distinct outcome needs them. Handoff the facts, constraints, changed artifacts and checks actually run; never treat another skill name as permission or automatically load its references. This skill remains usable on its own.
-
 For a distinct developer-environment task, pass verified local setup command and readiness gap to an available `developer-environment` skill; do not load it for routine supporting work.

@@ -40,5 +40,3 @@ Input: Behavior change, risk, existing tooling and coverage. Output: Focused tes
 
 - Consider `browser-e2e-testing` only for a distinct subtask; pass browser journey implementation.
 - Consider `code-review` only for a distinct subtask; pass independent defect review.
-
-Use only available skills when a distinct outcome needs them. Handoff the facts, constraints, changed artifacts and checks actually run; never treat another skill name as permission or automatically load its references. This skill remains usable on its own.

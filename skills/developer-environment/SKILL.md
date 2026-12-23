@@ -21,12 +21,8 @@ Own reproducible local setup, service readiness and owned resource lifecycle. In
 
 Check version resolution, config availability, connection routing, dependency readiness and a minimal startup/teardown in permitted isolated fixtures. Report steps actually run, resources left active and unavailable prerequisites; editing Compose does not prove a working environment.
 
-A review or plan stays read-only; an implementation request includes its authorized changes and proportionate checks. Keep fixtures synthetic. Specific existing authorization remains valid; production data, destructive operations, security changes, deployment and external sends retain their protected boundaries. Continue safe preparation when a later execution step is not authorized. Report actual evidence and limits without claiming unrun checks.
-
 ## Conditional collaboration
 
 - Consider `ci-cd-release-engineering` only for a distinct task; pass verified local toolchain and service readiness contract.
 - Consider `project-documentation` only for a distinct task; pass working cold-start commands and known environment limits.
 - Consider `database-engineering` only for a distinct task; pass disposable schema initialization and data boundary.
-
-Collaborators are optional available specialists, not dependencies or an automatic pipeline. This skill works independently. Preserve the user's format and natural language; return a requested artifact directly.

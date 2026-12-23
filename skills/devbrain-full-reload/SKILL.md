@@ -28,3 +28,7 @@ Exclude `.git/`, `node_modules/`, generated or ignored `local/` artifacts, cache
 ## Report coverage honestly
 
 State that full reload was requested, the confirmed DevBrain version when available, how many files were actually read, the main directory groups covered, and exclusions. If context or tool limits prevent complete reading, stop at a clear boundary and report the exact groups/files read and not read; never label a partial pass “full”. Keep the report concise while making coverage verifiable.
+
+## Conditional handoffs
+
+- Use it for a separately requested full-corpus quality evaluation. Pass the inventory and actual read-coverage limits. Keep evaluation expectations outside agent prompts. Route the separate outcome to `agent-evaluation-engineering`.

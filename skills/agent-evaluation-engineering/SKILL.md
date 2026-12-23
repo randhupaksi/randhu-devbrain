@@ -13,3 +13,7 @@ Define what decision the evaluation will support and which unit is being compare
 - Blind reviewers to the treatment where practical. Calibrate on examples and inspect disagreements. Report matched denominators, within-condition outcome and dimension agreement, treatment wins/ties/losses, unmatched or blocked pairs, critical failures and regressions before recommending promotion. Never average away a critical failure or blocked evidence.
 
 Deliver an evaluation design or suite, scoring rules and an evidence report or a clear run plan. Use [comparison design](references/comparison-design.md) for paired comparisons, missing evidence and scoring decisions. Use `evaluation/repeatability.cjs` with the [repeatability contract](../../evaluation/repeatability-contract.yaml) to summarize a completed, reviewer-scored run set. Its descriptive consistency rates do not establish statistical significance, generalize beyond observed cases, or grade artifacts automatically.
+
+## Conditional handoffs
+
+- Use it when evaluation exposes a reproducible model or fallback defect needing a separate product fix. Pass the failing prompt, redacted evidence, and expected behavior. Route the separate outcome to `ai-application-engineering`.

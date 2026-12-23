@@ -56,3 +56,7 @@ git push
 ```
 
 Replace example paths and outcomes with observed changes. If the user asks only for one commit message, provide only the subject and do not activate this broader workflow. If the user explicitly asks to execute Git operations, stop using this listing workflow and apply the separate safety and authorization rules for each operation; skill invocation itself grants no permission.
+
+## Conditional handoffs
+
+- Use it only for a separately requested release or pipeline outcome. Pass the exact outcome groups and uncommitted text-only scope. The command list itself does not authorize staging or pushing. Route the separate outcome to `ci-cd-release-engineering`.
