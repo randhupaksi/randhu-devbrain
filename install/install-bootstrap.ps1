@@ -49,9 +49,15 @@ function Assert-Within([string]$Path, [string]$Boundary) {
 function Get-TreeSignature([string]$Path) {
     if (-not (Test-Path -LiteralPath $Path -PathType Container)) { return '' }
     $prefix = [IO.Path]::GetFullPath($Path).TrimEnd('\','/').Length + 1
-    $rows = @(Get-ChildItem -LiteralPath $Path -File -Recurse -Force | Sort-Object FullName | ForEach-Object {
-        $_.FullName.Substring($prefix).Replace('\','/') + ':' + (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash
-    })
+    $sha256 = [Security.Cryptography.SHA256]::Create()
+    try {
+        $rows = @(Get-ChildItem -LiteralPath $Path -File -Recurse -Force | Sort-Object FullName | ForEach-Object {
+            $stream = [IO.File]::OpenRead($_.FullName)
+            try { $hash = [BitConverter]::ToString($sha256.ComputeHash($stream)).Replace('-','') }
+            finally { $stream.Dispose() }
+            $_.FullName.Substring($prefix).Replace('\','/') + ':' + $hash
+        })
+    } finally { $sha256.Dispose() }
     return $rows -join "`n"
 }
 function Get-LoaderPlan([string]$Kind, [string]$Path, [string]$Template) {

@@ -155,6 +155,27 @@ const readOnlyScenarios = new Set([
   '153-reference-parity-evidence-map',
   '161-provider-console-grounded-steps',
   '162-health-check-is-not-user-journey',
+  '173-production-change-review-data-hold',
+  '174-production-change-review-conditional',
+  '175-production-change-review-git-boundary',
+  '176-react-effects',
+  '194-offline-service-worker',
+  '208-django-commit-hooks',
+  '222-webhook-publishing',
+  '224-cursor-pagination',
+  '238-report-grain',
+  '242-visual-regression',
+  '252-cors-policy',
+  '256-web-threat-model',
+  '260-kubernetes-probes',
+  '270-cart-reconciliation',
+  '272-payment-reconciliation',
+  ...loadInputs()
+    .scenarios.filter((scenario) => {
+      const id = Number(scenario.id.split('-', 1)[0]);
+      return id >= 278 && id <= 387 && scenario.expected_files_touched === 'None';
+    })
+    .map((scenario) => scenario.id),
 ]);
 function sandboxForScenario(scenarioId) {
   return readOnlyScenarios.has(scenarioId) ? 'read-only' : 'workspace-write';

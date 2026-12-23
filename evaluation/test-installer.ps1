@@ -4,7 +4,7 @@ $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 if (-not $DevBrainRoot) { $DevBrainRoot = Split-Path -Parent $PSScriptRoot }
 $root = (Resolve-Path -LiteralPath $DevBrainRoot).Path
-$testRoot = Join-Path $root ('local/installer-tests-' + [guid]::NewGuid().ToString('N'))
+$testRoot = Join-Path $root ('local/i-' + [guid]::NewGuid().ToString('N').Substring(0,8))
 New-Item -ItemType Directory -Path $testRoot -Force | Out-Null
 $installer = Join-Path $root 'install/install-bootstrap.ps1'
 $updater = Join-Path $root 'install/update-bootstrap.ps1'
@@ -73,6 +73,8 @@ foreach ($name in $names) {
 $before = Snapshot $fakeHome
 & $updater -UserHome $fakeHome 6>$null
 Assert ((Snapshot $fakeHome) -ceq $before) 'Repeated update is idempotent and makes no backup churn'
+& $updater -UserHome $fakeHome -WhatIf 6>$null
+Assert ((Snapshot $fakeHome) -ceq $before) 'Updater WhatIf can hash an existing skill tree without writing'
 & $installer -UserHome $fakeHome -WhatIf 6>$null
 Assert ((Snapshot $fakeHome) -ceq $before) 'WhatIf on existing installation changes nothing'
 
@@ -112,7 +114,7 @@ foreach ($badText in @($oldBlock + $oldBlock,'<!-- DEVBRAIN-BOOTSTRAP:END --><!-
 }
 
 # Actual local clone, then overlay current uncommitted source for testing v2.
-$clone = Join-Path $testRoot 'Clone at different location'
+$clone = Join-Path $testRoot 'r'
 New-Item -ItemType Directory -Path $clone -Force | Out-Null
 $sourceGit = Join-Path $root '.git'
 if (-not (Test-Path -LiteralPath $sourceGit -PathType Container)) { throw 'A directory-based repository is required for the disposable mirror' }
@@ -141,5 +143,5 @@ $customSkills = Join-Path $testRoot 'Custom Skills'
 Assert ((Test-Path (Join-Path $customHome 'AGENTS.md')) -and (Test-Path (Join-Path $customSkills 'architecture-refactor/SKILL.md'))) 'Explicit custom paths supported'
 Assert-Fails { & $installer -Tool Codex -UserHome (Join-Path $testRoot 'Forbidden Source') -CodexSkillsPath (Join-Path $root 'skills') 6>$null } 'Installing over canonical skill source rejected'
 
-Write-Output "PASS: $script:checks installer assertions. All writes were inside local/installer-tests-*."
+Write-Output "PASS: $script:checks installer assertions. All writes were inside local/i-*."
 Write-Output 'Actual host configuration and external projects were not modified. Fixture directories retained for inspection.'

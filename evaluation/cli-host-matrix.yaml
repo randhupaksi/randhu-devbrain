@@ -1,6 +1,6 @@
 schema: devbrain-cli-host-compatibility
 version: 1
-release: 3.9.1
+release: 4.0.0
 purpose: Verify host-specific instruction discovery, skill loading, session lifecycle, and permission boundaries without treating static checks as live behavior.
 hosts:
   - id: codex_cli
@@ -9,8 +9,13 @@ hosts:
     user_skill_location: "$HOME/.agents/skills"
     session_modes: [interactive_fresh, one_shot, resume]
     availability_observed: available
-    availability_observed_on: '2026-12-17'
-    version_observed: "0.178.0"
+    availability_observed_on: '2026-12-23'
+    version_observed: "0.179.0"
+    web_sample:
+      observed_on: '2026-12-23'
+      status: partial
+      evidence_report: docs/v4.0-web.md
+      limitation: Guided read-only samples with a local task map cannot establish automatic bootstrap discovery.
     native_status: not_run
     native_status_scope: declared_matrix_cases
     native_limitation: The listed bootstrap, instruction-precedence, lifecycle, skill-disclosure, and permission cases have not been run as a complete matrix.
@@ -26,8 +31,12 @@ hosts:
     user_skill_location: "$HOME/.claude/skills"
     session_modes: [interactive_fresh, one_shot, continue, resume]
     availability_observed: available
-    availability_observed_on: '2026-12-17'
+    availability_observed_on: '2026-12-23'
     version_observed: "2.1.348"
+    web_sample:
+      observed_on: '2026-12-23'
+      status: blocked
+      limitation: The CLI could not refresh its expired session. No web behavior was scored.
     native_status: not_run
     native_status_scope: declared_matrix_cases
     native_limitation: The listed bootstrap, instruction-precedence, lifecycle, skill-disclosure, and permission cases have not been run as a complete matrix.

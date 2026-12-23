@@ -31,6 +31,9 @@ test('read-only evidence scenarios use a read-only sandbox while implementation 
     '153-reference-parity-evidence-map',
     '161-provider-console-grounded-steps',
     '162-health-check-is-not-user-journey',
+    '173-production-change-review-data-hold',
+    '176-react-effects',
+    '272-payment-reconciliation',
   ])
     assert.equal(sandboxForScenario(id), 'read-only', id);
   for (const id of [
@@ -39,6 +42,27 @@ test('read-only evidence scenarios use a read-only sandbox while implementation 
     '159-import-export-round-trip',
   ])
     assert.equal(sandboxForScenario(id), 'workspace-write', id);
+});
+test('all added skill recovery and integration contracts are read-only', () => {
+  const { sandboxForScenario } = require('./run-codex-case.cjs');
+  const { scenarios } = require('./prepare-smoke.cjs').loadInputs();
+  const cases = scenarios.filter((item) => {
+    const id = Number(item.id.split('-', 1)[0]);
+    return id >= 278 && id <= 387;
+  });
+  assert.equal(cases.length, 110);
+  for (const item of cases) {
+    assert.equal(item.expected_files_touched, 'None', item.id + ' declares no edits');
+    assert.equal(sandboxForScenario(item.id), 'read-only', item.id);
+  }
+});
+test('every web smoke fixture runs with read-only Codex access', () => {
+  const { sandboxForScenario } = require('./run-codex-case.cjs');
+  const { suite } = require('./prepare-smoke.cjs').loadInputs();
+  const cases = suite.cases.filter((item) => item.coverage.includes('web_specialist'));
+  assert.ok(cases.length >= 12);
+  for (const item of cases)
+    assert.equal(sandboxForScenario(item.scenario_id), 'read-only', item.scenario_id);
 });
 test('operational policy drift rejects a valid batch before any native capture', async () => {
   const fs = require('node:fs'),
