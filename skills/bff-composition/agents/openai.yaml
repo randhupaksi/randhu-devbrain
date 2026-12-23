@@ -1,0 +1,6 @@
+interface:
+  display_name: "Backend for Frontend"
+  short_description: "Compose a client specific response from several services"
+  default_prompt: "Use $bff-composition to compose a client specific response from several services in this project."
+policy:
+  allow_implicit_invocation: true

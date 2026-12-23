@@ -1,0 +1,6 @@
+interface:
+  display_name: "OpenAPI Client Generation"
+  short_description: "Reproduce typed client generation from OpenAPI"
+  default_prompt: "Use $openapi-client-generation to reproduce typed client generation from OpenAPI in this project."
+policy:
+  allow_implicit_invocation: true

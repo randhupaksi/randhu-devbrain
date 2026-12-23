@@ -1,0 +1,6 @@
+interface:
+  display_name: "Express Error Flow"
+  short_description: "Repair Express middleware and async error propagation"
+  default_prompt: "Use $express-error-flow to repair Express middleware and async error propagation in this project."
+policy:
+  allow_implicit_invocation: true

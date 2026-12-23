@@ -1,0 +1,6 @@
+interface:
+  display_name: "FastAPI Dependency Lifetime"
+  short_description: "Manage FastAPI yield dependencies and resource disposal"
+  default_prompt: "Use $fastapi-dependencies to manage FastAPI yield dependencies and resource disposal in this project."
+policy:
+  allow_implicit_invocation: true

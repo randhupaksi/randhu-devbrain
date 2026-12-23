@@ -1,0 +1,6 @@
+interface:
+  display_name: "API Rate Limits"
+  short_description: "Specify server quota accounting and 429 responses"
+  default_prompt: "Use $api-rate-limits to specify server quota accounting and 429 responses in this project."
+policy:
+  allow_implicit_invocation: true

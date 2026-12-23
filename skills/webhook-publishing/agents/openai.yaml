@@ -1,0 +1,6 @@
+interface:
+  display_name: "Webhook Publishing"
+  short_description: "Design outbound subscription delivery and replay"
+  default_prompt: "Use $webhook-publishing to design outbound subscription delivery and replay in this project."
+policy:
+  allow_implicit_invocation: true
