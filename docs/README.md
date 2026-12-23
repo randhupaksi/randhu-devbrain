@@ -1,6 +1,6 @@
 # DevBrain Documentation
 
-The manifest's latest stable release is DevBrain 3.9.1, a patch in the 3.9 line. It contains 49 portable skills and 175 task behavior contracts; Markdown and YAML remain the maintained operational sources. Production Change Review has source, synthetic, and simulated-installer evidence; its native Codex/Claude behavior remains pending. This page is a guide to current source owners and dated release evidence.
+DevBrain 4.0.0 packages 100 skills and 387 task contracts, with at least two positive and two boundary contracts per skill. See the [web development guide](v4.0-web.md) for the new specialists and routing examples, and the [individual quality audit](v4.0-quality-audit.md) for source-level coverage across all skills. Markdown and YAML remain the maintained operational sources.
 
 ## New to DevBrain?
 
@@ -54,6 +54,7 @@ The documentation describes operational sources. It does not replace them. When 
 
 Release records preserve their original dates, package scope, and evidence. Their validation counts are specific to those revisions and environments. Earlier reports are not current command references or proof of behavior in a later host version.
 
+- **4.0.0** adds [51 web specialists](v4.0-web.md), 387 task contracts, and an [individual quality audit](v4.0-quality-audit.md) covering all 100 procedures and their conditional handoffs.
 - **3.9.1 (stable source patch):** [Performance optimization and UI quality](v3.9.1-performance-optimization.md) and [Production Change Review](v3.9.1-production-change-review.md), including data-impact, release-readiness, and Git-push boundary guidance. Source/synthetic/installer evidence is recorded separately from pending native skill behavior.
 - **3.9.0 (stable source package):** [Workflow reliability](v3.9-workflow-reliability.md), with expanded coordination, recurring-failure, reference-evidence, UI-QC, and operation-verification contracts. Native agent behavior remains pending.
 - **3.8.0:** [Context reload](v3.8-context-reload.md), [read-only installation Doctor](v3.8-installation-doctor.md), and [project-to-delivery assurance](v3.8-project-to-delivery-assurance.md), with package/synthetic evidence and remaining native-host validation limits.

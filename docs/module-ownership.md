@@ -1,6 +1,6 @@
 # DevBrain Module Ownership
 
-This map describes the current Markdown/YAML source. The manifest is stable release 3.9.1, a patch in the 3.9 line. No DOCX is needed to interpret or update the system. Native behavior for its new specialists and live host discovery remains unobserved.
+This map describes the Markdown and YAML sources for DevBrain 4.0.0.
 
 | Concern | Current owner |
 |---|---|
@@ -11,6 +11,7 @@ This map describes the current Markdown/YAML source. The manifest is stable rele
 | Cross-surface creative art direction and expressive interaction | `skills/creative-ui-ux/SKILL.md`; `skills/creative-ui-ux/references/creative-direction-playbook.md` |
 | Creative public landing pages and supporting visitor journeys | `skills/marketing-portfolio-ui-ux/SKILL.md`; `skills/marketing-portfolio-ui-ux/references/creative-public-experiences.md`; `core/ui-product-contexts.md` |
 | Design system and component consistency | `core/design-system-intelligence.md`; `design-system-architect` |
+| Web development specialists | [Portfolio and contracts](v4.0-web.md#portfolio-and-contracts), [catalog](../skills/catalog.yaml), [task map](../runtime/task-map.md) |
 | Frontend and fullstack boundaries | `core/frontend-and-fullstack.md`; `core/api-backend-intelligence.md` |
 | Performance and evidence | `core/performance.md`; `frontend-performance` for browser-only work; `fullstack-performance-optimization` for API/backend or cross-layer work |
 | Collaboration and natural communication | `core/ai-collaboration.md`; `humanize` for deep writing or voice work |
@@ -45,7 +46,7 @@ This is an ownership map, not a required chain of files. A focused task usually 
 
 ## Current package facts
 
-The manifest release is stable v3.9.1. The package contains 49 skills and 175 task contracts; the 22 benchmark cases remain unchanged, six of which form the focused 3.7 comparison. See the [3.9.1 performance/UI evidence](v3.9.1-performance-optimization.md), [3.9.1 Production Change Review evidence](v3.9.1-production-change-review.md), [3.9.0 reliability report](v3.9-workflow-reliability.md), and [3.7 evaluation guide](v3.7-evaluation.md) for release-specific scope and evidence.
+The manifest release is 4.0.0 with 100 skills and 387 task contracts. The historical benchmark retains 22 cases, including the six-case [3.7 comparison](v3.7-evaluation.md). See [4.0 validation evidence](v4.0-web.md#validation-scope) and the [individual skill audit](v4.0-quality-audit.md) for current scope and limits.
 
 ## Relationship model
 

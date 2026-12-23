@@ -72,7 +72,7 @@ The installer uses preflight, staging, integrity checks, backups, and managed te
 
 `runtime/full-context.md` and `runtime/core-compact.md` remain compatibility entry points for older loaders. There is no generated monolithic prompt to rebuild, no model binding, and no background runtime, database, or product CLI. Validators and benchmark tools are manual maintenance utilities.
 
-The v2 labels in the compatibility entrypoint and session baseline describe the retained loader/context format, not the package release. The manifest devbrain.yaml owns the latest stable release version. Stable patch 3.9.1 contains 49 skills and 175 scenario contracts; source and synthetic evidence is recorded in the [3.9.1 performance/UI report](v3.9.1-performance-optimization.md) and [Production Change Review addendum](v3.9.1-production-change-review.md). Native behavior for the new interaction, placeholder-writing, full-stack optimization, and production-review guidance remains unobserved.
+The v2 labels on the loader and session baseline describe the compatible context format. The manifest owns the package version. DevBrain 4.0.0 contains 100 skills and 387 task contracts, with at least two positive and two boundary contracts per skill. The [web development guide](v4.0-web.md) explains how the specialists use the existing selective loading path. The [quality audit](v4.0-quality-audit.md) records every skill's source and routing evidence.
 
 ## Change propagation
 

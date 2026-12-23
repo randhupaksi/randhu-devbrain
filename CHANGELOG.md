@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 4.0.0 — 2026-12-23 (stable source package)
+
+- Add 51 web development skills in nine families. Retain the previous 49 IDs and the existing session baseline. The [portfolio guide](docs/v4.0-web.md) maps each new owner to its procedure and an adjacent decision.
+- Align the manifest, catalog, task map and host metadata. Complete missing catalog examples for existing owners. Check every skill's owner, activation, boundary and conditional handoffs.
+- Add 212 contracts for 387 total, including per-skill recovery, cross-skill integration, and second negative-routing cases for 48 skills. Keep the historical 22-case benchmark unchanged and retain 12 read-only smoke fixtures for 45 matched cases per host. See [validation scope](docs/v4.0-web.md#validation-scope) for observed host evidence and [the individual quality audit](docs/v4.0-quality-audit.md).
+
 ## 3.9.1 — 2026-12-22 (stable source patch; native skill behavior pending)
 
 - Make specialist selection proactive and scope-aware: skip optional skills for minor generic work, load a clear primary owner for bounded specialized tasks, and consult task routing for medium or larger work without requiring `$skill` invocation. Preserve one-owner routing and host-specific behavior limits.

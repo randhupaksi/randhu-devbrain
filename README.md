@@ -37,7 +37,7 @@ For an existing installation, use the [update and recovery guide](install/README
 
 ## Current package status
 
-The manifest's latest stable release is **DevBrain 3.9.1**, a patch in the 3.9 release line. It contains 49 packaged skills and 175 task behavior contracts, including evidence-based review of local changes before production release. Source, synthetic, and installer checks are recorded separately from native Codex/Claude discovery and behavior. See the [3.9.1 performance/UI evidence](docs/v3.9.1-performance-optimization.md), [production change review evidence](docs/v3.9.1-production-change-review.md), [documentation index](docs/README.md), and [changelog](CHANGELOG.md).
+**DevBrain 4.0.0** contains 100 managed skills and 387 task contracts. Every skill has at least two positive and two boundary contracts. The [web development guide](docs/v4.0-web.md) maps the 51 additions to nine families. The [individual quality audit](docs/v4.0-quality-audit.md) records each skill's source, contracts, boundaries and handoffs. The source package, simulated installations and local Codex/Claude managed files are in sync. See the guide for the limits of native host testing and the [changelog](CHANGELOG.md) for release history.
 
 ## How the repository is organized
 
@@ -48,7 +48,7 @@ The manifest's latest stable release is **DevBrain 3.9.1**, a patch in the 3.9 r
 | `safety/` | Cross-cutting safeguards and deeper risk analysis |
 | `workflows/` | Task procedures, handoffs, debugging, project context, and delivery |
 | `prompts/` | Short commands with intent, mode, and routing |
-| `skills/` | 49 portable specialists selected by outcome in the current stable package |
+| `skills/` | 100 portable specialists selected by outcome in the current stable package |
 | `adapters/` and `install/` | Codex/Claude loader templates and explicit installer/updater |
 | `project-templates/` | Optional project context documents with clear ownership |
 | `evaluation/` | Behavior contracts, package checks, and maintenance-only evaluation tools |
