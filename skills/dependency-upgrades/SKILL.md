@@ -20,12 +20,8 @@ Own dependency compatibility transition and reproducible resolution. Input: pack
 
 Verify lockfile/manifest agreement, reproducible installation where permitted, type/build checks and targeted runtime/consumer behavior. Report vulnerability fixes only against verified version/advisory evidence and actual reachability; a scanner pass is not a full security review.
 
-A review or plan stays read-only; an implementation request includes its authorized changes and proportionate checks. Keep fixtures synthetic. Specific existing authorization remains valid; production data, destructive operations, security changes, deployment and external sends retain their protected boundaries. Continue safe preparation when a later execution step is not authorized. Report actual evidence and limits without claiming unrun checks.
-
 ## Conditional collaboration
 
 - Consider `code-review` only for a distinct task; pass bounded migration diff and compatibility risks.
 - Consider `ci-cd-release-engineering` only for a distinct task; pass new runtime/package-manager constraints and verified artifact checks.
 - Consider `application-security-review` only for a distinct task; pass reachable advisory needing focused risk assessment.
-
-Collaborators are optional available specialists, not dependencies or an automatic pipeline. This skill works independently. Preserve the user's format and natural language; return a requested artifact directly.

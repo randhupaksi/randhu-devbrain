@@ -20,12 +20,8 @@ Own live subscription lifecycle and loss/duplicate recovery. Input: transport an
 
 Use deterministic synthetic event sequences: event between snapshot and subscribe, duplicate replay, out-of-order delivery, disconnect gap, expired replay, tenant switch and component cleanup. Verify state convergence, not just an open socket.
 
-A review or plan stays read-only; an implementation request includes its authorized changes and proportionate checks. Keep fixtures synthetic. Specific existing authorization remains valid; production data, destructive operations, security changes, deployment and external sends retain their protected boundaries. Continue safe preparation when a later execution step is not authorized. Report actual evidence and limits without claiming unrun checks.
-
 ## Conditional collaboration
 
 - Consider `frontend-state-management` only for a distinct task; pass snapshot/version and subscription state ownership.
 - Consider `auth-security` only for a distinct task; pass subscription actor-resource policy and revocation boundary.
 - Consider `observability-debugging` only for a distinct task; pass connection gaps lag and bounded recovery evidence.
-
-Collaborators are optional available specialists, not dependencies or an automatic pipeline. This skill works independently. Preserve the user's format and natural language; return a requested artifact directly.

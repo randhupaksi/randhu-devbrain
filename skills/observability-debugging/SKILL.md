@@ -19,12 +19,8 @@ Own cross-boundary diagnosis and useful operational telemetry. Start with the re
 
 Use synthetic failures to verify error categorization, correlation, redaction and signal emission. Compare comparable observation windows; instrumenting a suspected cause does not prove it was the root cause.
 
-Review and audit requests produce findings without edits. Implementation requests include the authorized change and proportionate verification. Use synthetic fixtures; never copy secrets or client data into artifacts. Existing authorization for a specific target/scope remains valid, while destructive data operations, security-boundary changes, deployment, external sends and Git mutations retain their protected boundaries. Do not stop safe analysis or preparation merely because a later execution boundary needs approval.
-
 ## Collaborate by artifact
 
 - Consider `database-query-optimization` only for a distinct requested subtask; pass database timing and supplied redacted query plan.
 - Consider `external-service-integrations` only for a distinct requested subtask; pass provider uncertainty and retry evidence.
 - Consider `background-jobs-queues` only for a distinct requested subtask; pass lag failure and lease evidence.
-
-These are optional handoffs to available skills, not dependencies or an automatic chain. Keep ordinary supporting work within this skill. Report the changed behavior, actual evidence, relevant assumptions and remaining limits in the requested format; do not announce a plan or score for a text-only deliverable.

@@ -22,14 +22,10 @@ A trigger name is not a trust boundary. Privileged follow-up workflows and base-
 
 Check syntax plus job dependencies, trust permissions, cache behavior, artifact identity and failure handling. Record local versus actual CI execution and environment-specific checks still required.
 
-Review and audit requests produce findings without edits. Implementation requests include the authorized change and proportionate verification. Use synthetic fixtures; never copy secrets or client data into artifacts. Existing authorization for a specific target/scope remains valid, while destructive data operations, security-boundary changes, deployment, external sends and Git mutations retain their protected boundaries. Do not stop safe analysis or preparation merely because a later execution boundary needs approval.
-
 ## Collaborate by artifact
 
 - Consider `database-engineering` only for a distinct requested subtask; pass schema compatibility and irreversible recovery limits.
 - Consider `browser-e2e-testing` only for a distinct requested subtask; pass permitted preview smoke journey.
 - Consider `observability-debugging` only for a distinct requested subtask; pass rollout health and failure signals.
-
-These are optional handoffs to available skills, not dependencies or an automatic chain. Keep ordinary supporting work within this skill. Report the changed behavior, actual evidence, relevant assumptions and remaining limits in the requested format; do not announce a plan or score for a text-only deliverable.
 
 For a distinct dependency-upgrades task, pass runtime and package compatibility migration scope to an available `dependency-upgrades` skill; do not load it for routine supporting work.
