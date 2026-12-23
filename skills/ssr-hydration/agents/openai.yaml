@@ -1,0 +1,6 @@
+interface:
+  display_name: "SSR Hydration"
+  short_description: "Diagnose mismatches during the first browser render"
+  default_prompt: "Use $ssr-hydration to diagnose mismatches during the first browser render in this project."
+policy:
+  allow_implicit_invocation: true

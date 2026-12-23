@@ -1,0 +1,6 @@
+interface:
+  display_name: "Web Build Assets"
+  short_description: "Resolve production bundle paths and missing chunks"
+  default_prompt: "Use $web-build-assets to resolve production bundle paths and missing chunks in this project."
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Microfrontend Lifecycle"
+  short_description: "Coordinate independent frontend mounts and teardown"
+  default_prompt: "Use $microfrontend-lifecycle to coordinate independent frontend mounts and teardown in this project."
+policy:
+  allow_implicit_invocation: true
