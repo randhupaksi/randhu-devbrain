@@ -1,0 +1,6 @@
+interface:
+  display_name: "NestJS Provider Scope"
+  short_description: "Isolate NestJS request context in provider graphs"
+  default_prompt: "Use $nest-provider-scope to isolate NestJS request context in provider graphs in this project."
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Eloquent Relationships"
+  short_description: "Correct Eloquent relation loading and serialization"
+  default_prompt: "Use $eloquent-relations to correct Eloquent relation loading and serialization in this project."
+policy:
+  allow_implicit_invocation: true

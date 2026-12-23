@@ -1,0 +1,6 @@
+interface:
+  display_name: "Angular Provider Scope"
+  short_description: "Resolve Angular injector hierarchy and service lifetimes"
+  default_prompt: "Use $angular-provider-scope to resolve Angular injector hierarchy and service lifetimes in this project."
+policy:
+  allow_implicit_invocation: true

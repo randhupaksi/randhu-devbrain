@@ -1,0 +1,6 @@
+interface:
+  display_name: "Spring Transaction Proxy"
+  short_description: "Trace Spring transactional proxy boundaries"
+  default_prompt: "Use $spring-transaction-proxy to trace Spring transactional proxy boundaries in this project."
+policy:
+  allow_implicit_invocation: true
