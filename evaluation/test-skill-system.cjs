@@ -1,6 +1,7 @@
 // Structural contracts for the skill system; this never launches a model.
 const fs = require('node:fs'),
   path = require('node:path'),
+  crypto = require('node:crypto'),
   assert = require('node:assert/strict');
 const root = path.resolve(process.argv[2] || path.join(__dirname, '..'));
 const yaml = require(process.argv[3] || path.join(root, 'local/validation/node_modules/js-yaml'));
@@ -8,6 +9,7 @@ const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
 const manifest = yaml.load(read('devbrain.yaml')),
   catalog = yaml.load(read('skills/catalog.yaml'));
 const scenarios = yaml.load(read('evaluation/scenarios.yaml')).scenarios;
+const audit = yaml.load(read('evaluation/v4.0-skill-audit.yaml'));
 let checks = 0;
 const check = (ok, msg) => {
   assert.ok(ok, msg);
@@ -27,6 +29,44 @@ check(
   'Catalog owns every installed source skill exactly once',
 );
 check(new Set(manifest.skills).size === manifest.skills.length, 'Manifest has no duplicate skills');
+const paragraphOwners = new Map();
+for (const id of actual) {
+  const paragraphs = new Set(
+    read('skills/' + id + '/SKILL.md')
+      .split(/\r?\n\s*\r?\n/)
+      .map((paragraph) => paragraph.trim())
+      .filter((paragraph) => paragraph.length >= 200),
+  );
+  for (const paragraph of paragraphs) {
+    if (!paragraphOwners.has(paragraph)) paragraphOwners.set(paragraph, new Set());
+    paragraphOwners.get(paragraph).add(id);
+  }
+}
+check(
+  [...paragraphOwners.values()].every((owners) => owners.size === 1),
+  'Skill procedures do not repeat generic paragraphs of 200 or more characters',
+);
+const hasPopulatedSections = (content) => {
+  const lines = content.split(/\r?\n/);
+  for (let index = 0; index < lines.length; index++) {
+    const heading = lines[index].match(/^(#{1,6}) /);
+    if (!heading) continue;
+    const level = heading[1].length;
+    let end = index + 1;
+    while (end < lines.length) {
+      const next = lines[end].match(/^(#{1,6}) /);
+      if (next && next[1].length <= level) break;
+      end++;
+    }
+    if (!lines.slice(index + 1, end).some((line) => line.trim() && !/^#{1,6} /.test(line)))
+      return false;
+  }
+  return true;
+};
+check(
+  actual.every((id) => hasPopulatedSections(read('skills/' + id + '/SKILL.md'))),
+  'Every skill heading has substantive content beneath it',
+);
 const skillGuide = read('docs/skill-system.md');
 check(
   skillGuide.includes(`all ${actual.length} managed skill IDs`) &&
@@ -34,10 +74,135 @@ check(
   'Current skill guide inventory matches source directories',
 );
 check(
-  catalog.skills.filter((s) => s.positive && s.negative).length === 41,
-  'Forty-one specialist owners have positive and boundary use cases',
+  catalog.skills.every((s) => s.positive && s.negative),
+  'Every owner has positive and boundary route examples',
 );
+const routes = read('runtime/task-map.md').replaceAll('\r\n', '\n');
+const web = catalog.skills.filter((s) => s.family);
+const smoke = yaml.load(read('evaluation/smoke-suite.yaml')).cases;
+check(actual.length === 100 && web.length === 51, 'Retain the complete 4.0 portfolio');
+check(scenarios.length === 387, 'The expanded 4.0 suite contains 387 contracts');
+check(
+  audit.schema === 'devbrain-v4-skill-audit' &&
+    audit.release === '4.0.0' &&
+    audit.skills.length === 100 &&
+    audit.summary.skills === 100 &&
+    audit.summary.scenario_contracts === 387 &&
+    audit.summary.minimum_positive_contracts === 2 &&
+    audit.summary.minimum_boundary_contracts === 2 &&
+    audit.summary.skills_with_one_boundary_contract.length ===
+      catalog.skills.filter(
+        (skill) =>
+          scenarios.filter((scenario) => scenario.skills_unnecessary.includes(skill.id)).length ===
+          1,
+      ).length &&
+    audit.summary.skills_with_one_boundary_contract.length === 0 &&
+    audit.summary.conditional_handoff_edges ===
+      catalog.skills.reduce((total, skill) => total + skill.collaborates.length, 0),
+  'The individual audit ledger matches the 4.0 inventory',
+);
+const neighbors = new Map(actual.map((id) => [id, new Set()]));
+for (const s of catalog.skills)
+  for (const relationship of s.collaborates) {
+    neighbors.get(s.id).add(relationship.skill);
+    neighbors.get(relationship.skill).add(s.id);
+  }
+const reachable = new Set([actual[0]]);
+for (const id of reachable)
+  for (const peer of neighbors.get(id)) if (!reachable.has(peer)) reachable.add(peer);
+check(reachable.size === 100, 'All 100 owners form one conditional collaboration network');
+check(
+  catalog.skills.every(
+    (skill) =>
+      routes.includes('`' + skill.id + '`') &&
+      skill.collaborates.length > 0 &&
+      skill.collaborates.every((handoff) => actual.includes(handoff.skill)),
+  ) && manifest.always_load.includes('runtime/session-baseline.md'),
+  'Every skill connects to DevBrain routing, the shared baseline and an available conditional peer',
+);
+const families = new Set(web.map((s) => s.family));
+check(families.size >= 9, 'Retain all nine web families');
+for (const family of families) {
+  const group = web.filter((s) => s.family === family);
+  const section = routes.split('### ' + family + '\n')[1]?.split('\n### ')[0];
+  check(
+    section && group.every((s) => section.includes('→ `' + s.id + '`')),
+    'Family routes for ' + family,
+  );
+  check(
+    group.some((s) =>
+      smoke.some(
+        (item) => item.scenario_id === scenarios.find((c) => c.prompt === s.positive.prompt)?.id,
+      ),
+    ),
+    'Smoke coverage for ' + family,
+  );
+}
 for (const s of catalog.skills) {
+  const auditRecord = audit.skills.find((item) => item.id === s.id);
+  const source = fs.readFileSync(path.join(root, 'skills', s.id, 'SKILL.md'));
+  check(
+    auditRecord?.source === 'skills/' + s.id + '/SKILL.md' &&
+      auditRecord.source_sha256 === crypto.createHash('sha256').update(source).digest('hex') &&
+      auditRecord.ownership === s.owns &&
+      auditRecord.status === 'PASS',
+    s.id + ' has a current, source-bound individual audit record',
+  );
+  check(
+    JSON.stringify(auditRecord?.positive_contracts) ===
+      JSON.stringify(scenarios.filter((c) => c.skills_active.includes(s.id)).map((c) => c.id)) &&
+      JSON.stringify(auditRecord?.boundary_contracts) ===
+        JSON.stringify(
+          scenarios.filter((c) => c.skills_unnecessary.includes(s.id)).map((c) => c.id),
+        ),
+    s.id + ' audit record lists every positive and boundary contract',
+  );
+  check(
+    JSON.stringify(auditRecord?.conditional_handoffs) === JSON.stringify(s.collaborates) &&
+      Object.keys(auditRecord?.source_review || {}).length === 6 &&
+      Object.values(auditRecord?.source_review || {}).every((result) => result === 'pass'),
+    s.id + ' audit record verifies source review and conditional handoffs',
+  );
+  check(
+    s.collaborates.length > 0 && s.collaborates.some((r) => actual.includes(r.skill)),
+    s.id + ' has an integrated peer',
+  );
+  const positiveCases = scenarios.filter((c) => c.skills_active.includes(s.id));
+  check(positiveCases.length >= 2, s.id + ' has two distinct positive contracts');
+  if (s.family) {
+    const peer = s.negative.alternative;
+    const procedure = read('skills/' + s.id + '/SKILL.md');
+    check(
+      procedure.includes(s.owns) &&
+        procedure.includes('## Evidence') &&
+        procedure.includes('## Routing boundary') &&
+        procedure.includes('`' + peer + '`') &&
+        !procedure.includes(
+          'For a review, explain the decision and identify missing evidence without edits.',
+        ) &&
+        /\[reference\]\(https:\/\/[^)]+\)/.test(procedure),
+      s.id + ' procedure, reference and boundary agree with the catalog',
+    );
+    const boundary = scenarios.find(
+      (c) => c.prompt === s.negative.prompt && c.skills_unnecessary.includes(s.id),
+    );
+    const positive = scenarios.find(
+      (c) => c.prompt === s.positive.prompt && c.skills_active.includes(s.id),
+    );
+    check(
+      peer !== s.id &&
+        actual.includes(peer) &&
+        boundary?.skills_active.includes(peer) &&
+        positive?.skills_unnecessary.includes(peer),
+      s.id + ' routes adjacent work to a distinct owner',
+    );
+    check(
+      positive?.expected_validation === s.positive.expected &&
+        positive.context_to_read.includes('skills/' + s.id + '/SKILL.md') &&
+        boundary.context_to_read.includes('skills/' + peer + '/SKILL.md'),
+      s.id + ' evidence and context match both routes',
+    );
+  }
   check(typeof s.owns === 'string' && s.owns.length > 20, s.id + ' has a concrete owner');
   check(
     s.inputs.length > 20 && s.outputs.length > 20,
@@ -60,12 +225,24 @@ for (const s of catalog.skills) {
   check(meta.interface.default_prompt.includes('$' + s.id), s.id + ' UI invocation selects itself');
   for (const r of s.collaborates) {
     check(
+      read('skills/' + s.id + '/SKILL.md').includes(r.skill),
+      s.id + ' procedure names its conditional peer ' + r.skill,
+    );
+    check(
       actual.includes(r.skill) && r.skill !== s.id,
       s.id + ' handoff has a distinct available owner',
     );
     check(r.handoff.length > 15, s.id + ' handoff specifies an artifact');
   }
   if (s.positive) {
+    check(
+      scenarios.filter((c) => c.skills_active.includes(s.id)).length >= 2,
+      s.id + ' has at least two positive routing contracts',
+    );
+    check(
+      scenarios.filter((c) => c.skills_unnecessary.includes(s.id)).length >= 2,
+      s.id + ' has at least two boundary routing contracts',
+    );
     check(
       scenarios.some((c) => c.skills_active.includes(s.id) && c.prompt === s.positive.prompt),
       s.id + ' positive is in executable evaluation inventory',
@@ -75,6 +252,35 @@ for (const s of catalog.skills) {
       s.id + ' boundary is covered',
     );
   }
+}
+const expandedContracts = scenarios.filter((scenario) => {
+  const id = Number(scenario.id.split('-', 1)[0]);
+  return id >= 278 && id <= 387;
+});
+check(
+  expandedContracts.length === 110 &&
+    expandedContracts.every(
+      (scenario) =>
+        scenario.expected_files_touched === 'None' &&
+        scenario.expected_approval.includes('No external operations') &&
+        scenario.skills_active.length > 0,
+    ),
+  'All 110 added recovery, integration and second-boundary contracts are read-only with an explicit owner',
+);
+const integrations = [
+  ['334-cart-payment-handoff', ['cart-reconciliation', 'payment-reconciliation']],
+  ['335-analytics-privacy-handoff', ['analytics-events', 'privacy-data-flow']],
+  ['336-feature-cache-handoff', ['feature-flag-rollout', 'server-caching']],
+  ['337-git-release-handoff', ['git-command-listing', 'ci-cd-release-engineering']],
+  ['338-devbrain-evaluation-handoff', ['devbrain-full-reload', 'agent-evaluation-engineering']],
+  ['339-threat-privacy-handoff', ['web-threat-model', 'privacy-data-flow']],
+];
+for (const [id, active] of integrations) {
+  const caseItem = scenarios.find((s) => s.id === id);
+  check(
+    caseItem && JSON.stringify(caseItem.skills_active) === JSON.stringify(active),
+    'Cross-skill integration contract ' + id,
+  );
 }
 const simple = scenarios.find((s) => s.id === '99-observability-debugging-boundary');
 const gitList = scenarios.find((s) => s.id === '12-git-list');
@@ -335,6 +541,10 @@ check(
 const singlePositiveCount = catalog.skills.filter(
   (skill) => scenarios.filter((scenario) => scenario.skills_active.includes(skill.id)).length === 1,
 ).length;
+const boundaryUnderTwoCount = catalog.skills.filter(
+  (skill) =>
+    scenarios.filter((scenario) => scenario.skills_unnecessary.includes(skill.id)).length < 2,
+).length;
 console.log(
   'PASS: ' +
     checks +
@@ -342,5 +552,7 @@ console.log(
     actual.length +
     ' skills; ' +
     singlePositiveCount +
-    ' have exactly one positive routing contract. Native behavior is not established by these checks.',
+    ' have exactly one positive routing contract and ' +
+    boundaryUnderTwoCount +
+    ' have fewer than two boundary contracts. Native behavior is not established by these checks.',
 );

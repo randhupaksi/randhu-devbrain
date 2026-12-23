@@ -255,7 +255,7 @@ check(
 );
 const suite = parsed.get('evaluation/scenarios.yaml');
 if (suite) {
-  check(suite.scenarios.length >= 168, 'Minimum maintained scenario coverage');
+  check(suite.scenarios.length >= 387, 'Minimum 4.0 maintained scenario coverage');
   const ids = new Set();
   for (const s of suite.scenarios) {
     for (const f of [
@@ -498,9 +498,21 @@ check(
   'Smoke suite schema/release',
 );
 check(JSON.stringify(smoke?.hosts) === '["codex","claude"]', 'Smoke host targets');
-check(Array.isArray(smoke?.cases) && smoke.cases.length >= 30, 'Minimum 3.9 smoke coverage');
+check(Array.isArray(smoke?.cases) && smoke.cases.length >= 45, 'Minimum 4.0 smoke coverage');
 if (Array.isArray(smoke?.cases)) {
   const smokeIds = new Set();
+  const webCases = smoke.cases.filter((item) => item.coverage?.includes('web_specialist'));
+  check(webCases.length >= 12, 'Web smoke coverage');
+  for (const item of webCases) {
+    const task = suite?.scenarios?.find((s) => s.id === item.scenario_id);
+    check(
+      task?.skills_active?.length === 1 &&
+        item.fixture === 'web-' + task.skills_active[0] &&
+        item.coverage.includes('read_only') &&
+        task.expected_files_touched === 'None',
+      'Web fixture ownership and read-only scope: ' + item.scenario_id,
+    );
+  }
   for (const item of smoke.cases) {
     check(!smokeIds.has(item.scenario_id), 'Duplicate smoke scenario');
     smokeIds.add(item.scenario_id);

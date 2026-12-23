@@ -9,6 +9,12 @@ const yamlPath = path.join(root, 'local/validation/node_modules/js-yaml'),
   yaml = require(yamlPath);
 for (const name of [
   'devbrain.yaml',
+  'docs/skill-system.md',
+  'core/ui-interaction-intelligence.md',
+  'evaluation/smoke-suite.yaml',
+  'evaluation/fixtures/git-list/PROJECT.md',
+  'evaluation/fixtures/form-placeholders/PROJECT.md',
+  'evaluation/fixtures/fullstack-performance/PROJECT.md',
   'skills',
   'runtime/task-map.md',
   'workflows/impact-to-evidence.md',
@@ -16,6 +22,7 @@ for (const name of [
   'evaluation/test-repeatability.cjs',
   'evaluation/repeatability-contract.yaml',
   'evaluation/scenarios.yaml',
+  'evaluation/v4.0-skill-audit.yaml',
 ]) {
   const dest = path.join(fixture, name);
   fs.mkdirSync(path.dirname(dest), { recursive: true });
@@ -50,6 +57,16 @@ corrupt('skills/catalog.yaml', (t) =>
     v.skills[0].collaborates[0].skill = 'missing-owner';
   }),
 );
+corrupt('evaluation/v4.0-skill-audit.yaml', (t) =>
+  ymut(t, (v) => {
+    v.skills[0].source_sha256 = '0'.repeat(64);
+  }),
+);
+corrupt('skills/catalog.yaml', (t) =>
+  ymut(t, (v) => {
+    v.skills.find((s) => s.id === 'git-command-listing').collaborates = [];
+  }),
+);
 corrupt('devbrain.yaml', (t) =>
   ymut(t, (v) => {
     v.skills = v.skills.filter((name) => name !== 'api-contracts');
@@ -63,10 +80,35 @@ corrupt('evaluation/scenarios.yaml', (t) =>
     ];
   }),
 );
+corrupt('evaluation/scenarios.yaml', (t) =>
+  ymut(t, (v) => {
+    v.scenarios = v.scenarios.filter((s) => s.id !== '278-form-placeholder-writing-recovery');
+  }),
+);
+corrupt('evaluation/scenarios.yaml', (t) =>
+  ymut(t, (v) => {
+    v.scenarios.find(
+      (s) => s.id === '340-form-placeholder-writing-second-boundary',
+    ).skills_unnecessary = [];
+  }),
+);
 corrupt('devbrain.yaml', (t) =>
   ymut(t, (v) => {
     v.always_load.push('skills/catalog.yaml');
   }),
+);
+corrupt('skills/catalog.yaml', (t) =>
+  ymut(t, (v) => {
+    v.skills.find((s) => s.id === 'react-effects').negative.alternative = 'api-contracts';
+  }),
+);
+corrupt('evaluation/smoke-suite.yaml', (t) =>
+  ymut(t, (v) => {
+    v.cases = v.cases.filter((item) => item.scenario_id !== '176-react-effects');
+  }),
+);
+corrupt('skills/react-effects/SKILL.md', (t) =>
+  t.replace('`frontend-state-management`', '`api-contracts`'),
 );
 assert.equal(invoke().status, 0, 'Restored fixture passes');
 console.log(

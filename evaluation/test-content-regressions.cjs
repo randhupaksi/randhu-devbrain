@@ -328,6 +328,14 @@ mutateYaml(
   },
   'Required release smoke case: 149-multi-brief-side-question',
 );
+mutateYaml(
+  'evaluation/smoke-suite.yaml',
+  (v) => {
+    v.cases.find((c) => c.scenario_id === '272-payment-reconciliation').fixture =
+      'web-cart-reconciliation';
+  },
+  'Web fixture ownership and read-only scope: 272-payment-reconciliation',
+);
 validate();
 console.log(
   `PASS: ${assertions} content regression assertions; ${rejected} intentional regressions rejected.`,

@@ -1,6 +1,6 @@
 # Behavior Scenario Overview
 
-The maintained suite lives in [evaluation/scenarios.yaml](../evaluation/scenarios.yaml). Its procedure, scoring rubric, prerequisites, and limitations are documented in the [evaluation guide](../evaluation/README.md). The stable 3.9.1 package has 175 scenarios.
+The maintained suite lives in [evaluation/scenarios.yaml](../evaluation/scenarios.yaml). Its procedure, scoring rubric, prerequisites, and limitations are documented in the [evaluation guide](../evaluation/README.md). The 4.0.0 package has 387 scenarios.
 
 ## What the suite covers
 
@@ -16,10 +16,10 @@ Cases 136 and 137 cover creative dashboard direction and a focused table interac
 
 Cases 163–166 define focused interaction design for a few named controls and whole-surface interaction sweeps, with reciprocal scope boundaries. They test state selection, actual behavior, and avoiding blanket feedback recipes. Cases 167–168 cover project-grounded placeholder copy across a form and the boundary with validation/error-recovery work. Cases 169–172 cover API/backend and cross-layer performance optimization, with boundaries that route browser-only work to `frontend-performance` and structural refactoring to `architecture-refactor`. Cases 173–175 review production-change data and consumer risks, preserve bounded conditional readiness for a lower-risk change, and keep a remote Git push distinct from production deployment.
 
-The current stable 3.9.1 manifest contains 49 skills. The prior stable 3.9.0 release remains a 44-skill package; older scenarios and release reports retain counts from their original snapshots.
+Cases 176–277 pair one positive request and one adjacent request for each of the [51 web additions](v4.0-web.md#portfolio-and-contracts). Cases 278–333 add recovery cases so every skill has at least two positive contracts. Cases 334–339 test six conditional handoffs across skill pairs. Cases 340–387 add a second negative-routing boundary for each skill that previously had one. The full 4.0.0 inventory has 100 skills. Earlier release reports retain their historical counts.
 
 ## Reading results correctly
 
 Scenario definitions are behavior contracts, not observed model passes. Repository validators check structural consistency and selected regression conditions. Live Codex or Claude Code runs require actual host evidence and should be reported with the host, effective model when observable, mode, prompt, context, and limitations.
 
-The separate CLI host matrix covers loader discovery, instruction families, skill visibility, session modes, and host permissions. Matrix cases do not increase the 175 task-scenario count. A blocked prerequisite is not a successful model result. See the [3.1 reliability report](v3.1-reliability.md) for the benchmark comparison method and the [documentation index](README.md) for dated release records.
+The separate CLI host matrix covers loader discovery, instruction families, skill visibility, session modes, and host permissions. Matrix cases do not increase the 387 task-scenario count. A blocked prerequisite is not a successful model result. See the [3.1 reliability report](v3.1-reliability.md) for the benchmark comparison method and the [documentation index](README.md) for dated release records.
