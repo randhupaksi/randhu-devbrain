@@ -1,0 +1,6 @@
+interface:
+  display_name: "Property Based Testing"
+  short_description: "Generate invariant checks and shrink failing inputs"
+  default_prompt: "Use $property-based-testing to generate invariant checks and shrink failing inputs in this project."
+policy:
+  allow_implicit_invocation: true

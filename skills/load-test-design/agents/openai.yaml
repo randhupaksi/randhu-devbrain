@@ -1,0 +1,6 @@
+interface:
+  display_name: "Load Test Design"
+  short_description: "Model bounded load and latency acceptance thresholds"
+  default_prompt: "Use $load-test-design to model bounded load and latency acceptance thresholds in this project."
+policy:
+  allow_implicit_invocation: true

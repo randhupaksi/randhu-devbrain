@@ -1,0 +1,6 @@
+interface:
+  display_name: "Visual Regression"
+  short_description: "Compare rendered screenshots against reviewed baselines"
+  default_prompt: "Use $visual-regression to compare rendered screenshots against reviewed baselines in this project."
+policy:
+  allow_implicit_invocation: true

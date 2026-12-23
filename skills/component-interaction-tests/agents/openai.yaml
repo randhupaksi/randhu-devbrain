@@ -1,0 +1,6 @@
+interface:
+  display_name: "Component Interaction Tests"
+  short_description: "Test mounted components through user interactions"
+  default_prompt: "Use $component-interaction-tests to test mounted components through user interactions in this project."
+policy:
+  allow_implicit_invocation: true

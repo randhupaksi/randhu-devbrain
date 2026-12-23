@@ -1,0 +1,6 @@
+interface:
+  display_name: "Consumer Contract Tests"
+  short_description: "Verify consumer expectations against a provider"
+  default_prompt: "Use $consumer-contract-tests to verify consumer expectations against a provider in this project."
+policy:
+  allow_implicit_invocation: true
