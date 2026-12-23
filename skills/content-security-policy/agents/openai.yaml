@@ -1,0 +1,6 @@
+interface:
+  display_name: "Content Security Policy"
+  short_description: "Plan CSP enforcement for browser resource loading"
+  default_prompt: "Use $content-security-policy to plan CSP enforcement for browser resource loading in this project."
+policy:
+  allow_implicit_invocation: true

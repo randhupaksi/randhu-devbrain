@@ -1,0 +1,6 @@
+interface:
+  display_name: "Privacy Data Flow"
+  short_description: "Trace personal data collection, retention and removal"
+  default_prompt: "Use $privacy-data-flow to trace personal data collection, retention and removal in this project."
+policy:
+  allow_implicit_invocation: true

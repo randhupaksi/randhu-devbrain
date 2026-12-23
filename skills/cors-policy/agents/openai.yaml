@@ -1,0 +1,6 @@
+interface:
+  display_name: "CORS Policy"
+  short_description: "Resolve credentialed CORS and preflight behavior"
+  default_prompt: "Use $cors-policy to resolve credentialed CORS and preflight behavior in this project."
+policy:
+  allow_implicit_invocation: true

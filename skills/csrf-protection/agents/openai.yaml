@@ -1,0 +1,6 @@
+interface:
+  display_name: "CSRF Protection"
+  short_description: "Protect cookie authenticated state changes from CSRF"
+  default_prompt: "Use $csrf-protection to protect cookie authenticated state changes from CSRF in this project."
+policy:
+  allow_implicit_invocation: true

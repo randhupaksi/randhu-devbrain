@@ -1,0 +1,6 @@
+interface:
+  display_name: "Web Threat Model"
+  short_description: "Map proposed web data flows to preventive controls"
+  default_prompt: "Use $web-threat-model to map proposed web data flows to preventive controls in this project."
+policy:
+  allow_implicit_invocation: true
