@@ -1,0 +1,6 @@
+interface:
+  display_name: "Analytics Events"
+  short_description: "Define browser event semantics and deduplication"
+  default_prompt: "Use $analytics-events to define browser event semantics and deduplication in this project."
+policy:
+  allow_implicit_invocation: true

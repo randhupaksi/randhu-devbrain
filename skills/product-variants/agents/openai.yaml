@@ -1,0 +1,6 @@
+interface:
+  display_name: "Product Variants"
+  short_description: "Resolve purchasable variants from option combinations"
+  default_prompt: "Use $product-variants to resolve purchasable variants from option combinations in this project."
+policy:
+  allow_implicit_invocation: true

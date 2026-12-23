@@ -1,0 +1,6 @@
+interface:
+  display_name: "Cart Reconciliation"
+  short_description: "Reconcile storefront cart lines and server totals"
+  default_prompt: "Use $cart-reconciliation to reconcile storefront cart lines and server totals in this project."
+policy:
+  allow_implicit_invocation: true

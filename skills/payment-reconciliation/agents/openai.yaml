@@ -1,0 +1,6 @@
+interface:
+  display_name: "Payment Reconciliation"
+  short_description: "Reconcile asynchronous payment and order states"
+  default_prompt: "Use $payment-reconciliation to reconcile asynchronous payment and order states in this project."
+policy:
+  allow_implicit_invocation: true
