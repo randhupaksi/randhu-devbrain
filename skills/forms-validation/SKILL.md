@@ -21,12 +21,8 @@ Associate a server response with its submission and field versions. Keep a snaps
 
 Check boundary values, cross-field failures, stale async checks, server rejection, partial input preservation and keyboard correction flows. Do not loosen validation merely to make a form submit.
 
-Review and audit requests produce findings without edits. Implementation requests include the authorized change and proportionate verification. Use synthetic fixtures; never copy secrets or client data into artifacts. Existing authorization for a specific target/scope remains valid, while destructive data operations, security-boundary changes, deployment, external sends and Git mutations retain their protected boundaries. Do not stop safe analysis or preparation merely because a later execution boundary needs approval.
-
 ## Collaborate by artifact
 
 - Consider `api-contracts` only for a distinct requested subtask; pass unresolved request semantics or error mapping.
 - Consider `frontend-state-management` only for a distinct requested subtask; pass cross-route draft or server cache lifecycle.
 - Consider `accessibility-audit` only for a distinct requested subtask; pass material focus or announcement barrier.
-
-These are optional handoffs to available skills, not dependencies or an automatic chain. Keep ordinary supporting work within this skill. Report the changed behavior, actual evidence, relevant assumptions and remaining limits in the requested format; do not announce a plan or score for a text-only deliverable.

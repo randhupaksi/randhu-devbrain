@@ -60,3 +60,7 @@ For implementation requests, change only the requested placeholder text and the 
 Use `forms-validation` when validation rules, submission, or error recovery are a separate outcome. Use `humanize` only for a distinct deep voice/editorial pass. Use `ui-interaction-design` or `ui-interaction-sweep` only when interaction-state feedback is separately requested. This skill stays focused on placeholder copy and its correct placement in the existing visual system.
 
 Input: User-selected field/form scope, field semantics, project voice, and applicable UI tokens. Output: Context-specific placeholder copy or a scoped implementation that preserves form and design-system contracts.
+
+## Conditional handoffs
+
+- Use it when a shared placeholder token or field-component contract is separately requested and affects multiple consumers. Pass the token or component contract and affected consumers. Route the separate outcome to `design-system-architect`.

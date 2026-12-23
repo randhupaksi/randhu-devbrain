@@ -24,12 +24,8 @@ Check the runtime formatter's resolved currency digits or verified currency meta
 
 Check at least relevant plural branches, missing-key fallback, long expansion, RTL/mixed text, timezone boundaries and server/client rendering consistency. Mark machine-generated draft translations for linguistic review when appropriate; syntax validity does not establish translation quality.
 
-A review or plan stays read-only; an implementation request includes its authorized changes and proportionate checks. Keep fixtures synthetic. Specific existing authorization remains valid; production data, destructive operations, security changes, deployment and external sends retain their protected boundaries. Continue safe preparation when a later execution step is not authorized. Report actual evidence and limits without claiming unrun checks.
-
 ## Conditional collaboration
 
 - Consider `humanize` only for a distinct task; pass verified message meaning and target register for editorial review.
 - Consider `technical-seo` only for a distinct task; pass localized public URL and alternate-language policy.
 - Consider `accessibility-audit` only for a distinct task; pass observed directionality naming or reading-order barrier.
-
-Collaborators are optional available specialists, not dependencies or an automatic pipeline. This skill works independently. Preserve the user's format and natural language; return a requested artifact directly.

@@ -13,3 +13,7 @@ Identify the actor, their job, the trigger, and what a successful outcome looks 
 - Flag questions that materially change eligibility, permissions, data, or contract semantics. Continue drafting independent requirements and label safe assumptions so they can be replaced easily.
 
 Deliver a concise brief or the requested PRD content with goal, users, scoped flow, acceptance criteria, exclusions, and open decisions. Hand an accepted interaction flow to the relevant UI owner, unresolved wire semantics to api-contracts, and assertions to testing-strategy when coverage design is separately requested. A discovery request preserves the planning boundary.
+
+## Conditional handoffs
+
+- Use it after the workflow is accepted and interaction design is a distinct deliverable. Pass the accepted workflow and recovery states. Route the separate outcome to `enterprise-ui-ux`.

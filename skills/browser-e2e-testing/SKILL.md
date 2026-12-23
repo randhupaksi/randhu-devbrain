@@ -21,12 +21,8 @@ Do not require a transient loading indicator to become visible merely to reach a
 
 Run the targeted flow repeatedly only when flakiness is the concern; check its important failure/recovery state. A passing click script does not establish visual quality, accessibility conformance, or all-browser compatibility.
 
-Review and audit requests produce findings without edits. Implementation requests include the authorized change and proportionate verification. Use synthetic fixtures; never copy secrets or client data into artifacts. Existing authorization for a specific target/scope remains valid, while destructive data operations, security-boundary changes, deployment, external sends and Git mutations retain their protected boundaries. Do not stop safe analysis or preparation merely because a later execution boundary needs approval.
-
 ## Collaborate by artifact
 
 - Consider `testing-strategy` only for a distinct requested subtask; pass browser evidence and remaining lower-layer coverage gap.
 - Consider `accessibility-audit` only for a distinct requested subtask; pass demonstrated keyboard or naming barrier.
 - Consider `frontend-state-management` only for a distinct requested subtask; pass reproducible asynchronous state failure.
-
-These are optional handoffs to available skills, not dependencies or an automatic chain. Keep ordinary supporting work within this skill. Report the changed behavior, actual evidence, relevant assumptions and remaining limits in the requested format; do not announce a plan or score for a text-only deliverable.

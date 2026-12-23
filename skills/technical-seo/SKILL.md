@@ -20,12 +20,8 @@ Own public url discovery, rendering and indexing-signal consistency. Input: publ
 
 Check representative status/redirect chains, canonical targets, robots/noindex interaction, sitemap membership and rendered content. An automated score is supporting evidence; report local versus deployed observations and indexing uncertainty.
 
-A review or plan stays read-only; an implementation request includes its authorized changes and proportionate checks. Keep fixtures synthetic. Specific existing authorization remains valid; production data, destructive operations, security changes, deployment and external sends retain their protected boundaries. Continue safe preparation when a later execution step is not authorized. Report actual evidence and limits without claiming unrun checks.
-
 ## Conditional collaboration
 
 - Consider `marketing-portfolio-ui-ux` only for a distinct task; pass verified public content hierarchy and crawlable navigation needs.
 - Consider `internationalization-localization` only for a distinct task; pass supported localized route and alternate policy.
 - Consider `frontend-performance` only for a distinct task; pass measured rendering/loading barrier affecting the public journey.
-
-Collaborators are optional available specialists, not dependencies or an automatic pipeline. This skill works independently. Preserve the user's format and natural language; return a requested artifact directly.
