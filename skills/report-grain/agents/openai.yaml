@@ -1,0 +1,6 @@
+interface:
+  display_name: "Report Grain"
+  short_description: "Prevent double counting in joined dashboard metrics"
+  default_prompt: "Use $report-grain to prevent double counting in joined dashboard metrics in this project."
+policy:
+  allow_implicit_invocation: true

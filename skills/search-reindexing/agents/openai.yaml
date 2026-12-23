@@ -1,0 +1,6 @@
+interface:
+  display_name: "Search Reindexing"
+  short_description: "Migrate search indexes while preserving query behavior"
+  default_prompt: "Use $search-reindexing to migrate search indexes while preserving query behavior in this project."
+policy:
+  allow_implicit_invocation: true

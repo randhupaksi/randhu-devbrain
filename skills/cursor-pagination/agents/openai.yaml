@@ -1,0 +1,6 @@
+interface:
+  display_name: "Cursor Pagination"
+  short_description: "Design stable cursor traversal across mutations"
+  default_prompt: "Use $cursor-pagination to design stable cursor traversal across mutations in this project."
+policy:
+  allow_implicit_invocation: true

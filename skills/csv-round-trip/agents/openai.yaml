@@ -1,0 +1,6 @@
+interface:
+  display_name: "CSV Round Trip"
+  short_description: "Preserve values across CSV import and export"
+  default_prompt: "Use $csv-round-trip to preserve values across CSV import and export in this project."
+policy:
+  allow_implicit_invocation: true

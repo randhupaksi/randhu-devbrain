@@ -1,0 +1,6 @@
+interface:
+  display_name: "Document Modeling"
+  short_description: "Choose document embedding and reference boundaries"
+  default_prompt: "Use $document-modeling to choose document embedding and reference boundaries in this project."
+policy:
+  allow_implicit_invocation: true
