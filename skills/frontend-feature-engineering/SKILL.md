@@ -13,3 +13,7 @@ Follow the feature through its normal entry point to the user's confirmation or 
 - Check the actual route, action and fallback with relevant project commands or browser evidence when available. Report unavailable interaction checks explicitly.
 
 Deliver the working feature and evidence for the journey. Visual direction belongs to the chosen UI skill when it is a separate objective. For a distinct race or cache correctness problem, hand state ownership and timing evidence to frontend-state-management. For an unresolved contract decision, hand the actual consumer needs to api-contracts.
+
+## Conditional handoffs
+
+- Use it when a separate visual direction or surface redesign is requested. Pass the feature journey, real states, and surface requirements. Route the separate outcome to `enterprise-ui-ux`.

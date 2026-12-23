@@ -42,5 +42,3 @@ Input: Reproducible user journey and browser/network measurements. Output: Measu
 
 - Consider `database-query-optimization` only for a distinct subtask; pass evidenced database bottleneck.
 - Consider `observability-debugging` only for a distinct subtask; pass cross-service latency uncertainty.
-
-Use only available skills when a distinct outcome needs them. Handoff the facts, constraints, changed artifacts and checks actually run; never treat another skill name as permission or automatically load its references. This skill remains usable on its own.

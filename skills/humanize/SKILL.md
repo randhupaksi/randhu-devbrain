@@ -54,6 +54,4 @@ Input: Source facts, intended reader, format and voice evidence. Output: Natural
 - Consider `project-documentation` only for a distinct subtask; pass source verification and document ownership.
 - Consider `enterprise-ui-ux` only for a distinct subtask; pass product behavior/layout decision.
 
-Use only available skills when a distinct outcome needs them. Handoff the facts, constraints, changed artifacts and checks actually run; never treat another skill name as permission or automatically load its references. This skill remains usable on its own.
-
 For a distinct internationalization-localization task, pass verified message meaning and protected locale structure to an available `internationalization-localization` skill; do not load it for routine supporting work.

@@ -42,5 +42,3 @@ Input: Scoped user journey, relevant states and accessibility target. Output: Ve
 
 - Consider `forms-validation` only for a distinct subtask; pass validation/data correctness subtask.
 - Consider `design-system-architect` only for a distinct subtask; pass shared primitive correction.
-
-Use only available skills when a distinct outcome needs them. Handoff the facts, constraints, changed artifacts and checks actually run; never treat another skill name as permission or automatically load its references. This skill remains usable on its own.

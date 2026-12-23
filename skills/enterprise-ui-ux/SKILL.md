@@ -55,17 +55,9 @@ Read [references/anti-ai-slop.md](references/anti-ai-slop.md) for a design or cl
 
 If an explicit design request creates a serious usability or accessibility problem, state the concern and implement the closest safe interpretation; do not silently ignore the request.
 
-## Autonomy and selective context
-
-Read this skill only when its scope matches the task. References are optional decision aids: open only the ones needed for the current decision, never the entire references directory. Reuse context already loaded. Read-only requests remain read-only.
-
-For relevant low-risk work, proceed; for medium-risk work, map impact and consumers, then implement without an extra approval gate. Creative composition, supporting states, accessibility, naming, and maintainability improvements are welcome within the requested outcome. Do not invent business capabilities, API fields/endpoints, data semantics, or workflows. Do not rewrite merely to match a preferred architecture.
-
-Ask only when unresolved ambiguity changes the business outcome or a high-risk boundary. Before changing auth/permission/security, breaking API contracts, destructive migrations/data rewrites, client/production data, payment, deployment, secrets, or Git history/remote state, require specific authorization for that action and scope. Do not ask again when that authorization is already explicit. Continue independent safe work.
-
 ## Interface and page language
 
-Apply DevBrain's natural-writing default within the project's voice. Write specific action labels and useful state messages, preserving real capabilities, consequences, localization variables, and accessible names. Keep factual proof and technical precision. Ordinary UI copy is part of this skill; select a separately available humanize skill only for a dedicated or substantial editorial/voice task. This skill remains usable without it.
+Treat UI labels and state messages as part of the working product interface. Preserve factual behavior and the project's voice. Use `humanize` only for a separately requested substantial editorial or voice pass.
 
 ## Collaboration by artifact
 
@@ -76,5 +68,3 @@ Input: User roles, screen evidence, and actual state/action contracts. Output: W
 - Consider `forms-validation` only for a distinct subtask; pass complex data/validation behavior.
 - Consider `frontend-state-management` only for a distinct subtask; pass cross-view async state ownership.
 - Consider `design-system-architect` only for a distinct subtask; pass shared visual contract.
-
-Use only available skills when a distinct outcome needs them. Handoff the facts, constraints, changed artifacts and checks actually run; never treat another skill name as permission or automatically load its references. This skill remains usable on its own.

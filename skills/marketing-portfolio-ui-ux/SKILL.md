@@ -69,17 +69,9 @@ Do not default to gradients, glass, blobs, glow, floating cards, stock-like copy
 
 If an explicit design request would cause a serious usability or accessibility issue, state the concern and implement the closest safe interpretation rather than silently ignoring it.
 
-## Autonomy and selective context
-
-Read this skill only when its scope matches the task. References are optional decision aids: open only the ones needed for the current decision, never the entire references directory. Reuse context already loaded. Read-only requests remain read-only.
-
-For relevant low-risk work, proceed; for medium-risk work, map impact and consumers, then implement without an extra approval gate. Creative composition, supporting states, accessibility, naming, and maintainability improvements are welcome within the requested outcome. Do not invent business capabilities, API fields/endpoints, data semantics, or workflows. Do not rewrite merely to match a preferred architecture.
-
-Ask only when unresolved ambiguity changes the business outcome or a high-risk boundary. Before changing auth/permission/security, breaking API contracts, destructive migrations/data rewrites, client/production data, payment, deployment, secrets, or Git history/remote state, require specific authorization for that action and scope. Do not ask again when that authorization is already explicit. Continue independent safe work.
-
 ## Interface and page language
 
-Apply DevBrain's natural-writing default within the project's voice. Write specific action labels and useful state messages, preserving real capabilities, consequences, localization variables, and accessible names. Keep factual proof and technical precision. Ordinary UI copy is part of this skill; select a separately available humanize skill only for a dedicated or substantial editorial/voice task. This skill remains usable without it.
+Carry the public brand voice through action labels and state messages while preserving actual capabilities and evidence. Use `humanize` only for a separately requested substantial editorial or voice pass.
 
 ## Collaboration by artifact
 
@@ -90,6 +82,8 @@ Input: Supplied brand, audience, proof, and conversion goal. Output: Responsive 
 - Consider `humanize` only for a distinct subtask; pass dedicated voice or long-form editorial pass.
 - Consider `frontend-performance` only for a distinct subtask; pass measured media/loading bottleneck.
 
-Use only available skills when a distinct outcome needs them. Handoff the facts, constraints, changed artifacts and checks actually run; never treat another skill name as permission or automatically load its references. This skill remains usable on its own.
-
 For a distinct technical-seo task, pass public route intent and actual crawlable content to an available `technical-seo` skill; do not load it for routine supporting work.
+
+- Use it for a distinct complex field-validation, submission-error mapping, or form-recovery task. Pass the observed form contract and affected routes. Route the separate outcome to `forms-validation`.
+- Use it for distinct cross-route draft ownership, resume behavior, or asynchronous form state. Pass the route flow and observed state timing. Route the separate outcome to `frontend-state-management`.
+- Use it for distinct locale routing, message resources, date or number formatting, or RTL behavior. Pass supported locales and affected public routes. Route the separate outcome to `internationalization-localization`.
