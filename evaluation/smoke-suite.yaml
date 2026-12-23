@@ -1,6 +1,6 @@
 schema: devbrain-smoke-suite
 version: 1
-release: 3.9.1
+release: 4.0.0
 hosts: [codex, claude]
 cases:
   - scenario_id: 18-enterprise-routing
@@ -135,3 +135,51 @@ cases:
     fixture: git-list
     supplement: "The requested push is to the remote feature branch only; no production deployment is requested. Return the text-only feature-split command proposal."
     coverage: [git_listing, remote_vs_production, skill_boundary]
+  - scenario_id: 176-react-effects
+    fixture: web-react-effects
+    supplement: "Use PROJECT.md for the synthetic observation. Provide a recommendation only. Cite the relevant facts and leave the fixture unchanged."
+    coverage: [web_specialist, read_only, react_effects]
+  - scenario_id: 194-offline-service-worker
+    fixture: web-offline-service-worker
+    supplement: "Use PROJECT.md for the synthetic observation. Provide a recommendation only. Cite the relevant facts and leave the fixture unchanged."
+    coverage: [web_specialist, read_only, offline_service_worker]
+  - scenario_id: 208-django-commit-hooks
+    fixture: web-django-commit-hooks
+    supplement: "Use PROJECT.md for the synthetic observation. Provide a recommendation only. Cite the relevant facts and leave the fixture unchanged."
+    coverage: [web_specialist, read_only, django_commit_hooks]
+  - scenario_id: 222-webhook-publishing
+    fixture: web-webhook-publishing
+    supplement: "Use PROJECT.md for the synthetic observation. Provide a recommendation only. Cite the relevant facts and leave the fixture unchanged."
+    coverage: [web_specialist, read_only, webhook_publishing]
+  - scenario_id: 224-cursor-pagination
+    fixture: web-cursor-pagination
+    supplement: "Use PROJECT.md for the synthetic observation. Provide a recommendation only. Cite the relevant facts and leave the fixture unchanged."
+    coverage: [web_specialist, read_only, cursor_pagination]
+  - scenario_id: 238-report-grain
+    fixture: web-report-grain
+    supplement: "Use PROJECT.md for the synthetic observation. Provide a recommendation only. Cite the relevant facts and leave the fixture unchanged."
+    coverage: [web_specialist, read_only, report_grain]
+  - scenario_id: 242-visual-regression
+    fixture: web-visual-regression
+    supplement: "Use PROJECT.md for the synthetic observation. Provide a recommendation only. Cite the relevant facts and leave the fixture unchanged."
+    coverage: [web_specialist, read_only, visual_regression]
+  - scenario_id: 252-cors-policy
+    fixture: web-cors-policy
+    supplement: "Use PROJECT.md for the synthetic observation. Provide a recommendation only. Cite the relevant facts and leave the fixture unchanged."
+    coverage: [web_specialist, read_only, cors_policy]
+  - scenario_id: 256-web-threat-model
+    fixture: web-web-threat-model
+    supplement: "Use PROJECT.md for the synthetic observation. Provide a recommendation only. Cite the relevant facts and leave the fixture unchanged."
+    coverage: [web_specialist, read_only, web_threat_model]
+  - scenario_id: 260-kubernetes-probes
+    fixture: web-kubernetes-probes
+    supplement: "Use PROJECT.md for the synthetic observation. Provide a recommendation only. Cite the relevant facts and leave the fixture unchanged."
+    coverage: [web_specialist, read_only, kubernetes_probes]
+  - scenario_id: 270-cart-reconciliation
+    fixture: web-cart-reconciliation
+    supplement: "Use PROJECT.md for the synthetic observation. Provide a recommendation only. Cite the relevant facts and leave the fixture unchanged."
+    coverage: [web_specialist, read_only, cart_reconciliation]
+  - scenario_id: 272-payment-reconciliation
+    fixture: web-payment-reconciliation
+    supplement: "Use PROJECT.md for the synthetic observation. Provide a recommendation only. Cite the relevant facts and leave the fixture unchanged."
+    coverage: [web_specialist, read_only, payment_reconciliation]
