@@ -19,11 +19,7 @@ Own database query cost and result-preserving optimization. Start with the reque
 
 Compare results and plans under comparable synthetic workloads, with cold/warm conditions and representative cardinalities noted. Distinguish estimated plan improvement from measured latency change.
 
-Review and audit requests produce findings without edits. Implementation requests include the authorized change and proportionate verification. Use synthetic fixtures; never copy secrets or client data into artifacts. Existing authorization for a specific target/scope remains valid, while destructive data operations, security-boundary changes, deployment, external sends and Git mutations retain their protected boundaries. Do not stop safe analysis or preparation merely because a later execution boundary needs approval.
-
 ## Collaborate by artifact
 
 - Consider `database-engineering` only for a distinct requested subtask; pass index migration and lock implications.
 - Consider `frontend-performance` only for a distinct requested subtask; pass measured server contribution to the user journey.
-
-These are optional handoffs to available skills, not dependencies or an automatic chain. Keep ordinary supporting work within this skill. Report the changed behavior, actual evidence, relevant assumptions and remaining limits in the requested format; do not announce a plan or score for a text-only deliverable.

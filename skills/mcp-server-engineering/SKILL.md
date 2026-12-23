@@ -12,3 +12,7 @@ Start from the workflow the caller needs. Identify the target host, supported pr
 - Reuse the application's domain service. Keep credentials and upstream internals out of results and logs. Use a local double to check rejected inputs, denied access and ambiguous outcomes before contacting a real dependency.
 
 Deliver a tool contract or scoped implementation with its compatibility assumptions and observed checks. Read [contract review](references/contract-review.md) for transport choices or tools that can change state. Provider behavior and identity policy can be separate deliverables.
+
+## Conditional handoffs
+
+- Use it for a separate actor and resource policy decision. Pass the tool actions, actor identity, and resource boundary. Route the separate outcome to `auth-security`.

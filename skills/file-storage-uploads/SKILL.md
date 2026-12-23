@@ -21,12 +21,8 @@ Choose severity from actual asset sensitivity, attacker reachability and surroun
 
 Check mismatched type, oversized input, traversal-like names, cross-tenant object access, expired signatures and processing failures with synthetic files. Never fetch real private objects as fixtures.
 
-Review and audit requests produce findings without edits. Implementation requests include the authorized change and proportionate verification. Use synthetic fixtures; never copy secrets or client data into artifacts. Existing authorization for a specific target/scope remains valid, while destructive data operations, security-boundary changes, deployment, external sends and Git mutations retain their protected boundaries. Do not stop safe analysis or preparation merely because a later execution boundary needs approval.
-
 ## Collaborate by artifact
 
 - Consider `auth-security` only for a distinct requested subtask; pass object ownership and download authorization policy.
 - Consider `application-security-review` only for a distinct requested subtask; pass untrusted active-content processing path.
 - Consider `background-jobs-queues` only for a distinct requested subtask; pass file processing state and durable retry identity.
-
-These are optional handoffs to available skills, not dependencies or an automatic chain. Keep ordinary supporting work within this skill. Report the changed behavior, actual evidence, relevant assumptions and remaining limits in the requested format; do not announce a plan or score for a text-only deliverable.

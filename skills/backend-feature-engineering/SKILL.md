@@ -23,14 +23,10 @@ A newly generated entity ID is not an HTTP retry identity when each retry genera
 
 Exercise success, business rejection, rollback, duplicate requests, and partial external failure with isolated fixtures. Report untested concurrency or infrastructure behavior rather than assuming it.
 
-Review and audit requests produce findings without edits. Implementation requests include the authorized change and proportionate verification. Use synthetic fixtures; never copy secrets or client data into artifacts. Existing authorization for a specific target/scope remains valid, while destructive data operations, security-boundary changes, deployment, external sends and Git mutations retain their protected boundaries. Do not stop safe analysis or preparation merely because a later execution boundary needs approval.
-
 ## Collaborate by artifact
 
 - Consider `api-contracts` only for a distinct requested subtask; pass unresolved wire or semantic compatibility decision.
 - Consider `database-engineering` only for a distinct requested subtask; pass required integrity and transaction invariants.
 - Consider `background-jobs-queues` only for a distinct requested subtask; pass post-commit work and deduplication key.
-
-These are optional handoffs to available skills, not dependencies or an automatic chain. Keep ordinary supporting work within this skill. Report the changed behavior, actual evidence, relevant assumptions and remaining limits in the requested format; do not announce a plan or score for a text-only deliverable.
 
 For a distinct server-caching task, pass authoritative write and invalidation contract to an available `server-caching` skill; do not load it for routine supporting work.

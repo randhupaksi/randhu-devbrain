@@ -21,12 +21,8 @@ An idempotency key protects effects only within the provider's actual scope and 
 
 Test crash before/after effect, lost acknowledgement, repeated delivery, stale lease and old payloads using a fake queue or isolated worker. Observe drain/recovery behavior before claiming reliability.
 
-Review and audit requests produce findings without edits. Implementation requests include the authorized change and proportionate verification. Use synthetic fixtures; never copy secrets or client data into artifacts. Existing authorization for a specific target/scope remains valid, while destructive data operations, security-boundary changes, deployment, external sends and Git mutations retain their protected boundaries. Do not stop safe analysis or preparation merely because a later execution boundary needs approval.
-
 ## Collaborate by artifact
 
 - Consider `backend-feature-engineering` only for a distinct requested subtask; pass durable job state and post-commit boundary.
 - Consider `external-service-integrations` only for a distinct requested subtask; pass external idempotency and uncertain-outcome handling.
 - Consider `observability-debugging` only for a distinct requested subtask; pass queue lag retries and failure signals.
-
-These are optional handoffs to available skills, not dependencies or an automatic chain. Keep ordinary supporting work within this skill. Report the changed behavior, actual evidence, relevant assumptions and remaining limits in the requested format; do not announce a plan or score for a text-only deliverable.

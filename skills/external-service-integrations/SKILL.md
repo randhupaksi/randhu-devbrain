@@ -21,12 +21,8 @@ Verify the provider's idempotency scope, retention period and replay behavior. I
 
 Use synthetic/sandbox fixtures for timeout-after-acceptance, duplicate/out-of-order events, invalid signature, throttling and provider errors. Never claim a live integration was exercised from a mocked adapter.
 
-Review and audit requests produce findings without edits. Implementation requests include the authorized change and proportionate verification. Use synthetic fixtures; never copy secrets or client data into artifacts. Existing authorization for a specific target/scope remains valid, while destructive data operations, security-boundary changes, deployment, external sends and Git mutations retain their protected boundaries. Do not stop safe analysis or preparation merely because a later execution boundary needs approval.
-
 ## Collaborate by artifact
 
 - Consider `background-jobs-queues` only for a distinct requested subtask; pass durable accepted event and replay/deduplication contract.
 - Consider `api-contracts` only for a distinct requested subtask; pass provider-to-internal compatibility mapping.
 - Consider `observability-debugging` only for a distinct requested subtask; pass redacted correlation and error taxonomy.
-
-These are optional handoffs to available skills, not dependencies or an automatic chain. Keep ordinary supporting work within this skill. Report the changed behavior, actual evidence, relevant assumptions and remaining limits in the requested format; do not announce a plan or score for a text-only deliverable.

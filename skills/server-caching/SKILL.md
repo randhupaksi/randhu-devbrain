@@ -20,12 +20,10 @@ Own backend cache keys, freshness and consistency boundaries. Input: authoritati
 
 Exercise cross-tenant requests, permission changes, simultaneous fills/writes, stale lock holders, eviction and cache outage with isolated fixtures. Compare result correctness before latency; never flush a live shared cache as a test.
 
-A review or plan stays read-only; an implementation request includes its authorized changes and proportionate checks. Keep fixtures synthetic. Specific existing authorization remains valid; production data, destructive operations, security changes, deployment and external sends retain their protected boundaries. Continue safe preparation when a later execution step is not authorized. Report actual evidence and limits without claiming unrun checks.
-
 ## Conditional collaboration
 
 - Consider `backend-feature-engineering` only for a distinct task; pass write/read semantics and invalidation ownership.
 - Consider `database-query-optimization` only for a distinct task; pass measured authoritative-store cost.
 - Consider `auth-security` only for a distinct task; pass cache identity dimensions and revocation requirements.
 
-Collaborators are optional available specialists, not dependencies or an automatic pipeline. This skill works independently. Preserve the user's format and natural language; return a requested artifact directly.
+- Use it for a distinct stable variant decision. Pass cache identity, SSR behavior, and permitted targeting dimensions. Route the separate outcome to `feature-flag-rollout`.
