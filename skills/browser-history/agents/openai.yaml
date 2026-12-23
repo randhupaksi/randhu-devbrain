@@ -1,0 +1,6 @@
+interface:
+  display_name: "Browser History"
+  short_description: "Repair history entries and Back or Forward navigation"
+  default_prompt: "Use $browser-history to repair history entries and Back or Forward navigation in this project."
+policy:
+  allow_implicit_invocation: true

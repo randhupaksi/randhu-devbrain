@@ -1,0 +1,6 @@
+interface:
+  display_name: "Web Worker Protocol"
+  short_description: "Move browser computation into cancellable worker jobs"
+  default_prompt: "Use $web-worker-protocol to move browser computation into cancellable worker jobs in this project."
+policy:
+  allow_implicit_invocation: true

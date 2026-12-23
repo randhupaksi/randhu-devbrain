@@ -1,0 +1,6 @@
+interface:
+  display_name: "Custom Elements"
+  short_description: "Define custom element upgrade and reconnect behavior"
+  default_prompt: "Use $custom-elements to define custom element upgrade and reconnect behavior in this project."
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Frame Messaging"
+  short_description: "Constrain iframe message origins and event schemas"
+  default_prompt: "Use $frame-messaging to constrain iframe message origins and event schemas in this project."
+policy:
+  allow_implicit_invocation: true
