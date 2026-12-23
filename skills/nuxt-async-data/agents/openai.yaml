@@ -1,0 +1,6 @@
+interface:
+  display_name: "Nuxt Async Data"
+  short_description: "Align Nuxt async data keys and SSR payload reuse"
+  default_prompt: "Use $nuxt-async-data to align Nuxt async data keys and SSR payload reuse in this project."
+policy:
+  allow_implicit_invocation: true

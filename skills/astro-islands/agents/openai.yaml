@@ -1,0 +1,6 @@
+interface:
+  display_name: "Astro Islands"
+  short_description: "Choose Astro island hydration timing and boundaries"
+  default_prompt: "Use $astro-islands to choose Astro island hydration timing and boundaries in this project."
+policy:
+  allow_implicit_invocation: true

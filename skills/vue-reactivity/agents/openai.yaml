@@ -1,0 +1,6 @@
+interface:
+  display_name: "Vue Reactivity"
+  short_description: "Restore Vue reactive tracking across composable boundaries"
+  default_prompt: "Use $vue-reactivity to restore Vue reactive tracking across composable boundaries in this project."
+policy:
+  allow_implicit_invocation: true

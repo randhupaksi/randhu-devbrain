@@ -1,0 +1,6 @@
+interface:
+  display_name: "Next.js Server Components"
+  short_description: "Define server and client boundaries in the Next.js App Router"
+  default_prompt: "Use $next-server-components to define server and client boundaries in the Next.js App Router in this project."
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,6 @@
+interface:
+  display_name: "SvelteKit Load"
+  short_description: "Trace SvelteKit load dependencies and invalidation"
+  default_prompt: "Use $sveltekit-load to trace SvelteKit load dependencies and invalidation in this project."
+policy:
+  allow_implicit_invocation: true
