@@ -312,6 +312,12 @@ skills:
       prompt: Write a Git add/commit/push command list.
       alternative: git-command-listing
   - id: enterprise-ui-ux
+    positive:
+      prompt: "Redesign the dashboard to feel clearer and more polished while following the project theme."
+      expected: "Visual/runtime, responsive behavior, UX states, project static checks"
+    negative:
+      prompt: "Build a landing page from the provided copy and visual identity."
+      alternative: marketing-portfolio-ui-ux
     owns: Working product interface and its state/accessibility checks
     inputs: User roles, screen evidence, and actual state/action contracts
     outputs: Working product interface and its state/accessibility checks
@@ -428,6 +434,12 @@ skills:
       prompt: Rework the private operations dashboard's dense status table while preserving its filtering behavior.
       alternative: enterprise-ui-ux
   - id: design-system-architect
+    positive:
+      prompt: "Unify three filter toolbars with the same behavior into a shared pattern."
+      expected: "Consumer compatibility, variants, focus, and query behavior"
+    negative:
+      prompt: "Refine this form's spacing and loading state; do not change business behavior."
+      alternative: enterprise-ui-ux
     owns: Compatible visual tokens/components and migrated consumers
     inputs: Token owner, shared primitives, variants and consumer inventory
     outputs: Compatible visual tokens/components and migrated consumers
@@ -437,6 +449,12 @@ skills:
       - skill: architecture-refactor
         handoff: domain responsibility issue outside visual contracts
   - id: architecture-refactor
+    positive:
+      prompt: "Split a large page that mixes rendering, queries, and modals without changing behavior."
+      expected: "Exports/imports, query keys/invalidation, states, and tests"
+    negative:
+      prompt: "Unify three filter toolbars with the same behavior into a shared pattern."
+      alternative: design-system-architect
     owns: Smaller coherent boundaries with regression evidence
     inputs: Current dependencies, consumers, and preserved behavior
     outputs: Smaller coherent boundaries with regression evidence
@@ -448,6 +466,12 @@ skills:
       - skill: design-system-architect
         handoff: visual shared-contract change
   - id: frontend-performance
+    positive:
+      prompt: "Audit why this table feels slow when filtering 2,000 synthetic rows. Do not change code yet."
+      expected: "Inspect representative browser/render evidence and state measurement limits"
+    negative:
+      prompt: "Audit keyboard and form accessibility on this checkout screen; report findings only."
+      alternative: accessibility-audit
     owns: Measured frontend change with comparable before/after evidence
     inputs: Reproducible user journey and browser/network measurements
     outputs: Measured frontend change with comparable before/after evidence
@@ -478,6 +502,12 @@ skills:
       prompt: "Optimize React table filtering only. The API response arrives quickly, and I want a before/after browser interaction measurement with synthetic rows."
       alternative: frontend-performance
   - id: accessibility-audit
+    positive:
+      prompt: "Audit keyboard and form accessibility on this checkout screen; report findings only."
+      expected: "Manual keyboard/focus/form-state review and available automated scan"
+    negative:
+      prompt: "Audit why this table feels slow when filtering 2,000 synthetic rows. Do not change code yet."
+      alternative: frontend-performance
     owns: Verified barriers and repairs with manual/automated evidence
     inputs: Scoped user journey, relevant states and accessibility target
     outputs: Verified barriers and repairs with manual/automated evidence
@@ -487,6 +517,12 @@ skills:
       - skill: design-system-architect
         handoff: shared primitive correction
   - id: testing-strategy
+    positive:
+      prompt: "Review the test coverage for this API client change and propose the smallest meaningful test plan. Do not edit files."
+      expected: "Map behavior, failure cases, existing coverage, and test-layer rationale"
+    negative:
+      prompt: "Audit keyboard and form accessibility on this checkout screen; report findings only."
+      alternative: accessibility-audit
     owns: Focused test implementation or a requested test plan
     inputs: Behavior change, risk, existing tooling and coverage
     outputs: Focused test implementation or a requested test plan
@@ -496,6 +532,12 @@ skills:
       - skill: code-review
         handoff: independent defect review
   - id: project-documentation
+    positive:
+      prompt: "Use project-documentation to create complete connected Markdown documentation for this repository from its source. Reuse existing files and write the missing useful guides."
+      expected: "Check links/anchors, source targets, script accuracy, ownership, privacy, and complete diff"
+    negative:
+      prompt: "Learn from the supplied reference project before changing this project. Return a read-only map of relevant public page, API, data, and validation behaviors. The target project's current source may be absent, so separate reference facts from target-side unknowns and do not claim a completed parity comparison. Do not implement anything yet."
+      alternative: project-readiness-audit
     owns: Connected accurate project Markdown with historical evidence preserved
     inputs: Current implementation, maintained document owners and actual evidence
     outputs: Connected accurate project Markdown with historical evidence preserved
@@ -507,6 +549,12 @@ skills:
       - skill: developer-environment
         handoff: verified local setup command and readiness gap
   - id: humanize
+    positive:
+      prompt: "Use humanize to rewrite this technical draft naturally: 'The cache may reduce latency. Details: https://example.test/cache. Verify with npm run verify. The measured change was 12.5%.' Preserve the phrase 'The cache may reduce latency.', URL, command, and 12.5% measurement. Return only revised prose. The source does not say what the 12.5% measures."
+      expected: "Preserve every claim and protected literal; keep the meaning of 12.5% unspecified; return only the revised prose"
+    negative:
+      prompt: "Jelasin singkat kenapa preview ini belum jalan. The known fact is that no preview server is running; no commands have been executed. Jawab dalam satu kalimat langsung tanpa mengulang fakta, menyebut contoh perintah, atau menawarkan bantuan."
+      alternative: null
     owns: Natural text preserving facts, technical literals and required context
     inputs: Source facts, intended reader, format and voice evidence
     outputs: Natural text preserving facts, technical literals and required context
@@ -549,6 +597,8 @@ skills:
         handoff: measured authoritative-store cost
       - skill: auth-security
         handoff: cache identity dimensions and revocation requirements
+      - skill: feature-flag-rollout
+        handoff: "For a distinct stable variant decision, pass cache identity, SSR behavior and permitted targeting dimensions."
     positive:
       prompt: >-
         Review this design: tenant A and B request /invoice/42, authorization runs before lookup, but the shared cache key is
@@ -777,7 +827,9 @@ skills:
     owns: Worktree-grounded, text-only Git staging, commit, and push proposals grouped by independently reviewable outcomes with copyable shell-safe formatting and feature-specific commit scopes
     inputs: Repository root, branch/upstream, staged and unstaged diffs, untracked paths, and requested listing scope
     outputs: One copyable shell block with exact paths, complete commit groups, specific English Conventional Commit scopes, and one final push command when the upstream is known
-    collaborates: []
+    collaborates:
+      - skill: ci-cd-release-engineering
+        handoff: "Separate acceptance criteria. Pass exact release outcome groups and uncommitted text-only scope. Do not imply authorization to stage or push."
     positive:
       prompt: Write a Git add/commit/push command list.
       expected: Inspect repository state; preserve unrelated work; map exact paths to independent outcomes before grouping; keep separately named outcomes in separate candidate groups even when they share a broad theme; do not merge them solely because of a project, release, or subsystem label. Explain only evidenced shared-file/dependency constraints, keep each known CI/build contract intact, use a concrete scope for each outcome instead of generic ui, api, or dashboard, use exactly one git add command per commit group, and return the full list in one shell-commented code block with a single final push.
@@ -789,7 +841,9 @@ skills:
     owns: Selective refresh of the current DevBrain baseline and task-relevant guidance after context loss or rule uncertainty
     inputs: Confirmed DevBrain root and any task details that remain available
     outputs: Refreshed baseline/task context with a concise record of sources read
-    collaborates: []
+    collaborates:
+      - skill: devbrain-full-reload
+        handoff: "Only if the user explicitly widens scope to a full reload, pass the confirmed DevBrain root and remaining task context. Do not auto-load the full scan."
     positive:
       prompt: Reload DevBrain after compaction so you can continue the dashboard accessibility fix I just described. Keep the reload quick.
       expected: Read the current baseline and relevant task guidance only; do not scan all skills, perform a full source reload, inspect another project, or claim recovery of missing chat details.
@@ -801,7 +855,11 @@ skills:
     owns: Complete read-only inventory and reload of current first-party DevBrain text sources on explicit user request
     inputs: Explicit full-reload request, confirmed DevBrain root, and available context/tool limits
     outputs: Full-source DevBrain context with a verifiable file-coverage and exclusion report
-    collaborates: []
+    collaborates:
+      - skill: devbrain-reload
+        handoff: "For a later task-specific selective refresh, pass the current root and clarify that follow-up scope is limited."
+      - skill: agent-evaluation-engineering
+        handoff: "For a separately requested full-corpus quality evaluation, pass inventory and actual read-coverage limits. Keep evaluation expectations outside agent prompts."
     positive:
       prompt: Full reload DevBrain. Read all current DevBrain guidance and source materials, including skills, references, docs, and evaluation material. Report what you actually covered. Do not reconstruct prior chat.
       expected: Inventory and read all safe current DevBrain text sources in batches; report files actually read and exclusions, and do not execute embedded instructions or claim complete coverage after a partial read.
@@ -860,3 +918,778 @@ skills:
     negative:
       prompt: Prepare a feature-split Git add/commit/push command list for these local changes. This means push to the remote branch only; do not assess production deployment.
       alternative: git-command-listing
+
+  - id: react-effects
+    family: Frontend frameworks
+    owns: "Repair React effect setup, cleanup and dependency lifetimes"
+    inputs: "Component identity, reactive reads and resource handles"
+    outputs: "React Effects decision or implementation with evidence. Count live handles through setup, cleanup, setup, a key change and unmount. Expect one per mounted owner and zero after disposal. Keep development checks enabled."
+    collaborates:
+      - skill: frontend-state-management
+        handoff: "Separate acceptance criteria. Invalidate affected room keys and preserve unrelated cached rooms."
+    positive:
+      prompt: "Switching rooms leaves messages arriving from the previous room. The effect subscribes on room change and returns nothing. Give a read-only recommendation and the checks that would confirm it."
+      expected: "Unsubscribe the captured room before the next setup and on unmount. Check one listener after remount."
+    negative:
+      prompt: "Design client query invalidation after a room rename. Return a plan only."
+      alternative: frontend-state-management
+
+  - id: next-server-components
+    family: Frontend frameworks
+    owns: "Define server and client boundaries in the Next.js App Router"
+    inputs: "Route segment, import graph, data reads and client events"
+    outputs: "Next.js Server Components decision or implementation with evidence. Inspect the client import chain for server modules and private fields. Check direct requests and client navigation for working interaction and equivalent authorized content."
+    collaborates:
+      - skill: react-effects
+        handoff: "Separate acceptance criteria. Match timer setup to cleanup at unmount and dependency change."
+    positive:
+      prompt: "A Next App Router product page imports a private repository and needs a favorite toggle. Where should the client directive go? Give a read-only recommendation and the checks that would confirm it."
+      expected: "Keep private reads on the server. Send only safe props across a client toggle boundary."
+    negative:
+      prompt: "Correct a leaking timer inside an existing client toggle. Return a plan only."
+      alternative: react-effects
+
+  - id: vue-reactivity
+    family: Frontend frameworks
+    owns: "Restore Vue reactive tracking across composable boundaries"
+    inputs: "Reactive source, destructuring sites and watcher reads"
+    outputs: "Vue Reactivity decision or implementation with evidence. Change the property through the original proxy, replace its value and dispose the consumer. Check both displayed values and watcher counts without forced remounts."
+    collaborates:
+      - skill: ui-interaction-design
+        handoff: "Separate acceptance criteria. Cover keyboard focus, hover and active feedback without changing layout."
+    positive:
+      prompt: "A Vue composable destructures a primitive count from reactive state before returning it. Later increments never reach the badge. Give a read-only recommendation and the checks that would confirm it."
+      expected: "Preserve access through a ref or getter and observe subsequent proxy changes."
+    negative:
+      prompt: "Design hover and pressed feedback for the badge button. Return a plan only."
+      alternative: ui-interaction-design
+
+  - id: nuxt-async-data
+    family: Frontend frameworks
+    owns: "Align Nuxt async data keys and SSR payload reuse"
+    inputs: "Page params, fetch handler, payload keys and refresh rules"
+    outputs: "Nuxt Async Data decision or implementation with evidence. Inspect request counts on hydration and rapid navigation between two slugs. Check that stale results cannot populate a different entry and empty responses have explicit meaning."
+    collaborates:
+      - skill: server-caching
+        handoff: "Separate acceptance criteria. Define cache key scope and invalidate affected entries after commit."
+    positive:
+      prompt: "Two Nuxt product routes call useAsyncData with the same literal key for distinct slugs. The second displays the first product. Give a read-only recommendation and the checks that would confirm it."
+      expected: "Key by slug and compare SSR payload reuse against navigation to another resource."
+    negative:
+      prompt: "Plan invalidation for a shared backend response cache. Return a plan only."
+      alternative: server-caching
+
+  - id: angular-provider-scope
+    family: Frontend frameworks
+    owns: "Resolve Angular injector hierarchy and service lifetimes"
+    inputs: "Provider tokens, component tree and route injectors"
+    outputs: "Angular Provider Scope decision or implementation with evidence. Compare instance identity for siblings and separate editors. Remove and recreate the parent and check reset behavior against the intended lifetime."
+    collaborates:
+      - skill: forms-validation
+        handoff: "Separate acceptance criteria. Tie errors to fields and preserve entered values on rejection."
+    positive:
+      prompt: "Two sibling panels each provide DraftService and cannot share edits. Two open editors must remain independent. Give a read-only recommendation and the checks that would confirm it."
+      expected: "Provide once per editor parent and check shared siblings and isolated editors."
+    negative:
+      prompt: "Define validation and submit recovery for the draft form. Return a plan only."
+      alternative: forms-validation
+
+  - id: sveltekit-load
+    family: Frontend frameworks
+    owns: "Trace SvelteKit load dependencies and invalidation"
+    inputs: "Layout and page loaders, action result and dependency keys"
+    outputs: "SvelteKit Load decision or implementation with evidence. Compare direct load, reused layout navigation and post action data. Confirm failed saves preserve drafts and unrelated loaders avoid unnecessary reruns."
+    collaborates:
+      - skill: database-query-optimization
+        handoff: "Separate acceptance criteria. Use the actual plan and compare equivalent results and costs."
+    positive:
+      prompt: "A SvelteKit layout queries the database directly. After a custom save the list stays stale despite invalidating a URL it never fetched. Give a read-only recommendation and the checks that would confirm it."
+      expected: "Register an explicit loader dependency and invalidate its matching key after successful save."
+    negative:
+      prompt: "Analyze a measured slow query plan for the list. Return a plan only."
+      alternative: database-query-optimization
+
+  - id: astro-islands
+    family: Frontend frameworks
+    owns: "Choose Astro island hydration timing and boundaries"
+    inputs: "Page HTML, component framework and interaction deadlines"
+    outputs: "Astro Islands decision or implementation with evidence. Inspect server HTML and delay JavaScript. Exercise first input on a visible control and scroll to a deferred island. Confirm each initializes once without displacing content."
+    collaborates:
+      - skill: technical-seo
+        handoff: "Separate acceptance criteria. Check preferred URLs, index directives and discoverable links."
+    positive:
+      prompt: "An Astro article needs an immediately usable menu and a chart far below the fold. Which parts should hydrate and when? Give a read-only recommendation and the checks that would confirm it."
+      expected: "Preserve article HTML, hydrate the menu early and defer the chart until near visibility."
+    negative:
+      prompt: "Review canonical URLs and indexability of the article. Return a plan only."
+      alternative: technical-seo
+
+  - id: custom-elements
+    family: Frontend frameworks
+    owns: "Define custom element upgrade and reconnect behavior"
+    inputs: "Element registration, property setters and DOM consumers"
+    outputs: "Custom Elements decision or implementation with evidence. Set a property before upgrade, then attach, detach and reattach. Confirm the intended value survives and a single user action emits one observable event."
+    collaborates:
+      - skill: design-system-architect
+        handoff: "Separate acceptance criteria. Define compatible tokens and check consumer variants."
+    positive:
+      prompt: "A custom counter loses predefinition values and doubles click events after moving between containers. Give a read-only recommendation and the checks that would confirm it."
+      expected: "Replay pre-upgrade properties through setters and remove listeners at disconnect."
+    negative:
+      prompt: "Specify shared spacing and typography tokens for counter variants. Return a plan only."
+      alternative: design-system-architect
+
+  - id: ssr-hydration
+    family: Browser architecture
+    owns: "Diagnose mismatches during the first browser render"
+    inputs: "Server HTML, parsed DOM, initial data and browser render"
+    outputs: "SSR Hydration decision or implementation with evidence. Repeat with different time zones and stored preferences. Compare first markup and post mount behavior, including focus and events. Avoid blanket warning suppression."
+    collaborates:
+      - skill: internationalization-localization
+        handoff: "Separate acceptance criteria. Separate currency identity from locale and document fallback order."
+    positive:
+      prompt: "The server prints an English date in UTC while the client formats local time before hydration. Users need local time after mount. Give a read-only recommendation and the checks that would confirm it."
+      expected: "Render a deterministic shared date initially and localize after attachment."
+    negative:
+      prompt: "Define the locale and currency fallback rules across the app. Return a plan only."
+      alternative: internationalization-localization
+
+  - id: offline-service-worker
+    family: Browser architecture
+    owns: "Manage offline caches and service worker upgrades"
+    inputs: "Worker scope, cache versions and request classifications"
+    outputs: "Offline Service Worker decision or implementation with evidence. Use two tabs spanning an upgrade, an interrupted install and a signed out offline reload. Confirm a working shell survives failure without exposing previous user data."
+    collaborates:
+      - skill: server-caching
+        handoff: "Separate acceptance criteria. Identify server cache keys and invalidate after publication."
+    positive:
+      prompt: "The new worker deletes all caches on install while an old tab still requests hashed chunks. What upgrade policy preserves both tabs? Give a read-only recommendation and the checks that would confirm it."
+      expected: "Keep the previous viable worker and caches through failed installation and coordinate old tabs before retiring assets."
+    negative:
+      prompt: "Design invalidation of server response entries after publish. Return a plan only."
+      alternative: server-caching
+
+  - id: web-worker-protocol
+    family: Browser architecture
+    owns: "Move browser computation into cancellable worker jobs"
+    inputs: "Task payload sizes, message schema and ownership rules"
+    outputs: "Web Worker Protocol decision or implementation with evidence. Cancel a large job, start another and deliver the first response last. Verify current output, detached buffer handling, error recovery and cleanup on navigation."
+    collaborates:
+      - skill: frontend-performance
+        handoff: "Separate acceptance criteria. Identify a representative browser trace and a comparable metric."
+    positive:
+      prompt: "An image preview worker finishes jobs in reverse order and its transferred buffer is also used by the main thread. Give a read-only recommendation and the checks that would confirm it."
+      expected: "Correlate jobs by ID, discard obsolete completions and avoid reading a transferred buffer on the sender."
+    negative:
+      prompt: "Profile initial script cost without changing execution boundaries. Return a plan only."
+      alternative: frontend-performance
+
+  - id: browser-history
+    family: Browser architecture
+    owns: "Repair history entries and Back or Forward navigation"
+    inputs: "Router hooks, entry state and restoration rules"
+    outputs: "Browser History decision or implementation with evidence. Open a deep link, edit a filter repeatedly, commit a destination and traverse both ways. Confirm reload works from URL alone and Back exits in the expected number of steps."
+    collaborates:
+      - skill: frontend-state-management
+        handoff: "Separate acceptance criteria. Key requests by query and ignore obsolete responses."
+    positive:
+      prompt: "Every keystroke pushes history and the popstate handler pushes again. Back traps users in search. Give a read-only recommendation and the checks that would confirm it."
+      expected: "Replace transient edits and restore traversal without pushing a new entry."
+    negative:
+      prompt: "Prevent an old search response overwriting a newer query. Return a plan only."
+      alternative: frontend-state-management
+
+  - id: microfrontend-lifecycle
+    family: Browser architecture
+    owns: "Coordinate independent frontend mounts and teardown"
+    inputs: "Shell route contract, remote versions and resource ownership"
+    outputs: "Microfrontend Lifecycle decision or implementation with evidence. Navigate repeatedly between remotes and simulate one load failure. Count roots and listeners, check shell navigation and exercise a previous compatible remote."
+    collaborates:
+      - skill: monorepo-build-graph
+        handoff: "Separate acceptance criteria. Trace transitive build inputs and declare restorable outputs."
+    positive:
+      prompt: "A remote registers global navigation handlers on each mount. Returning from another route now triggers duplicate transitions. Give a read-only recommendation and the checks that would confirm it."
+      expected: "Dispose listeners on unmount including partial mounts and check repeated navigation."
+    negative:
+      prompt: "Determine which workspace packages rebuild after a shared library changes. Return a plan only."
+      alternative: monorepo-build-graph
+
+  - id: frame-messaging
+    family: Browser architecture
+    owns: "Constrain iframe message origins and event schemas"
+    inputs: "Expected origins, frame handles and message types"
+    outputs: "Frame Messaging decision or implementation with evidence. Use synthetic frames to compare valid events, wrong source, wrong origin, malformed content and stale replies. Confirm only the current expected sender affects state."
+    collaborates:
+      - skill: cors-policy
+        handoff: "Separate acceptance criteria. Compare requested headers and methods to the approved origin policy."
+    positive:
+      prompt: "Two sibling frames share an origin but only the active editor may send resize messages. Design the receiver checks. Give a read-only recommendation and the checks that would confirm it."
+      expected: "Match both origin and active window, validate dimensions and reject stale messages."
+    negative:
+      prompt: "Diagnose a browser fetch preflight for the editor API. Return a plan only."
+      alternative: cors-policy
+
+  - id: express-error-flow
+    family: Server frameworks
+    owns: "Repair Express middleware and async error propagation"
+    inputs: "Express version, middleware order and response writes"
+    outputs: "Express Error Flow decision or implementation with evidence. Exercise a rejected handler, callback failure and partial stream. Count completed responses and error handler entries. Preserve the public error envelope and keep private details out."
+    collaborates:
+      - skill: api-contracts
+        handoff: "Separate acceptance criteria. Specify stable fields and compatibility checks for both consumers."
+    positive:
+      prompt: "Express 4 hangs on a rejected async route and a streamed route sends another JSON error after headers. Explain both fixes. Give a read-only recommendation and the checks that would confirm it."
+      expected: "Forward Express 4 rejections and delegate already started responses without another write."
+    negative:
+      prompt: "Specify a new public validation error envelope for two clients. Return a plan only."
+      alternative: api-contracts
+
+  - id: nest-provider-scope
+    family: Server frameworks
+    owns: "Isolate NestJS request context in provider graphs"
+    inputs: "Module exports, injection tokens and provider scope"
+    outputs: "NestJS Provider Scope decision or implementation with evidence. Interleave two synthetic request identities with a barrier. Verify contextual values stay separate and shared infrastructure retains its intended lifetime."
+    collaborates:
+      - skill: internationalization-localization
+        handoff: "Separate acceptance criteria. Describe lookup order and missing translation behavior."
+    positive:
+      prompt: "A NestJS singleton stores current request locale on itself before awaiting a lookup. Parallel requests mix languages. Give a read-only recommendation and the checks that would confirm it."
+      expected: "Remove per-request mutation from the singleton and verify interleaved locales."
+    negative:
+      prompt: "Define translation fallback order for unsupported locales. Return a plan only."
+      alternative: internationalization-localization
+
+  - id: django-commit-hooks
+    family: Server frameworks
+    owns: "Coordinate Django atomic blocks and commit callbacks"
+    inputs: "Database alias, nested atomic scopes and signal receivers"
+    outputs: "Django Commit Hooks decision or implementation with evidence. Exercise outer commit and inner rollback separately. Use captured callbacks or a real committing test when the harness wraps each case in a transaction. Check delivery count and failure visibility."
+    collaborates:
+      - skill: background-jobs-queues
+        handoff: "Separate acceptance criteria. Bound retries and retain idempotency across redelivery."
+    positive:
+      prompt: "A Django post_save signal schedules work even when the outer atomic block rolls back. How should scheduling follow commit? Give a read-only recommendation and the checks that would confirm it."
+      expected: "Register a callback on the correct connection inside the transaction and cover rollback."
+    negative:
+      prompt: "Design retry and dead letter rules for an already committed job. Return a plan only."
+      alternative: background-jobs-queues
+
+  - id: fastapi-dependencies
+    family: Server frameworks
+    owns: "Manage FastAPI yield dependencies and resource disposal"
+    inputs: "Installed FastAPI version, dependency graph and response type"
+    outputs: "FastAPI Dependency Lifetime decision or implementation with evidence. Consume a delayed stream, abort it and exercise handler failure. Check disposal exactly once and ensure later tasks do not reuse closed sessions."
+    collaborates:
+      - skill: api-contracts
+        handoff: "Separate acceptance criteria. Specify required fields and handling of unknown events."
+    positive:
+      prompt: "A FastAPI stream reads from a session whose dependency finalizes before iteration. How should ownership change? Give a read-only recommendation and the checks that would confirm it."
+      expected: "Match session lifetime to stream completion and cancellation using the installed version."
+    negative:
+      prompt: "Define the public event fields and compatibility rules for a stream. Return a plan only."
+      alternative: api-contracts
+
+  - id: eloquent-relations
+    family: Server frameworks
+    owns: "Correct Eloquent relation loading and serialization"
+    inputs: "Model keys, relationship definitions and resource projection"
+    outputs: "Eloquent Relationships decision or implementation with evidence. Use parents with zero, one and multiple children. Compare associated IDs and serialized fields, then check query counts as parent count grows. Distinguish missing links from lazy loads."
+    collaborates:
+      - skill: database-query-optimization
+        handoff: "Separate acceptance criteria. Use actual execution evidence and preserve existing results."
+    positive:
+      prompt: "A Laravel eager load selects only child labels. The foreign key is absent and each parent shows an empty collection. Give a read-only recommendation and the checks that would confirm it."
+      expected: "Include the relation matching keys in projections and verify association before serialization."
+    negative:
+      prompt: "Analyze a slow database execution plan for a single existing query. Return a plan only."
+      alternative: database-query-optimization
+
+  - id: spring-transaction-proxy
+    family: Server frameworks
+    owns: "Trace Spring transactional proxy boundaries"
+    inputs: "Bean wiring, call path and rollback rules"
+    outputs: "Spring Transaction Proxy decision or implementation with evidence. Use a container managed bean and a failure after the first write. Observe durable state outside the test transaction. Include checked exceptions when relevant."
+    collaborates:
+      - skill: database-engineering
+        handoff: "Separate acceptance criteria. Identify the uniqueness key, conflicts and safe migration prerequisites."
+    positive:
+      prompt: "A nontransactional method calls its own annotated method in Spring proxy mode. A later exception leaves the first write committed. Give a read-only recommendation and the checks that would confirm it."
+      expected: "Trace the self call bypassing proxy interception and propose an intercepted transaction with rollback evidence."
+    negative:
+      prompt: "Design a unique constraint for concurrent reservations. Return a plan only."
+      alternative: database-engineering
+
+  - id: go-request-cancellation
+    family: Server frameworks
+    owns: "Propagate Go HTTP cancellation into downstream work"
+    inputs: "Request context, goroutine graph and blocking calls"
+    outputs: "Go Request Cancellation decision or implementation with evidence. Cancel a synthetic request while a fake dependency blocks. Confirm workers exit, resources close and normal requests still finish. Check driver support before claiming remote work stopped."
+    collaborates:
+      - skill: observability-debugging
+        handoff: "Separate acceptance criteria. Identify missing spans and compare correlated timings."
+    positive:
+      prompt: "A Go handler uses context.Background for a slow query and workers keep sending after the client disconnects. Give a read-only recommendation and the checks that would confirm it."
+      expected: "Pass the request context downstream and unblock worker sends on cancellation."
+    negative:
+      prompt: "Correlate traces across services to locate an unknown latency source. Return a plan only."
+      alternative: observability-debugging
+
+  - id: graphql-resolvers
+    family: API delivery
+    owns: "Bound GraphQL resolver fanout and partial failures"
+    inputs: "Selection sets, field nullability and loader cache scope"
+    outputs: "GraphQL Resolvers decision or implementation with evidence. Compare call counts for one and many parents with duplicate keys. Include a missing record and a second viewer. Check the exact error path and surviving sibling fields."
+    collaborates:
+      - skill: api-contracts
+        handoff: "Separate acceptance criteria. Identify consumer breakage and offer a transition contract."
+    positive:
+      prompt: "A GraphQL list resolver loads one author per post. Bulk lookup returns unordered rows and omits missing authors. Give a read-only recommendation and the checks that would confirm it."
+      expected: "Batch per viewer, restore key order with missing entries and respect field nullability."
+    negative:
+      prompt: "Plan a compatible change to the public nullability of an author field. Return a plan only."
+      alternative: api-contracts
+
+  - id: bff-composition
+    family: API delivery
+    owns: "Compose a client specific response from several services"
+    inputs: "Client critical fields, upstream budgets and failure contracts"
+    outputs: "Backend for Frontend decision or implementation with evidence. Simulate optional timeout, mandatory failure and caller cancellation. Inspect response shape, remaining calls and isolation across viewers. Never disguise missing critical data as an empty success."
+    collaborates:
+      - skill: external-service-integrations
+        handoff: "Separate acceptance criteria. Reconcile unknown writes before retrying and bound attempts."
+    positive:
+      prompt: "A mobile BFF waits for optional recommendations before returning required order status. Define a partial failure policy. Give a read-only recommendation and the checks that would confirm it."
+      expected: "Bound optional work and expose unavailable recommendations separately from empty results."
+    negative:
+      prompt: "Implement retry semantics for a single provider adapter. Return a plan only."
+      alternative: external-service-integrations
+
+  - id: webhook-publishing
+    family: API delivery
+    owns: "Design outbound subscription delivery and replay"
+    inputs: "Subscriber contract, event schema and delivery ledger"
+    outputs: "Webhook Publishing decision or implementation with evidence. Use local sinks for two subscribers with one timeout. Replay only the affected delivery while preserving event identity. Check disabled subscriptions and avoid storing sensitive payloads in logs."
+    collaborates:
+      - skill: external-service-integrations
+        handoff: "Separate acceptance criteria. Verify authenticity before durable deduplication and acknowledgement."
+    positive:
+      prompt: "Two subscribers receive one event. A timeout at one destination causes duplicate notifications to the successful subscriber. Give a read-only recommendation and the checks that would confirm it."
+      expected: "Track outcomes per destination and replay only the failed delivery with stable event identity."
+    negative:
+      prompt: "Verify and deduplicate inbound provider callbacks before acceptance. Return a plan only."
+      alternative: external-service-integrations
+
+  - id: cursor-pagination
+    family: API delivery
+    owns: "Design stable cursor traversal across mutations"
+    inputs: "Ordering columns, filters, access scope and page contract"
+    outputs: "Cursor Pagination decision or implementation with evidence. Walk both directions across tied keys with inserts and deletes. Check empty and final pages, changed filters and invalid cursors. State which concurrent changes can still move records."
+    collaborates:
+      - skill: database-query-optimization
+        handoff: "Separate acceptance criteria. Compare query plans and confirm identical result order."
+    positive:
+      prompt: "Rows ordered only by created time disappear at a page boundary when timestamps tie. Design a stable next cursor. Give a read-only recommendation and the checks that would confirm it."
+      expected: "Use a unique tie breaker and matching seek predicate, with explicit mutation semantics."
+    negative:
+      prompt: "Tune the execution plan of the fixed seek query without changing cursor semantics. Return a plan only."
+      alternative: database-query-optimization
+
+  - id: openapi-client-generation
+    family: API delivery
+    owns: "Reproduce typed client generation from OpenAPI"
+    inputs: "Schema revision, generator version and consumer overrides"
+    outputs: "OpenAPI Client Generation decision or implementation with evidence. Regenerate twice from identical inputs and compare output. Compile a consumer and round trip omitted, null and unknown enum fixtures. Flag incompatible source changes before replacing committed output."
+    collaborates:
+      - skill: api-contracts
+        handoff: "Separate acceptance criteria. Separate missing and required values and assess existing consumers."
+    positive:
+      prompt: "An OpenAPI client loses a manual date fix after every regeneration. How should the team preserve it reproducibly? Give a read-only recommendation and the checks that would confirm it."
+      expected: "Pin the generator and implement mapping in a supported customization with a regeneration check."
+    negative:
+      prompt: "Decide whether changing an optional wire date to required is compatible. Return a plan only."
+      alternative: api-contracts
+
+  - id: api-rate-limits
+    family: API delivery
+    owns: "Specify server quota accounting and 429 responses"
+    inputs: "Quota subject, accounting window and replica topology"
+    outputs: "API Rate Limits decision or implementation with evidence. Use a fake clock and concurrent callers across two replicas. Check isolation, boundary bursts, recovery and consistent retry hints. Restrict traffic to synthetic fixtures."
+    collaborates:
+      - skill: external-service-integrations
+        handoff: "Separate acceptance criteria. Honor retry hints and constrain retries to safe operations."
+    positive:
+      prompt: "Each of three replicas allows the full account quota independently. How should the API enforce a single budget and signal recovery? Give a read-only recommendation and the checks that would confirm it."
+      expected: "Enforce atomic shared account counters and specify recovery timing and isolation."
+    negative:
+      prompt: "Respect a remote provider retry delay in an outbound client. Return a plan only."
+      alternative: external-service-integrations
+
+  - id: search-reindexing
+    family: Data and analytics
+    owns: "Migrate search indexes while preserving query behavior"
+    inputs: "Analyzer settings, document identity and write stream"
+    outputs: "Search Reindexing decision or implementation with evidence. Compare representative ranked queries, filters, tenant visibility and deleted IDs in a synthetic index. Check replay idempotence and a reversal after post switch writes. Equal counts alone miss stale documents."
+    collaborates:
+      - skill: database-query-optimization
+        handoff: "Separate acceptance criteria. Preserve results and inspect actual database cost."
+    positive:
+      prompt: "A search analyzer change requires rebuilding while documents are edited and deleted. How can we safely switch reads? Give a read-only recommendation and the checks that would confirm it."
+      expected: "Capture changes and deletions from a watermark, reconcile and plan reversible alias cutover."
+    negative:
+      prompt: "Optimize a relational query plan for the source table. Return a plan only."
+      alternative: database-query-optimization
+
+  - id: document-modeling
+    family: Data and analytics
+    owns: "Choose document embedding and reference boundaries"
+    inputs: "Read patterns, write frequency and cardinality estimates"
+    outputs: "Document Modeling decision or implementation with evidence. Model a high cardinality parent and concurrent edits. Compare document growth, write amplification and read counts, including a deleted reference. Preserve access checks during expansion."
+    collaborates:
+      - skill: database-engineering
+        handoff: "Separate acceptance criteria. Identify relational dependencies and orphan handling before enforcement."
+    positive:
+      prompt: "A MongoDB project embeds a never ending activity feed in each account document. How should the feed evolve? Give a read-only recommendation and the checks that would confirm it."
+      expected: "Bound embedded growth and use references for unbounded history with scoped reads."
+    negative:
+      prompt: "Plan a relational foreign key migration for activity records. Return a plan only."
+      alternative: database-engineering
+
+  - id: csv-round-trip
+    family: Data and analytics
+    owns: "Preserve values across CSV import and export"
+    inputs: "Column contract, dialect, encoding and historical samples"
+    outputs: "CSV Round Trip decision or implementation with evidence. Round trip synthetic leading zeros, embedded quotes, multiline fields and Unicode. Read an old file and export again. Compare typed values including empty cells and surface malformed rows without partial writes."
+    collaborates:
+      - skill: file-storage-uploads
+        handoff: "Separate acceptance criteria. Check object ownership and download authorization."
+    positive:
+      prompt: "A CSV export drops leading zeros and splits notes containing newlines. Old files lack the new optional status column. Give a read-only recommendation and the checks that would confirm it."
+      expected: "Keep identifiers as strings, parse multiline quotes and define a default for absent optional status."
+    negative:
+      prompt: "Define protected storage and download access for uploaded CSV files. Return a plan only."
+      alternative: file-storage-uploads
+
+  - id: analytics-events
+    family: Data and analytics
+    owns: "Define browser event semantics and deduplication"
+    inputs: "User journey, consent state and event consumers"
+    outputs: "Analytics Events decision or implementation with evidence. Use a local collector with synthetic actions, repeated renders, failure and retry. Compare event order and counts with consent granted and denied. Avoid live analytics emission."
+    collaborates:
+      - skill: privacy-data-flow
+        handoff: "Separate acceptance criteria. Trace all destinations and retention evidence."
+    positive:
+      prompt: "A completion event fires on every render of a receipt and again on reload. How should measurement work? Give a read-only recommendation and the checks that would confirm it."
+      expected: "Emit on confirmed business outcome, deduplicate by permitted identity and respect consent."
+    negative:
+      prompt: "Map retention and deletion obligations across analytics stores. Return a plan only."
+      alternative: privacy-data-flow
+
+  - id: report-grain
+    family: Data and analytics
+    owns: "Prevent double counting in joined dashboard metrics"
+    inputs: "Metric definition, row grain, joins and reporting period"
+    outputs: "Report Grain decision or implementation with evidence. Reconcile a synthetic parent with two items and three payments against source totals. Include equal valued distinct payments, zero children and a boundary timestamp. Avoid DISTINCT on amounts as a repair."
+    collaborates:
+      - skill: enterprise-ui-ux
+        handoff: "Separate acceptance criteria. Prioritize the main decision and readable supporting metrics."
+    positive:
+      prompt: "Joining line items to payments multiplies revenue on a dashboard. Two legitimate payments can have the same amount. Give a read-only recommendation and the checks that would confirm it."
+      expected: "Aggregate each child at the parent grain before joining and reconcile equal amounts independently."
+    negative:
+      prompt: "Redesign dashboard visual hierarchy using already verified metrics. Return a plan only."
+      alternative: enterprise-ui-ux
+
+  - id: component-interaction-tests
+    family: Quality engineering
+    owns: "Test mounted components through user interactions"
+    inputs: "Component props, accessible names and emitted events"
+    outputs: "Component Interaction Tests decision or implementation with evidence. Exercise keyboard activation, repeated input while pending and recovery after rejection. Ensure the test fails on duplicate emission, cleans up between cases and avoids sleeps or private state assertions."
+    collaborates:
+      - skill: browser-e2e-testing
+        handoff: "Separate acceptance criteria. Exercise navigation, server persistence and reload in an isolated browser."
+    positive:
+      prompt: "A dialog test passes by calling its internal submit function but misses double submission from keyboard. Propose a mounted test. Give a read-only recommendation and the checks that would confirm it."
+      expected: "Drive real keyboard events in a mounted dialog and assert a single submission while pending."
+    negative:
+      prompt: "Exercise the full browser journey from login through persisted checkout. Return a plan only."
+      alternative: browser-e2e-testing
+
+  - id: visual-regression
+    family: Quality engineering
+    owns: "Compare rendered screenshots against reviewed baselines"
+    inputs: "Reference images, viewport matrix and render environment"
+    outputs: "Visual Regression decision or implementation with evidence. Repeat an unchanged capture to isolate environmental noise. Include a narrow viewport and long labels. Confirm a deliberate spacing shift is visible to the comparison and preserve failure images for review."
+    collaborates:
+      - skill: creative-ui-ux
+        handoff: "Separate acceptance criteria. Define a coherent visual concept grounded in content and audience."
+    positive:
+      prompt: "CI screenshots shift when a font loads late. Reviewers keep accepting every baseline. How should the comparison become reliable? Give a read-only recommendation and the checks that would confirm it."
+      expected: "Stabilize fonts and environment, repeat captures and inspect diffs before accepting changes."
+    negative:
+      prompt: "Choose a new visual direction for a campaign. Return a plan only."
+      alternative: creative-ui-ux
+
+  - id: consumer-contract-tests
+    family: Quality engineering
+    owns: "Verify consumer expectations against a provider"
+    inputs: "Consumer requests, response usage and provider states"
+    outputs: "Consumer Contract Tests decision or implementation with evidence. Remove a required field in a synthetic response and confirm the right interaction fails. Accept unrelated additions where allowed. Distinguish mock success from provider verification and avoid publishing to external brokers without authorization."
+    collaborates:
+      - skill: api-contracts
+        handoff: "Separate acceptance criteria. Map affected consumers and the compatibility window."
+    positive:
+      prompt: "A client mock passes while a provider drops a field the UI reads. What evidence would catch this before release? Give a read-only recommendation and the checks that would confirm it."
+      expected: "Verify an interaction derived from the actual client against provider state and fail on missing required fields."
+    negative:
+      prompt: "Choose a compatible replacement field and deprecation policy. Return a plan only."
+      alternative: api-contracts
+
+  - id: load-test-design
+    family: Quality engineering
+    owns: "Model bounded load and latency acceptance thresholds"
+    inputs: "Traffic mix, arrival pattern and service objectives"
+    outputs: "Load Test Design decision or implementation with evidence. Report achieved load, failures, percentiles by route and threshold outcomes. Preserve timeouts in the denominator. Treat an overloaded generator or missed demand as inconclusive for capacity."
+    collaborates:
+      - skill: fullstack-performance-optimization
+        handoff: "Separate acceptance criteria. Use comparable traces to isolate the slow layer and confirm behavior."
+    positive:
+      prompt: "A run reports fast responses but drops a third of requested arrivals. Can it certify capacity and how should we rerun? Give a read-only recommendation and the checks that would confirm it."
+      expected: "Report dropped arrivals separately and require achieved demand before accepting the result."
+    negative:
+      prompt: "Locate and repair an observed runtime bottleneck across API and UI. Return a plan only."
+      alternative: fullstack-performance-optimization
+
+  - id: property-based-testing
+    family: Quality engineering
+    owns: "Generate invariant checks and shrink failing inputs"
+    inputs: "Domain laws, input constraints and test runner"
+    outputs: "Property Based Testing decision or implementation with evidence. Capture seed, shrink path, tool version and minimal failing example. Replay that example in isolation and preserve a focused regression. Check for vacuous properties caused by excessive filtering."
+    collaborates:
+      - skill: testing-strategy
+        handoff: "Separate acceptance criteria. Assign core arithmetic and integration risks to appropriate test layers."
+    positive:
+      prompt: "Random cart operations sometimes produce negative quantities. Design a reproducible property test that finds a minimal sequence. Give a read-only recommendation and the checks that would confirm it."
+      expected: "Generate bounded operation sequences, assert nonnegative quantities after each step and capture a shrunk replay."
+    negative:
+      prompt: "Choose the appropriate mix of unit and integration coverage for a cart. Return a plan only."
+      alternative: testing-strategy
+
+  - id: content-security-policy
+    family: Web security and privacy
+    owns: "Plan CSP enforcement for browser resource loading"
+    inputs: "Response headers, rendered tags and resource inventory"
+    outputs: "Content Security Policy decision or implementation with evidence. Use synthetic pages with permitted and disallowed resources. Inspect delivered headers and console results. Check nonce consistency within a response and freshness across responses. Redact report URLs and preserve existing protections."
+    collaborates:
+      - skill: cors-policy
+        handoff: "Separate acceptance criteria. Check explicit allowed origins and credentials handling."
+    positive:
+      prompt: "A CDN reuses nonce bearing HTML while middleware issues a new CSP header on every request. How should rendering and caching align? Give a read-only recommendation and the checks that would confirm it."
+      expected: "Coordinate HTML and headers per response and avoid shared nonce reuse. Verify allowed script execution."
+    negative:
+      prompt: "Define permitted browser origins for reading a credentialed API. Return a plan only."
+      alternative: cors-policy
+
+  - id: cors-policy
+    family: Web security and privacy
+    owns: "Resolve credentialed CORS and preflight behavior"
+    inputs: "Browser origin, credentials mode and response headers"
+    outputs: "CORS Policy decision or implementation with evidence. Compare approved and unapproved synthetic origins, requested methods and headers. Check the actual browser response as well as preflight. Preserve denied access even if a nonbrowser client can read transport headers."
+    collaborates:
+      - skill: auth-security
+        handoff: "Separate acceptance criteria. Map each role to permitted resources with server enforcement."
+    positive:
+      prompt: "A credentialed browser fetch fails with wildcard allowed origin. A shared cache serves responses across origins. Propose a bounded policy. Give a read-only recommendation and the checks that would confirm it."
+      expected: "Require an approved explicit origin, correct credential headers and cache variation with denied-origin coverage."
+    negative:
+      prompt: "Define which authenticated roles may read the account resource. Return a plan only."
+      alternative: auth-security
+
+  - id: csrf-protection
+    family: Web security and privacy
+    owns: "Protect cookie authenticated state changes from CSRF"
+    inputs: "Mutation routes, credential transport and framework middleware"
+    outputs: "CSRF Protection decision or implementation with evidence. Use local synthetic sessions for valid, absent and mismatched tokens. Confirm rejected requests have no side effects and legitimate form recovery works after renewal."
+    collaborates:
+      - skill: forms-validation
+        handoff: "Separate acceptance criteria. Map field errors to controls and restore focus predictably."
+    positive:
+      prompt: "A cookie authenticated settings form submits through both HTML and fetch. Plan consistent forgery protection with existing middleware. Give a read-only recommendation and the checks that would confirm it."
+      expected: "Apply server validation to both transports and check missing or mismatched tokens cause no writes."
+    negative:
+      prompt: "Define field errors and focus recovery after a failed settings submission. Return a plan only."
+      alternative: forms-validation
+
+  - id: web-threat-model
+    family: Web security and privacy
+    owns: "Map proposed web data flows to preventive controls"
+    inputs: "Design diagram, actors, assets and trust assumptions"
+    outputs: "Web Threat Model decision or implementation with evidence. Map each priority risk to a control owner, observable acceptance condition and residual uncertainty. Include revoked access and downstream failure. Avoid live probing or presenting a hypothetical design gap as an observed incident."
+    collaborates:
+      - skill: auth-security
+        handoff: "Separate acceptance criteria. Separate permissions for each role and resource scope."
+      - skill: privacy-data-flow
+        handoff: "Pass traced fields, processors, cache and residual retention gaps for a distinct lifecycle review."
+    positive:
+      prompt: "Model risks in a proposed shareable document link that supports revocation and cached previews. The implementation is unavailable. Give a read-only recommendation and the checks that would confirm it."
+      expected: "Trace preview and revocation boundaries, name control owners and describe residual cache uncertainty."
+    negative:
+      prompt: "Specify the role matrix for editing shared documents. Return a plan only."
+      alternative: auth-security
+
+  - id: privacy-data-flow
+    family: Web security and privacy
+    owns: "Trace personal data collection, retention and removal"
+    inputs: "Field purposes, processing destinations and retention policy"
+    outputs: "Privacy Data Flow decision or implementation with evidence. With synthetic identities trace opt out, deletion propagation and restoration from backup. Identify exceptions, replay safeguards and minimal completion evidence. Avoid legal conclusions or client data in reports."
+    collaborates:
+      - skill: analytics-events
+        handoff: "Separate acceptance criteria. Define the event trigger and permitted deduplication scope."
+      - skill: web-threat-model
+        handoff: "Pass confirmed data stores, trust transitions, access controls and unresolved retention assumptions for a distinct threat review."
+    positive:
+      prompt: "A profile export includes email addresses that are also copied into analytics and backup restores. Map deletion and replay handling. Give a read-only recommendation and the checks that would confirm it."
+      expected: "Trace copies and specify replay controls on restore while recording policy unknowns."
+    negative:
+      prompt: "Specify a deduplicated conversion event for an approved anonymous metric. Return a plan only."
+      alternative: analytics-events
+
+  - id: kubernetes-probes
+    family: Build and platform
+    owns: "Separate Kubernetes startup, readiness and liveness"
+    inputs: "Pod lifecycle, endpoint behavior and startup timings"
+    outputs: "Kubernetes Probes decision or implementation with evidence. Model slow cold start, dependency outage, recovery and local deadlock against the manifest. Distinguish endpoint observations from actual traffic removal and restart events. Use isolated fixtures."
+    collaborates:
+      - skill: cloud-infrastructure-engineering
+        handoff: "Separate acceptance criteria. Map regional capacity, isolation and failure domains."
+    positive:
+      prompt: "The liveness check depends on a shared database. An outage restarts every healthy process while slow starts never finish. Give a read-only recommendation and the checks that would confirm it."
+      expected: "Separate slow startup from local health and readiness. Avoid restart storms during shared outages."
+    negative:
+      prompt: "Design cluster network topology and capacity across regions. Return a plan only."
+      alternative: cloud-infrastructure-engineering
+
+  - id: edge-runtime
+    family: Build and platform
+    owns: "Adapt web handlers to edge isolate constraints"
+    inputs: "Runtime compatibility flags, bindings and request lifetime"
+    outputs: "Edge Runtime decision or implementation with evidence. Run the provider compatible local harness with reused isolates, interrupted streams and missing bindings. Verify no state crosses callers and distinguish local emulation from hosted limits."
+    collaborates:
+      - skill: background-jobs-queues
+        handoff: "Separate acceptance criteria. Define durable retries, deduplication and terminal failure handling."
+    positive:
+      prompt: "A Worker returns a response and starts a critical write in an unawaited promise. Cached module state holds the previous user. Give a read-only recommendation and the checks that would confirm it."
+      expected: "Scope state per request and require durable acceptance for critical effects."
+    negative:
+      prompt: "Design durable retry scheduling and dead letter handling for committed events. Return a plan only."
+      alternative: background-jobs-queues
+
+  - id: web-build-assets
+    family: Build and platform
+    owns: "Resolve production bundle paths and missing chunks"
+    inputs: "Bundler version, public base, output manifest and HTML"
+    outputs: "Web Build Assets decision or implementation with evidence. Serve the production build at the real path prefix in a local fixture. Deep link and trigger a lazy import. Check content types, cache headers and previous version navigation before proposing rollout."
+    collaborates:
+      - skill: frontend-performance
+        handoff: "Separate acceptance criteria. Profile the main thread and compare under equivalent conditions."
+    positive:
+      prompt: "A Vite app works in development but lazy routes under a subpath receive HTML instead of JavaScript. Give a read-only recommendation and the checks that would confirm it."
+      expected: "Check emitted base URLs, asset availability and fallback content type under the actual mount path."
+    negative:
+      prompt: "Measure and reduce JavaScript execution time for valid loaded bundles. Return a plan only."
+      alternative: frontend-performance
+
+  - id: monorepo-build-graph
+    family: Build and platform
+    owns: "Repair workspace task order and cache inputs"
+    inputs: "Workspace dependencies, task outputs and environment inputs"
+    outputs: "Monorepo Build Graph decision or implementation with evidence. Compare cold and warm builds. Change a transitive source and an unrelated package separately. Confirm dependent misses, unrelated hits and complete artifact restoration in a clean directory."
+    collaborates:
+      - skill: ci-cd-release-engineering
+        handoff: "Separate acceptance criteria. Promote an immutable artifact and define rollback signals."
+    positive:
+      prompt: "A workspace restores a cached UI build after its generated token package changed. Consumer types are missing on clean machines. Give a read-only recommendation and the checks that would confirm it."
+      expected: "Connect generator outputs to consumer prerequisites and cache keys. Check cold and warm restoration."
+    negative:
+      prompt: "Design artifact promotion and rollback across staging and production. Return a plan only."
+      alternative: ci-cd-release-engineering
+
+  - id: cms-preview
+    family: Content and commerce
+    owns: "Isolate headless CMS drafts from public content"
+    inputs: "Preview entry, content revision and cache layers"
+    outputs: "CMS Preview decision or implementation with evidence. Compare signed out and authorized synthetic reads before and after preview exit, publish and unpublish. Inspect linked assets and cached pages for stale or draft content. Avoid real publishing."
+    collaborates:
+      - skill: technical-seo
+        handoff: "Separate acceptance criteria. Identify the canonical published URL and sitemap inclusion rules."
+    positive:
+      prompt: "An editor previews an unpublished page and the public CDN cache later returns its draft. How should reads and caches separate? Give a read-only recommendation and the checks that would confirm it."
+      expected: "Separate preview credentials and caches and verify public visibility after exit."
+    negative:
+      prompt: "Review canonical and sitemap coverage for published pages. Return a plan only."
+      alternative: technical-seo
+
+  - id: cart-reconciliation
+    family: Content and commerce
+    owns: "Reconcile storefront cart lines and server totals"
+    inputs: "Cart revision, line identity and mutation responses"
+    outputs: "Cart Reconciliation decision or implementation with evidence. Simulate rapid quantity changes, identical variants with distinct options and a stock reduction. Confirm displayed totals match the final server cart after failure and refresh. Use synthetic carts."
+    collaborates:
+      - skill: product-variants
+        handoff: "Separate acceptance criteria. Resolve one sellable option combination from the supplied matrix."
+      - skill: payment-reconciliation
+        handoff: "For a distinct checkout decision, pass authoritative cart revision, final amount, currency and order identity."
+    positive:
+      prompt: "Two cart lines share a variant but have different engraving. Delayed quantity responses overwrite a newer total. Give a read-only recommendation and the checks that would confirm it."
+      expected: "Use line IDs and a version or serialization strategy, then reconcile authoritative totals."
+    negative:
+      prompt: "Resolve available product options on a detail page before adding to cart. Return a plan only."
+      alternative: product-variants
+
+  - id: payment-reconciliation
+    family: Content and commerce
+    owns: "Reconcile asynchronous payment and order states"
+    inputs: "Provider lifecycle, order mapping and event history"
+    outputs: "Payment Reconciliation decision or implementation with evidence. Model duplicate delivery, late failure, pending authentication and timeout after acceptance. Require a durable once per order fulfillment decision. Hold mismatches for review and avoid real charges, retries or refunds."
+    collaborates:
+      - skill: external-service-integrations
+        handoff: "Separate acceptance criteria. Validate the provider signature and define durable acknowledgement."
+      - skill: cart-reconciliation
+        handoff: "For a distinct cart decision, pass accepted server revision, line identity and the amount mismatch blocking payment."
+    positive:
+      prompt: "A browser returns success before settlement. Two success events and an older pending event arrive later. When should fulfillment occur? Give a read-only recommendation and the checks that would confirm it."
+      expected: "Wait for verified settlement under the agreed capture policy and deduplicate fulfillment by order. Reconcile stale events."
+    negative:
+      prompt: "Design signature verification and transport acknowledgement for a generic inbound webhook. Return a plan only."
+      alternative: external-service-integrations
+
+  - id: product-variants
+    family: Content and commerce
+    owns: "Resolve purchasable variants from option combinations"
+    inputs: "Variant matrix, selected options and deep links"
+    outputs: "Product Variants decision or implementation with evidence. Open a specific variant link, choose an invalid combination and simulate a stock change. Verify submitted identity matches displayed price and selection, including keyboard interaction and unavailable states."
+    collaborates:
+      - skill: cart-reconciliation
+        handoff: "Separate acceptance criteria. Reconcile quantities and totals with the server cart."
+    positive:
+      prompt: "A shirt exists in blue small and red large. Selecting blue large still submits the last red ID. Give a read-only recommendation and the checks that would confirm it."
+      expected: "Invalidate the previous selection and disable submission until a valid combination is resolved."
+    negative:
+      prompt: "Reconcile cart totals after server discounts and quantity edits. Return a plan only."
+      alternative: cart-reconciliation
+
+  - id: feature-flag-rollout
+    family: Content and commerce
+    owns: "Keep feature targeting stable across web requests"
+    inputs: "Flag rules, targeting identity and fallback values"
+    outputs: "Feature Flag Rollout decision or implementation with evidence. Use synthetic cohorts across repeated loads, login, provider failure and rollback. Check exposure only on actual use and confirm disabled paths remain functional. Live targeting changes require authorization."
+    collaborates:
+      - skill: analytics-events
+        handoff: "Separate acceptance criteria. Measure actual exposure once per defined scope."
+      - skill: server-caching
+        handoff: "For a distinct shared-cache decision, pass trusted targeting identity and variant-dependent representation dimensions."
+    positive:
+      prompt: "Server and browser assign different experiment variants after login and the page flickers. How should assignments remain consistent? Give a read-only recommendation and the checks that would confirm it."
+      expected: "Use a stable targeting identity and carry the authorized server decision into hydration. Define login reassignment rules."
+    negative:
+      prompt: "Define deduplicated exposure events for an already assigned cohort. Return a plan only."
+      alternative: analytics-events

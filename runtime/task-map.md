@@ -82,3 +82,85 @@ For a mixed task, use [skill selection](skill-selection.md) to resolve ownership
 | Agent evaluation design, repeated-run consistency, and comparative behavior evidence | `agent-evaluation-engineering`; `evaluation/repeatability-contract.yaml` when repeated observations are summarized |
 | Hosted topology, resource lifecycle or infrastructure as code | `cloud-infrastructure-engineering` |
 | Service objectives, failure behavior, capacity or recovery design | `reliability-engineering` |
+
+## Web specialties
+
+Choose by the mechanism the user wants to change. A library in the lockfile alone does not select a specialist. Use the general routes above for ordinary feature work, styling, tests or debugging. Jump to the matching family and read one skill. For two independent outcomes, share the contract or evidence at their boundary.
+
+### Frontend frameworks
+
+- Repair React effect setup, cleanup and dependency lifetimes → `react-effects`
+- Define server and client boundaries in the Next.js App Router → `next-server-components`
+- Restore Vue reactive tracking across composable boundaries → `vue-reactivity`
+- Align Nuxt async data keys and SSR payload reuse → `nuxt-async-data`
+- Resolve Angular injector hierarchy and service lifetimes → `angular-provider-scope`
+- Trace SvelteKit load dependencies and invalidation → `sveltekit-load`
+- Choose Astro island hydration timing and boundaries → `astro-islands`
+- Define custom element upgrade and reconnect behavior → `custom-elements`
+
+### Browser architecture
+
+- Diagnose mismatches during the first browser render → `ssr-hydration`
+- Manage offline caches and service worker upgrades → `offline-service-worker`
+- Move browser computation into cancellable worker jobs → `web-worker-protocol`
+- Repair history entries and Back or Forward navigation → `browser-history`
+- Coordinate independent frontend mounts and teardown → `microfrontend-lifecycle`
+- Constrain iframe message origins and event schemas → `frame-messaging`
+
+### Server frameworks
+
+- Repair Express middleware and async error propagation → `express-error-flow`
+- Isolate NestJS request context in provider graphs → `nest-provider-scope`
+- Coordinate Django atomic blocks and commit callbacks → `django-commit-hooks`
+- Manage FastAPI yield dependencies and resource disposal → `fastapi-dependencies`
+- Correct Eloquent relation loading and serialization → `eloquent-relations`
+- Trace Spring transactional proxy boundaries → `spring-transaction-proxy`
+- Propagate Go HTTP cancellation into downstream work → `go-request-cancellation`
+
+### API delivery
+
+- Bound GraphQL resolver fanout and partial failures → `graphql-resolvers`
+- Compose a client specific response from several services → `bff-composition`
+- Design outbound subscription delivery and replay → `webhook-publishing`
+- Design stable cursor traversal across mutations → `cursor-pagination`
+- Reproduce typed client generation from OpenAPI → `openapi-client-generation`
+- Specify server quota accounting and 429 responses → `api-rate-limits`
+
+### Data and analytics
+
+- Migrate search indexes while preserving query behavior → `search-reindexing`
+- Choose document embedding and reference boundaries → `document-modeling`
+- Preserve values across CSV import and export → `csv-round-trip`
+- Define browser event semantics and deduplication → `analytics-events`
+- Prevent double counting in joined dashboard metrics → `report-grain`
+
+### Quality engineering
+
+- Test mounted components through user interactions → `component-interaction-tests`
+- Compare rendered screenshots against reviewed baselines → `visual-regression`
+- Verify consumer expectations against a provider → `consumer-contract-tests`
+- Model bounded load and latency acceptance thresholds → `load-test-design`
+- Generate invariant checks and shrink failing inputs → `property-based-testing`
+
+### Web security and privacy
+
+- Plan CSP enforcement for browser resource loading → `content-security-policy`
+- Resolve credentialed CORS and preflight behavior → `cors-policy`
+- Protect cookie authenticated state changes from CSRF → `csrf-protection`
+- Map proposed web data flows to preventive controls → `web-threat-model`
+- Trace personal data collection, retention and removal → `privacy-data-flow`
+
+### Build and platform
+
+- Separate Kubernetes startup, readiness and liveness → `kubernetes-probes`
+- Adapt web handlers to edge isolate constraints → `edge-runtime`
+- Resolve production bundle paths and missing chunks → `web-build-assets`
+- Repair workspace task order and cache inputs → `monorepo-build-graph`
+
+### Content and commerce
+
+- Isolate headless CMS drafts from public content → `cms-preview`
+- Reconcile storefront cart lines and server totals → `cart-reconciliation`
+- Reconcile asynchronous payment and order states → `payment-reconciliation`
+- Resolve purchasable variants from option combinations → `product-variants`
+- Keep feature targeting stable across web requests → `feature-flag-rollout`

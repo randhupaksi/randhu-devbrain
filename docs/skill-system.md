@@ -1,6 +1,6 @@
 # DevBrain Skill System
 
-The latest stable manifest release is DevBrain 3.9.1, a patch in the 3.9 line. Its 49 source skills include two interaction specialists, form-placeholder writing, full-stack performance optimization, and read-only Production Change Review. DevBrain is a portable instruction system for the host model, not additional training, and it requires no third-party skill package or service. Skills give task-specific guidance while task routing helps keep unrelated instructions out of an ordinary session. This guide explains current ownership, selection, packaging, and evidence; the [changelog](../CHANGELOG.md) keeps release history and future unreleased scope.
+DevBrain 4.0.0 packages 100 skills. The [web portfolio](v4.0-web.md) maps the 51 additions to nine families. Each of the 100 catalog records includes a positive request and a neighboring request that should route elsewhere. The [task map](../runtime/task-map.md) remains the entry point for selective loading.
 
 ## Ownership and collaboration
 
@@ -21,6 +21,8 @@ The [catalog](../skills/catalog.yaml) is the maintenance owner of each skill's r
 | Hosted runtime and reliability | cloud-infrastructure-engineering, reliability-engineering |
 | Toolchain and local readiness | dependency-upgrades, developer-environment |
 | Git workflow | git-command-listing |
+| Agent engineering | mcp-server-engineering, agent-evaluation-engineering |
+| Web specialties | See the [nine families and 51 routing boundaries](v4.0-web.md) |
 | Context lifecycle | devbrain-reload, devbrain-full-reload |
 | Project understanding and change evidence | project-readiness-audit, change-impact-analysis |
 
@@ -36,7 +38,7 @@ Skill discovery depends on the host and its exposed metadata. Codex CLI 0.176.0 
 
 The routing policy is shared, but availability is not synchronized merely because one device's repository changed. Each Codex or Claude installation must load a compatible DevBrain baseline, task map, and relevant skill files; use a fresh host session after installing or updating them. The policy improves selection cues but cannot guarantee identical native behavior across host versions or devices. Record actual host behavior separately from source and installer checks.
 
-This keeps the 49-skill working inventory usable without adding all 49 instructions to every session. The reload skills have separate activation boundaries: `devbrain-reload` stays selective, while `devbrain-full-reload` reads all current DevBrain source material only on explicit request.
+This keeps the 100-skill working inventory usable without adding all 100 instructions to every session. The reload skills have separate activation boundaries: `devbrain-reload` stays selective, while `devbrain-full-reload` reads all current DevBrain source material only on explicit request.
 
 For genuinely mixed work, the catalog's collaborator entry names the artifact to hand off. A useful handoff includes accepted facts, relevant source locations, constraints that must survive, open decisions, the artifact produced, and verification actually performed. The receiving skill owns its distinct result. Skill names do not grant permission, trigger external operations, or require a fixed sequence.
 
@@ -65,7 +67,7 @@ Project instructions and active user intent still determine the stack, product s
 
 ## Packaging and evaluation
 
-The installer reads all 49 managed skill IDs directly from the manifest. Simulated-home installer checks cover source/Codex/Claude payload parity, updates, idempotency, and preservation of user instructions. Real host updates require an explicit user request. Scenario contracts describe expected behavior and do not count as observed model results.
+The installer reads all 100 managed skill IDs directly from the manifest. Simulated-home installer checks cover source/Codex/Claude payload parity, updates, idempotency, and preservation of user instructions. Real host updates require an explicit user request. Scenario contracts describe expected behavior and do not count as observed model results.
 
 ### Add or change a skill
 

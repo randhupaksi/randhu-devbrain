@@ -1,11 +1,16 @@
 schema: devbrain-manifest
-version: 3.9.1
+version: 4.0.0
 owner: Randhu Paksi
 status: stable
-updated_on: 2026-12-22
+updated_on: 2026-12-23
 language: en
 purpose: Personal developer knowledge layer for AI coding assistants
 scoped_validation:
+  v4_0_web_development:
+    status: source_synthetic_and_installer_validation_pass_native_observations_limited
+    scope: selective_routing_for_100_skills_including_51_new_web_specialists
+    evidence_report: docs/v4.0-web.md
+    native_scope: guided_read_only_codex_samples_claude_authentication_blocked
   v3_9_1_performance_and_ui_quality_patch:
     status: source_synthetic_and_installer_validation_pass_native_behavior_pending
     scope: interaction_feedback_placeholder_writing_and_user_scoped_fullstack_performance_optimization
@@ -167,6 +172,57 @@ skills:
   - mcp-server-engineering
   - agent-evaluation-engineering
   - production-change-review
+  - react-effects
+  - next-server-components
+  - vue-reactivity
+  - nuxt-async-data
+  - angular-provider-scope
+  - sveltekit-load
+  - astro-islands
+  - custom-elements
+  - ssr-hydration
+  - offline-service-worker
+  - web-worker-protocol
+  - browser-history
+  - microfrontend-lifecycle
+  - frame-messaging
+  - express-error-flow
+  - nest-provider-scope
+  - django-commit-hooks
+  - fastapi-dependencies
+  - eloquent-relations
+  - spring-transaction-proxy
+  - go-request-cancellation
+  - graphql-resolvers
+  - bff-composition
+  - webhook-publishing
+  - cursor-pagination
+  - openapi-client-generation
+  - api-rate-limits
+  - search-reindexing
+  - document-modeling
+  - csv-round-trip
+  - analytics-events
+  - report-grain
+  - component-interaction-tests
+  - visual-regression
+  - consumer-contract-tests
+  - load-test-design
+  - property-based-testing
+  - content-security-policy
+  - cors-policy
+  - csrf-protection
+  - web-threat-model
+  - privacy-data-flow
+  - kubernetes-probes
+  - edge-runtime
+  - web-build-assets
+  - monorepo-build-graph
+  - cms-preview
+  - cart-reconciliation
+  - payment-reconciliation
+  - product-variants
+  - feature-flag-rollout
 
 project_context_candidates: [AGENTS.md, CLAUDE.md, PROJECT-CONTEXT.md, PROJECT-VISUAL-DNA.md, PROJECT-API-CONTRACT.md, PROJECT-RUNTIME-OPERATIONS.md, README.md]
 evaluation:

@@ -59,3 +59,17 @@ For an ambiguous request, identify the deliverable the user will review and the 
 For an order flow, an accepted API contract can feed backend implementation; schema invariants feed persistence; a durable post-commit event feeds a worker. Load each owner only if that deliverable is actually part of the task. Do not turn the example into a mandatory multi-skill pipeline.
 
 The maintenance-only [catalog](../skills/catalog.yaml) records all skill owners, output artifacts and conditional handoffs. Skills remain independently portable: collaboration names are optional, not required file imports.
+
+## Web decisions
+
+Use the web family headings in [the task map](task-map.md) for a specific mechanism. An app built in React still uses enterprise-ui-ux for a dashboard redesign. Use react-effects when a subscription survives unmount. A stale result in a query cache belongs to frontend-state-management. If an initial render differs before effects run, start with ssr-hydration.
+
+| Requested result | Decision |
+|---|---|
+| Provider callback handling | external-service-integrations verifies inbound delivery. webhook-publishing owns independent outgoing deliveries. payment-reconciliation decides whether an order may advance. |
+| Browser origin issue | cors-policy handles response access, csrf-protection guards cookie based mutations, frame-messaging checks sender identity, and content-security-policy controls resource loading. auth-security owns server access policy. |
+| Data discrepancy | report-grain checks aggregation, analytics-events checks collection, csv-round-trip checks interchange, and database-engineering checks stored invariants. |
+| Test request | testing-strategy selects layers. For a named technique use its specialist. A screenshot baseline belongs to visual-regression and a complete browser journey to browser-e2e-testing. |
+| Release failure | web-build-assets traces emitted URLs, offline-service-worker checks controlled requests, and monorepo-build-graph traces upstream artifacts. A deployment pipeline belongs to ci-cd-release-engineering. |
+
+For mixed outcomes pass the smallest useful evidence, such as a failed asset URL, the request's controlling worker, the build revision and observed response type. Retain the project's installed framework version and permission scope throughout.
