@@ -1,0 +1,6 @@
+interface:
+  display_name: "Monorepo Build Graph"
+  short_description: "Repair workspace task order and cache inputs"
+  default_prompt: "Use $monorepo-build-graph to repair workspace task order and cache inputs in this project."
+policy:
+  allow_implicit_invocation: true

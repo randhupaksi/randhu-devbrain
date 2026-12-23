@@ -1,0 +1,6 @@
+interface:
+  display_name: "Go Request Cancellation"
+  short_description: "Propagate Go HTTP cancellation into downstream work"
+  default_prompt: "Use $go-request-cancellation to propagate Go HTTP cancellation into downstream work in this project."
+policy:
+  allow_implicit_invocation: true

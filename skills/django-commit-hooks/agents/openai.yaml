@@ -1,0 +1,6 @@
+interface:
+  display_name: "Django Commit Hooks"
+  short_description: "Coordinate Django atomic blocks and commit callbacks"
+  default_prompt: "Use $django-commit-hooks to coordinate Django atomic blocks and commit callbacks in this project."
+policy:
+  allow_implicit_invocation: true

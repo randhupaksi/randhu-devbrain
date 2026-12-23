@@ -1,0 +1,6 @@
+interface:
+  display_name: "Kubernetes Probes"
+  short_description: "Separate Kubernetes startup, readiness and liveness"
+  default_prompt: "Use $kubernetes-probes to separate Kubernetes startup, readiness and liveness in this project."
+policy:
+  allow_implicit_invocation: true

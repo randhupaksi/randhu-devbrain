@@ -1,0 +1,6 @@
+interface:
+  display_name: "Edge Runtime"
+  short_description: "Adapt web handlers to edge isolate constraints"
+  default_prompt: "Use $edge-runtime to adapt web handlers to edge isolate constraints in this project."
+policy:
+  allow_implicit_invocation: true

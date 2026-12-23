@@ -1,0 +1,6 @@
+interface:
+  display_name: "Offline Service Worker"
+  short_description: "Manage offline caches and service worker upgrades"
+  default_prompt: "Use $offline-service-worker to manage offline caches and service worker upgrades in this project."
+policy:
+  allow_implicit_invocation: true

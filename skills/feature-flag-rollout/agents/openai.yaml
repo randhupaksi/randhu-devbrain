@@ -1,0 +1,6 @@
+interface:
+  display_name: "Feature Flag Rollout"
+  short_description: "Keep feature targeting stable across web requests"
+  default_prompt: "Use $feature-flag-rollout to keep feature targeting stable across web requests in this project."
+policy:
+  allow_implicit_invocation: true
