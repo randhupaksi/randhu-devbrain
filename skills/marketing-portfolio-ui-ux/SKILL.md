@@ -1,6 +1,6 @@
 ---
 name: marketing-portfolio-ui-ux
-description: Design, implement, or review brand-led public websites, landing pages and their supporting information or action pages, portfolios, and case studies with clear narrative, authentic proof, and responsive behavior. Use Creative UI/UX when distinct cross-surface art direction is a central outcome.
+description: Design public marketing pages, portfolios, case studies and visitor journeys with clear narrative, authentic proof and responsive behavior. Use creative-ui-ux for distinct art direction.
 ---
 
 # Marketing & Portfolio UI/UX
@@ -29,7 +29,7 @@ Use composition, typography, contrast, spacing, imagery, and interaction to make
 
 For a new or substantially changed visual direction, connect the brand, content, audience, and page goal to a specific page concept. Treat the product category as a clue, not a style recipe. Briefly state the design thesis and the composition, type, color, imagery, density, or motion decisions that express it. Keep the direction flexible when new product evidence appears.
 
-For a public route family, read [Creative Public Experiences](references/creative-public-experiences.md) for visitor roles, narrative, and continuity. When distinct art direction is central, use creative-ui-ux and its playbook to form the cross-surface visual concept; keep this skill's public purpose, proof, and visitor path in view. A recurring motif, transition, or media sequence is optional and must express real product meaning. Do not reuse a reference's identity, section order, assets, copy, palette, or code.
+When distinct art direction is central, use creative-ui-ux and its playbook to form the cross-surface visual concept; keep this skill's public purpose, proof, and visitor path in view. A recurring motif, transition, or media sequence is optional and must express real product meaning. Do not reuse a reference's identity, section order, assets, copy, palette, or code.
 
 Use brand tokens and supplied visual assets as the palette and imagery source. When those are absent, propose a small set of semantic color roles and concrete values that support the story; do not choose colors from an industry stereotype. Prefer the product's own screens and user-provided references. Use public examples only when research is allowed, and translate the principle rather than copying a layout, copy, or asset.
 
@@ -59,7 +59,7 @@ Do not default to gradients, glass, blobs, glow, floating cards, stock-like copy
 - Read [references/marketing-patterns.md](references/marketing-patterns.md) for landing pages, product marketing, campaigns, and conversion surfaces.
 - Read [references/portfolio-patterns.md](references/portfolio-patterns.md) for personal portfolios, selected work, and case studies.
 - Read [references/visual-storytelling.md](references/visual-storytelling.md) for a new page or meaningful composition redesign.
-- Read [references/creative-public-experiences.md](references/creative-public-experiences.md) for substantial creative direction, a landing page with supporting routes, or a public journey with information, action, and confirmation states.
+- Read [references/creative-public-experiences.md](references/creative-public-experiences.md) for substantial creative direction, a landing page with supporting routes, or a public journey with information, action, and confirmation states. Use it to resolve visitor roles, narrative, and route continuity.
 
 ## Implementation and review
 
@@ -75,11 +75,10 @@ Carry the public brand voice through action labels and state messages while pres
 
 ## Collaboration by artifact
 
-Verify CTA destinations and form outcomes against real routes. Never fabricate testimonials, clients, metrics or a successful conversion.
+Verify CTA destinations and form outcomes against real routes. Report conversion outcomes only with evidence.
 
 Input: Supplied brand, audience, proof, and conversion goal. Output: Responsive narrative interface with authentic claims.
 
-- Consider `humanize` only for a distinct subtask; pass dedicated voice or long-form editorial pass.
 - Consider `frontend-performance` only for a distinct subtask; pass measured media/loading bottleneck.
 
 For a distinct technical-seo task, pass public route intent and actual crawlable content to an available `technical-seo` skill; do not load it for routine supporting work.

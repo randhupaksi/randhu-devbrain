@@ -1,6 +1,6 @@
 ---
 name: creative-ui-ux
-description: Design, implement, or review distinctive visual art direction and expressive interaction across any interface, including marketing pages, product UI, and dashboards. Use when creative direction is a central outcome while preserving the surface's real tasks, data, and accessibility.
+description: Develop distinct visual art direction and expressive interaction across marketing, product UI or dashboards while preserving real tasks, data and accessibility.
 ---
 
 # Creative UI/UX

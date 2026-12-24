@@ -1,6 +1,6 @@
 ---
 name: project-documentation
-description: Create, update, and organize repository Markdown documentation from implementation evidence, including agent instructions, README, architecture, design, domain behavior, and verification guides. Use when project documentation is the requested outcome; incidental doc edits during another task do not require this skill.
+description: Create or organize repository Markdown from implementation evidence, including instructions, README, architecture, domain and verification guides. Use for dedicated documentation work.
 ---
 
 # Project Documentation

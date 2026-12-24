@@ -1,6 +1,6 @@
 ---
 name: fullstack-performance-optimization
-description: Diagnose and improve runtime performance at a user-selected frontend, API/backend, or cross-layer scope using comparable evidence. Use for API/backend or major end-to-end optimization; a narrow frontend-only task usually routes to frontend-performance.
+description: Optimize API/backend or cross-layer runtime performance with comparable evidence. Use frontend-performance for narrow browser-only work.
 metadata:
   short-description: Optimize application performance across selected layers
 ---

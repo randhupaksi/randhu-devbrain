@@ -1,6 +1,6 @@
 ---
 name: architecture-refactor
-description: Safely refactor oversized or tangled frontend and backend/API code into clear, maintainable boundaries while preserving behavior and contracts. Use when pages, components, handlers, services, or modules have accumulated too many responsibilities.
+description: Untangle oversized UI, handlers or services by responsibility and dependency while preserving behavior and contracts.
 metadata:
   short-description: Refactor frontend and API architecture safely
 ---

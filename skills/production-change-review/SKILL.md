@@ -1,6 +1,6 @@
 ---
 name: production-change-review
-description: Review a scoped local change before merge or production deployment and assess evidence-backed release blockers or likely production/client-data impact. Use when asked whether a change is safe to ship or deploy; distinguish a Git push from a production release.
+description: Review a scoped local diff for release blockers and production or client-data impact. Distinguish Git push, merge and deployment.
 metadata:
   short-description: Review a change for production risk
 ---

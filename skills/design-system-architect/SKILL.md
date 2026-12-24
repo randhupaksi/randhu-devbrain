@@ -1,6 +1,6 @@
 ---
 name: design-system-architect
-description: Audit and evolve frontend tokens, primitives, shared UI patterns, and their consumers. Use for design-system consistency or shared component contracts; use architecture-refactor for domain, state, service, or backend responsibility boundaries.
+description: Evolve tokens, primitives and shared UI contracts. Use architecture-refactor for domain, state, service or backend responsibilities.
 ---
 
 # Design System Architect
