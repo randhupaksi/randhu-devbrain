@@ -2,6 +2,8 @@
 
 Use the installer in this repository from PowerShell 5.1+ or PowerShell 7 as a regular user. It reads this checkout and writes the selected Codex and/or Claude Code loader and DevBrain skills under the selected user profile. This is a user-level integration, not an installation into a single project. It requires no Python, Node.js, or YAML package.
 
+For DevBrain's broader data and permission boundaries, see [security and privacy](../docs/security-and-privacy.md). For a first-task walkthrough, see [Use DevBrain](../docs/user-guide.md).
+
 Always preview first. The `-WhatIf` option creates no folders or backups. Review the target paths before applying the change.
 
 ## First-time installation

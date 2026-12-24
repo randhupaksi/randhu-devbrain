@@ -68,13 +68,27 @@ See the [4.0 web development report](../docs/v4.0-web.md) for current validation
 
 The structural validator checks suite completeness and contracts only. It does not run Codex/Claude or call a model API, and it does not claim that all behavioral scenarios passed. Record live results only after observing them.
 
-Runtime metrics compare the working-tree baseline with the baseline at HEAD, rather than comparing it with the legacy pointer. Token counts are character-based estimates; selected task modules and references add their own context cost. An unchanged baseline does not imply that every task costs the same amount of context.
+Runtime metrics compare the working-tree baseline with the baseline at HEAD, rather than comparing it with the legacy pointer. Token counts are character-based estimates; selected task modules and references add their own context cost. Task costs depend on the routing path and the additional sources read. See [local context comparisons](#local-context-comparisons) for the scope of the optimization measurements.
 
 See the [current skill-system guide](../docs/skill-system.md), [Humanize evaluation record](humanize-guide.md), [CLI host matrix](cli-host-matrix.yaml), and [dated release evidence](../docs/README.md). Native observations remain scoped to the cases and host sessions recorded in those reports; they do not establish universal host parity or current behavior outside that evidence.
 
 Use [the v2.3 behavioral guide](v2.3-behavior-guide.md) for isolated inputs, instruction-conflict setup, hash comparison and evidence scoring. It describes manual evaluation; it does not launch another agent, install a host, or call a model API.
 
 Use [the v2.4 guide](v2.4-behavior-guide.md) for two-phase handoff/resume evaluation and workspace-preserving host setup. Run clone-isolated command/routing regressions with `node evaluation/test-content-regressions.cjs`; the existing Node/Git/YAML prerequisites apply. The script writes only to ignored `local/`, retains its fixture, and never runs a coding host or alters Git history. Installers do not require this script.
+
+## Local context comparisons
+
+For changes to guidance size, compare the pre-change working tree with the candidate using the same set of example tasks. Sum text characters after normalizing line endings to LF. Count the baseline, routing index and applicable route pages, plus the mixed-owner guide and its boundary reference when needed. Include reload procedures for reload cases. Leave project instructions, host metadata, unchanged execution modules and tool output outside these measurements. They describe modeled guidance paths in the repository.
+
+| Example path | Before | After | Reduction |
+|---|---:|---:|---:|
+| Baseline only | 10,636 | 5,638 | 47% |
+| Dashboard routing | 28,724 | 11,994 | 58% |
+| API feature routing | 28,724 | 9,708 | 66% |
+| React effects specialist routing | 28,724 | 8,351 | 71% |
+| Task-scoped full reload for dashboard and API | 32,798 | 18,188 | 45% |
+
+The skill-system check follows the routing index to verify all 100 skill IDs and the nine specialty families. The content validator checks route targets and scenario references. Use the pre-change text and the same path assumptions for later comparisons. Native token use, automatic skill selection and task effectiveness require separate host observations.
 
 ## Repeatable smoke evaluation
 

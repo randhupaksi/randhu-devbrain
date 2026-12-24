@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Redefine DevBrain Full Reload as complete loading of all guidance relevant to the stated task. Keep full-corpus reading as a separate audit so task reloads do not scan unrelated skills, historical material, fixtures, or templates.
+- Add a user guide, security/privacy overview, and effectiveness guide. Expand the architecture guide with the complete path from installer and host loader through task routing, skill references, project work, and verification.
+
 ## 4.0.0 — 2026-12-23 (stable source package)
 
 - Add 51 web development skills in nine families. Retain the previous 49 IDs and the existing session baseline. The [portfolio guide](docs/v4.0-web.md) maps each new owner to its procedure and an adjacent decision.

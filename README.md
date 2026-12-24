@@ -6,6 +6,8 @@ DevBrain gives Codex and Claude Code a portable set of engineering instructions 
 
 Use DevBrain to carry reusable working principles across repositories while each project keeps its own stack, product rules, API contracts, visual identity, and verification commands. The agent starts with a small shared baseline, then reads deeper guidance when the task calls for it; it does not need every skill for every request.
 
+The [user guide](docs/user-guide.md) walks through a first task. See [security and privacy](docs/security-and-privacy.md) for trust boundaries and [effectiveness and evidence](docs/effectiveness-and-evidence.md) for what current validation can establish.
+
 ### What it helps with
 
 The skill set covers frontend and UI/UX, backend and APIs, data and security, architecture, testing, performance, operations, production-change review, documentation, and product copy. The [skill catalog](skills/catalog.yaml) explains each skill's purpose and when another specialist may help.
@@ -37,7 +39,7 @@ For an existing installation, use the [update and recovery guide](install/README
 
 ## Current package status
 
-**DevBrain 4.0.0** contains 100 managed skills and 387 task contracts. Every skill has at least two positive and two boundary contracts. The [web development guide](docs/v4.0-web.md) maps the 51 additions to nine families. The [individual quality audit](docs/v4.0-quality-audit.md) records each skill's source, contracts, boundaries and handoffs. The source package, simulated installations and local Codex/Claude managed files are in sync. See the guide for the limits of native host testing and the [changelog](CHANGELOG.md) for release history.
+**DevBrain 4.0.0** contains 100 managed skills and 387 task contracts. These contracts describe expected routing and boundaries. They are not 387 successful model runs. The [web development guide](docs/v4.0-web.md) maps 51 additions to nine families. The [individual quality audit](docs/v4.0-quality-audit.md) records each skill's source, contracts, boundaries, and handoffs. Check any local profile with the [read-only Doctor](install/README.md#verify-an-installation). See [effectiveness and evidence](docs/effectiveness-and-evidence.md) for the limits of current host observations and the [changelog](CHANGELOG.md) for release history.
 
 ## How the repository is organized
 
@@ -66,15 +68,18 @@ The latest user instruction controls the task after platform and safety requirem
 
 DevBrain separates package checks from observed model behavior. Repository validation checks source structure and links; skill tests check catalog, routing, and packaging contracts; simulated installer tests check target layout and preservation. Scenario files define behavior to evaluate. Passing a structural check does not prove that a host loaded the files or that every model response follows them.
 
-Native comparisons require fresh Codex or Claude sessions, matched prompts, and recorded evidence. The current candidate's host-specific behavior is described only where it has actually been observed; package validation is not a general model-quality claim. The full benchmark contains 22 cases, with a focused six-case comparison documented in the [3.7 evaluation guide](docs/v3.7-evaluation.md).
+Native comparisons require fresh Codex or Claude sessions, matched prompts, and recorded evidence. The current candidate's host-specific behavior is described only where it has actually been observed; package validation is not a general model-quality claim. Read [effectiveness and evidence](docs/effectiveness-and-evidence.md) for the current 4.0 evidence and limits. The full benchmark contains 22 cases, with a focused six-case comparison documented in the [3.7 evaluation guide](docs/v3.7-evaluation.md).
 
 ## Where to go next
 
 - [First-time setup, update, and recovery](install/README.md)
 - [Documentation index](docs/README.md): choose a topic or find dated release evidence.
 - [Architecture](docs/architecture.md) and [module ownership](docs/module-ownership.md): understand loading and canonical sources.
-- [Skill system](docs/skill-system.md) and [skill catalog](skills/catalog.yaml): find or extend a specialist.
-- [DevBrain Reload](skills/devbrain-reload/SKILL.md) and [DevBrain Full Reload](skills/devbrain-full-reload/SKILL.md): recover selectively or explicitly inspect the complete DevBrain source.
+- [Skill system](docs/skill-system.md) for using specialists and the [skill catalog](skills/catalog.yaml) for maintenance.
+- [User guide](docs/user-guide.md): understand and use DevBrain for a task.
+- [Security and privacy](docs/security-and-privacy.md): review data handling and trust boundaries.
+- [Effectiveness and evidence](docs/effectiveness-and-evidence.md): distinguish source checks from observed agent behavior.
+- [DevBrain Reload](skills/devbrain-reload/SKILL.md) and [DevBrain Full Reload](skills/devbrain-full-reload/SKILL.md): refresh selected guidance or fully load all guidance relevant to the stated task.
 - [Changelog](CHANGELOG.md): review dated release history.
 
 Older release reports preserve the scope and evidence from their original dates. They are not current setup instructions or proof of behavior in a later host version.

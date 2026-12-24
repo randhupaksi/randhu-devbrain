@@ -4,11 +4,21 @@ DevBrain 4.0.0 packages 100 skills and 387 task contracts, with at least two pos
 
 ## New to DevBrain?
 
-1. Read the [repository overview](../README.md) to understand what DevBrain does and how an agent uses it.
+1. Read [Use DevBrain](user-guide.md) for its purpose and a first-task walkthrough.
 2. Follow [first-time installation](../install/README.md#first-time-installation) to preview and connect Codex, Claude Code, or both.
-3. Start a fresh host session, check which instruction sources it loaded, and try a normal task. Use project instructions for repository-specific facts when they are available.
+3. Start a fresh host session and check which instruction sources it loaded. The user guide explains what to try and what file-sync checks can establish.
 
-The installer can confirm file placement and integrity; it cannot prove native host discovery or model behavior. The installation and adapter guides explain how to check those separately.
+For trust boundaries, see [security and privacy](security-and-privacy.md). For current quality claims and their limits, see [effectiveness and evidence](effectiveness-and-evidence.md). The installer can confirm file placement and integrity. It cannot prove native host discovery or model behavior.
+
+## Understand DevBrain
+
+| Question | Start here |
+|---|---|
+| What is DevBrain and how do I use it? | [User guide](user-guide.md) |
+| How does the baseline, task map, skill, and project context fit together? | [Architecture](architecture.md), [skill system](skill-system.md) |
+| What can DevBrain enforce, and where does project data go? | [Security and privacy](security-and-privacy.md) |
+| What evidence supports its effectiveness? | [Effectiveness and evidence](effectiveness-and-evidence.md) |
+| How do I install, update, check, or recover it? | [Installation guide](../install/README.md) |
 
 ## Find a guide by task
 
@@ -16,10 +26,11 @@ The installer can confirm file placement and integrity; it cannot prove native h
 |---|---|
 | Understand DevBrain and begin a coding session | [Repository overview](../README.md), [session baseline](../runtime/session-baseline.md) |
 | Understand loading, host integration, or source ownership | [Architecture](architecture.md), [module ownership](module-ownership.md) |
-| Select or add a specialist skill | [Skill system](skill-system.md), [task map](../runtime/task-map.md), [skill catalog](../skills/catalog.yaml) |
+| Select a specialist skill | [Skill system](skill-system.md), [task map](../runtime/task-map.md) |
+| Maintain the skill inventory | [Skill catalog](../skills/catalog.yaml) |
 | Prepare a feature-split Git command list | [Git Command Listing skill](../skills/git-command-listing/SKILL.md), [Git safety policy](../safety/policy.md) |
 | Quickly reload only relevant DevBrain context | [DevBrain Reload skill](../skills/devbrain-reload/SKILL.md) |
-| Explicitly load all current DevBrain source material | [DevBrain Full Reload skill](../skills/devbrain-full-reload/SKILL.md), [3.8 reload guide](v3.8-context-reload.md) |
+| Fully reload DevBrain guidance for a stated task | [DevBrain Full Reload skill](../skills/devbrain-full-reload/SKILL.md) |
 | Connect Codex or Claude Code to this checkout | [Installation, update, and recovery](../install/README.md) |
 | Start a full-stack project from a brief | [3.2 delivery guide](v3.2-delivery.md), [greenfield workflow](../workflows/greenfield-fullstack-delivery.md) |
 | Review hosted runtime or service recovery | [3.3 production delivery guide](v3.3-production-delivery.md) |
@@ -40,7 +51,7 @@ The installer can confirm file placement and integrity; it cannot prove native h
 | Question | Canonical source |
 |---|---|
 | What is globally loaded and when should it reload? | `runtime/session-baseline.md` |
-| How do selective and full DevBrain reloads differ? | `skills/devbrain-reload/SKILL.md` and `skills/devbrain-full-reload/SKILL.md` |
+| How do selective and task-scoped full DevBrain reloads differ? | `skills/devbrain-reload/SKILL.md` and `skills/devbrain-full-reload/SKILL.md` |
 | Which guidance should a task load? | `runtime/task-map.md` and `runtime/skill-selection.md` |
 | What does each skill own and hand off? | `skills/catalog.yaml` |
 | Which skill folders are packaged? | `devbrain.yaml` and the installer source |
