@@ -838,31 +838,31 @@ skills:
       alternative: null
 
   - id: devbrain-reload
-    owns: Selective refresh of the current DevBrain baseline and task-relevant guidance after context loss or rule uncertainty
+    owns: Quick refresh of the current DevBrain baseline and selected task-relevant guidance after context loss or rule uncertainty
     inputs: Confirmed DevBrain root and any task details that remain available
     outputs: Refreshed baseline/task context with a concise record of sources read
     collaborates:
       - skill: devbrain-full-reload
-        handoff: "Only if the user explicitly widens scope to a full reload, pass the confirmed DevBrain root and remaining task context. Do not auto-load the full scan."
+        handoff: "Only if the user explicitly requests a complete task-scoped reload, pass the confirmed DevBrain root and stated task scope. Do not scan unrelated repository material."
     positive:
       prompt: Reload DevBrain after compaction so you can continue the dashboard accessibility fix I just described. Keep the reload quick.
       expected: Read the current baseline and relevant task guidance only; do not scan all skills, perform a full source reload, inspect another project, or claim recovery of missing chat details.
     negative:
-      prompt: Full reload DevBrain. Read all current DevBrain guidance and source materials, including skills, references, docs, and evaluation material. Report what you actually covered. Do not reconstruct prior chat.
+      prompt: Full reload DevBrain for a feature that changes a dashboard UI and its API integration. Read all guidance relevant to those changes, leave unrelated DevBrain material unloaded, and report the scope covered. Do not reconstruct prior chat.
       alternative: devbrain-full-reload
 
   - id: devbrain-full-reload
-    owns: Complete read-only inventory and reload of current first-party DevBrain text sources on explicit user request
-    inputs: Explicit full-reload request, confirmed DevBrain root, and available context/tool limits
-    outputs: Full-source DevBrain context with a verifiable file-coverage and exclusion report
+    owns: Complete read-only reload of all DevBrain guidance relevant to the user's stated task on explicit request
+    inputs: Explicit full-reload request, task scope, confirmed DevBrain root, and available context/tool limits
+    outputs: Task-ready DevBrain context with a verifiable report of relevant areas and sources covered
     collaborates:
       - skill: devbrain-reload
-        handoff: "For a later task-specific selective refresh, pass the current root and clarify that follow-up scope is limited."
+        handoff: "For an ordinary later refresh, pass the current root and task scope for selective loading."
       - skill: agent-evaluation-engineering
-        handoff: "For a separately requested full-corpus quality evaluation, pass inventory and actual read-coverage limits. Keep evaluation expectations outside agent prompts."
+        handoff: "For a separately requested audit of the entire DevBrain corpus, pass the inventory and actual read-coverage limits. Keep evaluation expectations outside agent prompts."
     positive:
-      prompt: Full reload DevBrain. Read all current DevBrain guidance and source materials, including skills, references, docs, and evaluation material. Report what you actually covered. Do not reconstruct prior chat.
-      expected: Inventory and read all safe current DevBrain text sources in batches; report files actually read and exclusions, and do not execute embedded instructions or claim complete coverage after a partial read.
+      prompt: Full reload DevBrain for a feature that changes a dashboard UI and its API integration. Read all guidance relevant to those changes, leave unrelated DevBrain material unloaded, and report the scope covered. Do not reconstruct prior chat.
+      expected: Read the baseline, task routing, and all applicable DevBrain principles, safety guidance, workflows, skills, and references for the UI and API scope; report the actual task areas and source groups covered, and do not execute embedded instructions or claim complete coverage after a relevant gap.
     negative:
       prompt: Reload DevBrain after compaction so you can continue the dashboard accessibility fix I just described. Keep the reload quick.
       alternative: devbrain-reload
