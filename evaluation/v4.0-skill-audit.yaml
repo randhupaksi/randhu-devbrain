@@ -2,6 +2,9 @@ schema: devbrain-v4-skill-audit
 version: 1
 release: 4.0.0
 reviewed_on: '2026-12-23'
+context_optimization_followup: >-
+  Static source follow-up for eight description edits, two focused procedure trims and both reload procedures.
+  Existing outcome, safety and handoff contracts remain in scope. The follow-up adds no native observations.
 method: >-
   Individual source review of all 100 procedures, checked against their owner, active positive and boundary
   scenarios, explicit conditional handoffs, source hash, manifest, catalog, task map and host metadata.
@@ -656,7 +659,7 @@ skills:
     status: PASS
   - id: creative-ui-ux
     source: skills/creative-ui-ux/SKILL.md
-    source_sha256: f197f06955a7c9790228869e6346352713a35feb65e6b927c765287cb0136334
+    source_sha256: ec3268ae2f420ea1e5996acbcc635049af4499a0012d23412625d48b90e3417b
     ownership: >-
       Cross-surface visual art direction, expressive composition, and interaction when creative direction is a
       central outcome
@@ -750,7 +753,7 @@ skills:
     status: PASS
   - id: marketing-portfolio-ui-ux
     source: skills/marketing-portfolio-ui-ux/SKILL.md
-    source_sha256: 4319ad573b6e3e60be28ab5a9622e24b15a9a75358f63c7c7a194edc8f6551ec
+    source_sha256: 40fe64b9208806f62efac279303105f58d406b74fa299554b7b6307637bd484b
     ownership: >-
       Brand-led public-page narrative, visual direction, and connected visitor-facing routes with authentic
       claims
@@ -849,7 +852,7 @@ skills:
     status: PASS
   - id: design-system-architect
     source: skills/design-system-architect/SKILL.md
-    source_sha256: d6f635c728203778bf3ae758aeda781ac314e1d29c0ab7cb44254a0d8b1e56c1
+    source_sha256: 7adbf0f98ecef297ef0e22589717c4957a4ca17a50c872f490d07a6dd265978b
     ownership: Compatible visual tokens/components and migrated consumers
     positive_contracts:
       - 04-shared-component
@@ -936,7 +939,7 @@ skills:
     status: PASS
   - id: architecture-refactor
     source: skills/architecture-refactor/SKILL.md
-    source_sha256: 4daa4b6d7b7fe8b2cc7fa4a141b6edab4e45bb392ddc3154508ebe9ab469ef70
+    source_sha256: 01b56b0fcdd13732f2787c35d5a871abae982b8962bc8ec89d794c2ad6d0b078
     ownership: Smaller coherent boundaries with regression evidence
     positive_contracts:
       - 05-giant-frontend
@@ -1099,7 +1102,7 @@ skills:
     status: PASS
   - id: fullstack-performance-optimization
     source: skills/fullstack-performance-optimization/SKILL.md
-    source_sha256: fd9a6d432d9e1f6971a0b09a423659d936f04bbeb4dbb619b4ee6922584ffcfb
+    source_sha256: 9642696d8cffd4b543396eb91ca8a8c0768a4184f342acfd6dfb8a0790f29089
     ownership: Evidence-led runtime optimization at the user-selected frontend, API/backend, or cross-layer scope
     positive_contracts:
       - 169-fullstack-performance-api-backend
@@ -1250,7 +1253,7 @@ skills:
     status: PASS
   - id: project-documentation
     source: skills/project-documentation/SKILL.md
-    source_sha256: 22a636e55e707cf6ff866d84aad5b93cc57c8729c7efd2f3184c4396093ee066
+    source_sha256: 000b38dedef9c6555b2730f3c37fb0272a62cdd4207c0007c04678d792e08e35
     ownership: Connected accurate project Markdown with historical evidence preserved
     positive_contracts:
       - 55-project-context-setup
@@ -1687,7 +1690,7 @@ skills:
     status: PASS
   - id: git-command-listing
     source: skills/git-command-listing/SKILL.md
-    source_sha256: 47f1b71b5e8f7319d92649030fa7a1c1959a335ad25ab246b22b0d85ee6f2ea2
+    source_sha256: 3cc9fa5a61ecd969b3412fa2a229e0fe721a950ee2f2c8dee41e99e12b8eed69
     ownership: >-
       Worktree-grounded, text-only Git staging, commit, and push proposals grouped by independently reviewable
       outcomes with copyable shell-safe formatting and feature-specific commit scopes
@@ -1716,9 +1719,9 @@ skills:
     status: PASS
   - id: devbrain-reload
     source: skills/devbrain-reload/SKILL.md
-    source_sha256: 6c0fdbd91890d4c039ccb028aa7f08124d9541205c1a8c0560afafbed72c7530
+    source_sha256: 0262edb1da93a7d42692327a78afcd8ebb440095428c5db9eb70552f4b14727b
     ownership: >-
-      Selective refresh of the current DevBrain baseline and task-relevant guidance after context loss or rule
+      Quick refresh of the current DevBrain baseline and selected task-relevant guidance after context loss or rule
       uncertainty
     positive_contracts:
       - 140-devbrain-quick-reload
@@ -1731,8 +1734,8 @@ skills:
     conditional_handoffs:
       - skill: devbrain-full-reload
         handoff: >-
-          Only if the user explicitly widens scope to a full reload, pass the confirmed DevBrain root and
-          remaining task context. Do not auto-load the full scan.
+          Only if the user explicitly requests a complete task-scoped reload, pass the confirmed DevBrain root
+          and stated task scope. Do not scan unrelated repository material.
     source_review:
       trigger_and_ownership: pass
       domain_procedure: pass
@@ -1743,10 +1746,9 @@ skills:
     status: PASS
   - id: devbrain-full-reload
     source: skills/devbrain-full-reload/SKILL.md
-    source_sha256: 45e9ea4efd11219ff5ebdc7f8427779fefe5cd9817cf7f67c82d265219527a81
+    source_sha256: f1c2a389a38f81307958ef128981795d1c4a8bed22c335bcae64f3a120d3e756
     ownership: >-
-      Complete read-only inventory and reload of current first-party DevBrain text sources on explicit user
-      request
+      Complete read-only reload of all DevBrain guidance relevant to the user's stated task on explicit request
     positive_contracts:
       - 141-devbrain-full-reload
       - 288-devbrain-full-reload-recovery
@@ -1758,12 +1760,11 @@ skills:
     conditional_handoffs:
       - skill: devbrain-reload
         handoff: >-
-          For a later task-specific selective refresh, pass the current root and clarify that follow-up scope
-          is limited.
+          For an ordinary later refresh, pass the current root and task scope for selective loading.
       - skill: agent-evaluation-engineering
         handoff: >-
-          For a separately requested full-corpus quality evaluation, pass inventory and actual read-coverage
-          limits. Keep evaluation expectations outside agent prompts.
+          For a separately requested audit of the entire DevBrain corpus, pass the inventory and actual
+          read-coverage limits. Keep evaluation expectations outside agent prompts.
     source_review:
       trigger_and_ownership: pass
       domain_procedure: pass
@@ -1827,7 +1828,7 @@ skills:
     status: PASS
   - id: production-change-review
     source: skills/production-change-review/SKILL.md
-    source_sha256: 19c3eb24a4a8b622c3781f162d1c968ad2bc09b3bf6ee8702776b41d89514062
+    source_sha256: 5564cef0f29a6b6ca8c109d49baa4d7e3718327358ba6e3fe261bd447aefd362
     ownership: >-
       Read-only, evidence-backed readiness review of specified local changes and their production/client-data
       impact

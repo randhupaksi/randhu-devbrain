@@ -77,7 +77,20 @@ check(
   catalog.skills.every((s) => s.positive && s.negative),
   'Every owner has positive and boundary route examples',
 );
-const routes = read('runtime/task-map.md').replaceAll('\r\n', '\n');
+const routingIndex = read('runtime/task-map.md');
+const routePaths = [...routingIndex.matchAll(/\]\((routes\/[^)]+\.md)\)/g)].map(
+  ([, file]) => 'runtime/' + file,
+);
+const routes = routePaths.map((file) => read(file).replaceAll('\r\n', '\n')).join('\n');
+check(routePaths.length === new Set(routePaths).size, 'Route pages are linked once');
+check(
+  routePaths.length === 13 && !routingIndex.includes('skills/catalog.yaml'),
+  'The routing index links four general routes and nine web families without the maintenance catalog',
+);
+check(
+  routePaths.every((file) => routingIndex.length + read(file).length < 10000),
+  'One routing path stays below the routing text budget',
+);
 const web = catalog.skills.filter((s) => s.family);
 const smoke = yaml.load(read('evaluation/smoke-suite.yaml')).cases;
 check(actual.length === 100 && web.length === 51, 'Retain the complete 4.0 portfolio');
@@ -208,10 +221,7 @@ for (const s of catalog.skills) {
     s.inputs.length > 20 && s.outputs.length > 20,
     s.id + ' defines incoming/outgoing artifacts',
   );
-  check(
-    read('runtime/task-map.md').includes('`' + s.id + '`'),
-    s.id + ' is reachable through selective routing',
-  );
+  check(routes.includes('`' + s.id + '`'), s.id + ' is reachable through selective routing');
   check(
     scenarios.some((c) => c.skills_active.includes(s.id)),
     s.id + ' has at least one positive routing contract',
@@ -286,6 +296,7 @@ const simple = scenarios.find((s) => s.id === '99-observability-debugging-bounda
 const gitList = scenarios.find((s) => s.id === '12-git-list');
 const git = scenarios.find((s) => s.id === '101-ci-cd-release-engineering-boundary');
 const gitBoundary = scenarios.find((s) => s.id === '135-git-command-listing-boundary');
+const gitListingText = read('skills/git-command-listing/SKILL.md');
 check(
   simple.skills_active.length === 0,
   'Routine syntax repair does not invoke architecture refactoring',
@@ -298,17 +309,24 @@ check(
     read('evaluation/fixtures/git-list/PROJECT.md').includes(
       'two independently completed outcomes',
     ) &&
-    read('skills/git-command-listing/SKILL.md').includes(
+    gitListingText.includes(
       'A broad project area, release, milestone, PR, or umbrella task is not by itself one commit outcome',
     ) &&
-    read('skills/git-command-listing/SKILL.md').includes(
+    gitListingText.includes(
       'Give separate outcomes their own scopes',
     ) &&
-    read('skills/git-command-listing/SKILL.md').includes(
+    gitListingText.includes(
       'exactly one `git add --` command containing all exact paths for that group',
     ) &&
-    gitList.expected_validation.includes('use exactly one git add command per commit group'),
-  'Git listing separates independent outcomes inside a shared broad theme',
+    gitListingText.includes(
+      'Use direct `git add -- ...` and `git commit -m ...` commands. Do not prefix these subcommands with `git -C` or `git -c`',
+    ) &&
+    gitListingText.includes('Push-Location') &&
+    gitListingText.includes('Pop-Location') &&
+    !/^\s*git\s+-[Cc]\s/m.test(gitListingText) &&
+    gitList.expected_validation.includes('use exactly one git add command per commit group') &&
+    gitList.expected_validation.includes('use direct git add and git commit commands without git -C'),
+  'Git listing separates outcomes and uses direct Git commands from each repository root',
 );
 check(
   git.skills_active.includes('git-command-listing') &&
@@ -371,8 +389,10 @@ check(
 check(
   reloadFull?.skills_active.includes('devbrain-full-reload') &&
     reloadFull.skills_unnecessary.includes('devbrain-reload') &&
-    reloadFull.prompt.toLowerCase().includes('full reload'),
-  'Full DevBrain reload is explicit and discoverable',
+    reloadFull.prompt.toLowerCase().includes('full reload') &&
+    reloadFull.prompt.toLowerCase().includes('relevant') &&
+    !reloadFull.prompt.toLowerCase().includes('all current devbrain guidance and source materials'),
+  'Full DevBrain reload is explicit, task-scoped, and discoverable',
 );
 check(
   reloadBoundary?.skills_active.length === 0 &&

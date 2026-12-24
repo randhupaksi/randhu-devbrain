@@ -255,7 +255,7 @@ mutateYaml(
   'Evidence-driven calibration',
 );
 removeText(
-  'runtime/task-map.md',
+  'runtime/routes/project-workflow.md',
   '| Create, update, or organize project Markdown documentation | Select relevant references from the skill; use `workflows/project-context-setup.md` and `project-templates/README.md` only for instruction/context files | `project-documentation`; an audit or discussion stays read-only |',
   'Project-context maintenance task route',
 );

@@ -91,6 +91,11 @@ for (const f of files)
     ) || f.endsWith('.env.example'),
     'Secret/data-like file ' + f,
   );
+const routingIndex = docs.get('runtime/task-map.md') || '';
+const routePaths = [...routingIndex.matchAll(/\]\((routes\/[^)]+\.md)\)/g)].map(
+  ([, file]) => 'runtime/' + file,
+);
+const routingText = [routingIndex, ...routePaths.map((file) => docs.get(file) || '')].join('\n');
 const manifest = parsed.get('devbrain.yaml');
 check(
   docs
@@ -155,10 +160,7 @@ const contextWorkflow = docs.get('workflows/context-reconciliation.md') || '';
 const multiBriefWorkflow = docs.get('workflows/multi-brief-coordination.md') || '';
 const commands = parsed.get('prompts/commands.yaml')?.commands || {};
 check(!!docs.get('workflows/session-continuity.md'), 'Session continuity workflow exists');
-check(
-  (docs.get('runtime/task-map.md') || '').includes('workflows/session-continuity.md'),
-  'Session continuity task route',
-);
+check(routingText.includes('workflows/session-continuity.md'), 'Session continuity task route');
 check(
   commands.handoff?.mode === 'read_only' &&
     commands.handoff?.approval === 'none' &&
@@ -172,10 +174,7 @@ check(
   'Resume preserves task authorization and selective routing',
 );
 check(multiBriefWorkflow.length > 0, 'Multi-brief coordination workflow exists');
-check(
-  (docs.get('runtime/task-map.md') || '').includes('workflows/multi-brief-coordination.md'),
-  'Multi-brief task route',
-);
+check(routingText.includes('workflows/multi-brief-coordination.md'), 'Multi-brief task route');
 check(
   (docs.get('workflows/standard-task.md') || '').includes(
     'Keep ordinary subtasks of one outcome within this workflow.',
@@ -208,7 +207,7 @@ check(
 );
 check(contextWorkflow.length > 0, 'Context reconciliation workflow exists');
 check(
-  (docs.get('runtime/task-map.md') || '').includes('workflows/context-reconciliation.md'),
+  routingText.includes('workflows/context-reconciliation.md'),
   'Context reconciliation task route',
 );
 const contextCommand = parsed.get('prompts/commands.yaml')?.commands?.['context-check'];
@@ -220,7 +219,7 @@ check(
 );
 const projectContextWorkflow = docs.get('workflows/project-context-setup.md') || '';
 const projectTemplateGuide = docs.get('project-templates/README.md') || '';
-const projectTaskMap = docs.get('runtime/task-map.md') || '';
+const projectTaskMap = docs.get('runtime/routes/project-workflow.md') || '';
 check(projectContextWorkflow.length > 0, 'Project-context setup workflow exists');
 check(
   projectTaskMap.includes('workflows/project-context-setup.md') &&
@@ -244,8 +243,8 @@ check(
   ),
   'Project context stays project-scoped',
 );
-for (const m of (docs.get('runtime/task-map.md') || '').matchAll(
-  /\x60((?:core|workflows|safety|prompts)\/[^\x60]+)\x60/g,
+for (const m of routingText.matchAll(
+  /\x60((?:core|workflows|safety|prompts|project-templates|skills|evaluation)\/[^\x60]+)\x60/g,
 ))
   check(fs.existsSync(path.join(root, m[1])), 'Route ' + m[1]);
 check(

@@ -1,20 +1,19 @@
 ---
 name: git-command-listing
-description: Inspect a worktree and draft one copyable, shell-safe block of text-only Git add, commit, and push commands grouped by independent outcomes even when they share a broad theme, with specific Conventional Commit scopes. Use when the user asks for a split Git command list; a single commit subject or an execution request has a different outcome.
+description: Draft shell-safe, text-only Git add, commit and push commands grouped by reviewable outcomes with specific Conventional Commit scopes. For split command lists, not a single subject or Git execution.
 metadata:
   short-description: Draft copyable, feature-scoped Git commands
 ---
 
 # Git Command Listing
 
-Prepare an accurate, reviewable command list from the current repository state. The deliverable is text; this skill never performs Git mutations.
+Draft a reviewable command list from current repository evidence. Leave files, the index, refs and history untouched.
 
 ## Inspect the current state
 
 - Confirm the repository root and inspect the branch/upstream, `git status --short --branch`, staged changes, unstaged changes, and relevant untracked files before proposing paths.
 - Read diffs as needed to understand behavior and separate changes. Do not infer file contents or include ignored, unrelated, secret-bearing, or unidentified user changes.
 - Preserve the index. A `git commit` includes every currently staged change, not only paths named in the latest `git add`. If unrelated or unidentified files are already staged, call that out and do not present a commit command as isolated from them.
-- Do not change files, the index, refs, or history while preparing the list.
 
 ## Split changes into commits
 
@@ -34,11 +33,18 @@ Prepare an accurate, reviewable command list from the current repository state. 
 
 For every group, show a numbered, human-readable feature/change name, a short outcome summary when useful, exactly one `git add --` command containing all exact paths for that group, and one specific English Conventional Commit subject in `type(scope): outcome` form. Use imperative outcome wording. Do not spread one commit group across multiple `git add` commands merely to shorten the line; a long but valid path list stays in one command. Split it only if the user's shell command-length limit requires it, and explain that constraint.
 
+### Git command style and repository location
+
+- Use direct `git add -- ...` and `git commit -m ...` commands. Do not prefix these subcommands with `git -C` or `git -c`; the command list should not require a follow-up instruction to replace those forms.
+- Run each command from the root of the repository it affects, and express staged paths relative to that repository root. If the current directory is already that root, do not add navigation commands.
+- When a command block spans repositories, group all commits for each repository inside one shell-native location block, then return to the starting directory before the next repository. Use `Push-Location`/`Pop-Location` in PowerShell, `pushd`/`popd` in `cmd.exe`, or a subshell that enters the repo in POSIX shells. Keep the Git commands themselves as ordinary `git add`, `git commit`, and `git push` commands.
+- Put pushes after all commit groups. Include one push from each affected repository when the listing spans multiple repositories; use only an observed upstream and report uncertainty instead of guessing.
+
 The scope inside the parentheses must name the concrete product capability, feature, subdomain, or configuration responsibility evidenced by the diff. Prefer a specific lower-case kebab-case scope such as `student-enrollment`, `referral-invites`, `ui-interaction-feedback`, `mobile-touch-actions`, `responsive-layout`, `admin-usage-analytics`, or `ci-dependency-cache`. Give separate outcomes their own scopes; do not use one broad scope such as `ui`, `dashboard`, `frontend`, or `skill-system` to cover unrelated groups. Do not use only a repository/app name, folder name, or generic technical surface/layer such as `api` or `backend` when the affected capability can be named. A change spanning UI and API keeps the feature scope. Follow project conventions where they do not conflict with the user's explicit preference for a specific scope.
 
-Put the complete command listing in one fenced code block for the user's shell. Inside the block, include only shell comment headings, blank lines, exact Git commands, and no explanatory prose or Markdown headings. Use `# 1. <change name>` for PowerShell and POSIX shells such as Git Bash; use `REM 1. <change name>` for `cmd.exe`. Each group contains its `git add --` and `git commit -m` lines. Put the single `git push` after all groups. This lets a user copy the block without the section labels being interpreted as commands.
+Put the complete command listing in one fenced code block for the user's shell. Inside the block, include only shell comment headings, blank lines, repository-location commands when needed, and exact Git commands; add no explanatory prose or Markdown headings. Use `# 1. <change name>` for PowerShell and POSIX shells such as Git Bash; use `REM 1. <change name>` for `cmd.exe`. Each group contains its `git add --` and `git commit -m` lines. Put pushes after all groups as described above. This lets a user copy the block without section labels being interpreted as commands.
 
-Use exact paths from the worktree. Quote paths when needed for the user's shell. Never use `git add .`, `git add -A`, broad wildcards, generic subjects such as `update dashboard`, or a guessed branch/remote. After all commit groups, show one `git push` as text; if the upstream is unknown, say so rather than inventing a remote or branch.
+Use exact paths from the worktree. Quote paths when needed for the user's shell. Never use `git add .`, `git add -A`, broad wildcards, generic subjects such as `update dashboard`, or a guessed branch/remote. After all commit groups, show one `git push` from each affected repository as text; if an upstream is unknown, say so rather than inventing a remote or branch.
 
 Example shape:
 
@@ -51,8 +57,32 @@ git commit -m "feat(admin-usage-analytics): add date-range filtering"
 git add -- ".github/workflows/quality.yml" "package.json" "package-lock.json"
 git commit -m "ci(dependency-cache): cache package installs"
 
-# Push all completed commits
+# Push completed commits from this repository
 git push
+```
+
+For a workspace with two repositories, use location commands around the direct Git commands. This PowerShell example keeps each path relative to the repository being staged:
+
+```powershell
+# 1. Add scoped API reads
+Push-Location ".\qplus-api"
+git add -- "internal/modules/kyc/dashboard.go" "internal/modules/kyc/dashboard_summary_test.go"
+git commit -m "feat(kyc-operations): add scoped dashboard reads"
+Pop-Location
+
+# 2. Render dashboard summaries
+Push-Location ".\qplus-dashboard"
+git add -- "src/features/dashboard/KycWidgets.tsx" "src/features/dashboard/kyc-queries.ts"
+git commit -m "feat(dashboard-kyc): render scoped summaries"
+Pop-Location
+
+# Push completed commits from each repository
+Push-Location ".\qplus-api"
+git push
+Pop-Location
+Push-Location ".\qplus-dashboard"
+git push
+Pop-Location
 ```
 
 Replace example paths and outcomes with observed changes. If the user asks only for one commit message, provide only the subject and do not activate this broader workflow. If the user explicitly asks to execute Git operations, stop using this listing workflow and apply the separate safety and authorization rules for each operation; skill invocation itself grants no permission.

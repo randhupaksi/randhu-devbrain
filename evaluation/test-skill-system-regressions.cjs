@@ -17,6 +17,7 @@ for (const name of [
   'evaluation/fixtures/fullstack-performance/PROJECT.md',
   'skills',
   'runtime/task-map.md',
+  'runtime/routes',
   'workflows/impact-to-evidence.md',
   'evaluation/repeatability.cjs',
   'evaluation/test-repeatability.cjs',
@@ -72,7 +73,8 @@ corrupt('devbrain.yaml', (t) =>
     v.skills = v.skills.filter((name) => name !== 'api-contracts');
   }),
 );
-corrupt('runtime/task-map.md', (t) => t.replaceAll('`api-contracts`', 'api-contracts'));
+corrupt('runtime/routes/backend-data.md', (t) => t.replaceAll('`api-contracts`', 'api-contracts'));
+corrupt('runtime/task-map.md', (t) => t.replace(/^.*\(routes\/backend-data\.md\).*\n/m, ''));
 corrupt('evaluation/scenarios.yaml', (t) =>
   ymut(t, (v) => {
     v.scenarios.find((s) => s.id === '99-observability-debugging-boundary').skills_active = [
@@ -109,6 +111,12 @@ corrupt('evaluation/smoke-suite.yaml', (t) =>
 );
 corrupt('skills/react-effects/SKILL.md', (t) =>
   t.replace('`frontend-state-management`', '`api-contracts`'),
+);
+corrupt('skills/git-command-listing/SKILL.md', (t) =>
+  t.replace(
+    'Use direct `git add -- ...` and `git commit -m ...` commands. Do not prefix these subcommands with `git -C` or `git -c`',
+    'Use `git -C` before each Git subcommand',
+  ),
 );
 assert.equal(invoke().status, 0, 'Restored fixture passes');
 console.log(
