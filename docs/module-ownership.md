@@ -20,7 +20,7 @@ This map describes the Markdown and YAML sources for DevBrain 4.0.0.
 | MCP tool contracts and agent comparisons | `mcp-server-engineering` and `agent-evaluation-engineering` |
 | Feature-grouped, text-only Git command proposals | `skills/git-command-listing/SKILL.md`; `safety/policy.md` retains mutation authorization |
 | Selective DevBrain context reload | `skills/devbrain-reload/SKILL.md`; `runtime/session-baseline.md` remains the normal entrypoint |
-| Explicit full DevBrain source reload | `skills/devbrain-full-reload/SKILL.md`; reports actual coverage and exclusions |
+| Explicit full task-scoped DevBrain reload | `skills/devbrain-full-reload/SKILL.md`; reports relevant areas and source coverage |
 | Read-only project context readiness | `skills/project-readiness-audit/SKILL.md`; source-backed facts, gaps, and task blockers |
 | Read-only cross-layer change impact | `skills/change-impact-analysis/SKILL.md`; evidence-linked consumers, contracts, and validation needs |
 | Read-only production change readiness and client/data impact | `skills/production-change-review/SKILL.md`; scoped diff evidence, bounded release status, and explicit unknowns |
@@ -30,7 +30,7 @@ This map describes the Markdown and YAML sources for DevBrain 4.0.0.
 | Third-party software trust decisions | `safety/software-supply-chain.md` |
 | Product context and project facts | Project `AGENTS.md`/`CLAUDE.md`; optional files under `project-templates/` |
 | Prompt shortcuts and routing | `prompts/commands.yaml`; `runtime/task-map.md` |
-| Specialist ownership, artifacts, and conditional handoffs | `skills/catalog.yaml`; `runtime/skill-selection.md` |
+| Specialist maintenance inventory and runtime ownership decisions | `skills/catalog.yaml` for maintenance; `runtime/skill-selection.md` and `runtime/routes/ownership-boundaries.md` for runtime |
 | Host integration | `adapters/` templates; `install/` implementation and documentation |
 | Evaluation contracts and observed evidence | `evaluation/`; dated release reports in `docs/` |
 

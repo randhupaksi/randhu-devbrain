@@ -2,9 +2,11 @@
 
 DevBrain 4.0.0 packages 100 skills. The [web portfolio](v4.0-web.md) maps the 51 additions to nine families. Each of the 100 catalog records includes a positive request and a neighboring request that should route elsewhere. The [task map](../runtime/task-map.md) remains the entry point for selective loading.
 
+For a plain-language walkthrough, see [Use DevBrain](user-guide.md). For the evidence behind routing coverage and host behavior, see [effectiveness and evidence](effectiveness-and-evidence.md).
+
 ## Ownership and collaboration
 
-The [catalog](../skills/catalog.yaml) is the maintenance owner of each skill's responsibility, input/output artifact and conditional collaborators. [Task routing](../runtime/task-map.md) selects an owner; [skill selection](../runtime/skill-selection.md) resolves mixed outcomes. The baseline remains the sole startup module and is unchanged by this expansion. A skill remains usable when installed alone: collaborator names are optional suggestions, not imports or required tools.
+The [catalog](../skills/catalog.yaml) is the maintenance owner of each skill's responsibility, input/output artifact and conditional collaborators. [Task routing](../runtime/task-map.md) selects an owner; [skill selection](../runtime/skill-selection.md) resolves mixed outcomes. The baseline remains the sole startup module. A skill remains usable when installed alone: collaborator names are optional suggestions, not imports or required tools.
 
 | Area | Skills |
 |---|---|
@@ -38,9 +40,9 @@ Skill discovery depends on the host and its exposed metadata. Codex CLI 0.176.0 
 
 The routing policy is shared, but availability is not synchronized merely because one device's repository changed. Each Codex or Claude installation must load a compatible DevBrain baseline, task map, and relevant skill files; use a fresh host session after installing or updating them. The policy improves selection cues but cannot guarantee identical native behavior across host versions or devices. Record actual host behavior separately from source and installer checks.
 
-This keeps the 100-skill working inventory usable without adding all 100 instructions to every session. The reload skills have separate activation boundaries: `devbrain-reload` stays selective, while `devbrain-full-reload` reads all current DevBrain source material only on explicit request.
+This keeps the 100-skill working inventory usable without adding all 100 instructions to every session. The reload skills have separate activation boundaries: `devbrain-reload` refreshes the baseline and selected task guidance, while `devbrain-full-reload` fully loads all DevBrain guidance relevant to the stated task. It leaves unrelated source material unloaded. A request to read or audit the entire DevBrain corpus is a separate evaluation task.
 
-For genuinely mixed work, the catalog's collaborator entry names the artifact to hand off. A useful handoff includes accepted facts, relevant source locations, constraints that must survive, open decisions, the artifact produced, and verification actually performed. The receiving skill owns its distinct result. Skill names do not grant permission, trigger external operations, or require a fixed sequence.
+For genuinely mixed work, the selected skill's conditional handoffs describe artifacts to share. A useful handoff includes accepted facts, relevant source locations, constraints that must survive, open decisions, the artifact produced, and verification actually performed. The receiving skill owns its distinct result. Skill names do not grant permission, trigger external operations, or require a fixed sequence.
 
 | Example request | Primary owner | Add another owner when... |
 |---|---|---|
@@ -55,7 +57,7 @@ For genuinely mixed work, the catalog's collaborator entry names the artifact to
 | Assess a candidate external CLI | `technical-research` with the supply chain guide | A selected package then needs a compatibility transition |
 | Review a local change before production and assess its data impact | `production-change-review` | A separate broad impact map, migration design, or pipeline/rollout implementation is requested |
 
-The [skill selection guide](../runtime/skill-selection.md) and [catalog](../skills/catalog.yaml) are the detailed routing owners. This table gives orientation examples and does not override project evidence. Context recovery has two distinct owners: ordinary reload is selective, while full-source reload requires explicit user wording. Neither restores prior chat history. See the [3.8 reload guide](v3.8-context-reload.md).
+The [skill selection guide](../runtime/skill-selection.md) links detailed runtime ownership boundaries. The catalog is for maintenance. This table gives orientation examples and does not override project evidence. Context recovery has two distinct owners: ordinary reload is selective, while a requested full reload completes the task-relevant DevBrain guidance. Neither restores prior chat history. See the [3.8 reload guide](v3.8-context-reload.md) for the historical full-corpus definition used at that release.
 
 ## Strengthening the original nine
 
@@ -74,7 +76,7 @@ The installer reads all 100 managed skill IDs directly from the manifest. Simula
 1. Confirm a recurring outcome has a distinct owner and is not already covered by a skill, core module, workflow, or safety guide.
 2. Define its activation description, responsibility, required inputs, reviewable output, and nearest boundary cases before writing its instructions.
 3. Keep the entrypoint self-contained and portable. Put substantial conditional procedures in a reference linked from the skill. Avoid dependencies on repository-relative files at runtime.
-4. Connect the new or changed owner to `skills/catalog.yaml` and `runtime/task-map.md`. Add conditional handoffs in `runtime/skill-selection.md` only where the artifact boundary helps selection.
+4. Connect the owner to `skills/catalog.yaml` and its route page under `runtime/routes/`. Update the routing index when a new page is needed. Add an ownership boundary when it helps resolve a recurring routing choice.
 5. Update the manifest and host metadata. Installer tests check the installed trees against source directories. Keep the session baseline focused; a new specialist does not automatically belong in `always_load`.
 6. Add positive and boundary evaluation cases with synthetic evidence. Check that an adjacent skill owns the boundary prompt and that unrelated tasks do not activate this skill.
 7. Update the current documentation index, ownership map and release evidence. Run repository, skill-system and simulated installer checks, then record native behavior separately when observed.
