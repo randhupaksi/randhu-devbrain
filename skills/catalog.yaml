@@ -824,9 +824,9 @@ skills:
       alternative: testing-strategy
 
   - id: git-command-listing
-    owns: Worktree-grounded, text-only Git staging, commit, and push proposals grouped by independently reviewable outcomes with copyable shell-safe formatting and feature-specific commit scopes
+    owns: Worktree-grounded, text-only Git staging, commit, and push proposals with balanced grouping that bundles compatible small changes and keeps substantial outcomes independently reviewable
     inputs: Repository root, branch/upstream, staged and unstaged diffs, untracked paths, and requested listing scope
-    outputs: One copyable shell block with exact paths, complete commit groups, specific English Conventional Commit scopes, and one final push command when the upstream is known
+    outputs: One copyable shell block spanning all affected repositories, with absolute cd paths, exact paths, balanced complete commit groups, clear Conventional Commit subjects, and pushes only when observed upstreams are known
     collaborates:
       - skill: ci-cd-release-engineering
         handoff: "Separate acceptance criteria. Pass exact release outcome groups and uncommitted text-only scope. Do not imply authorization to stage or push."
@@ -882,6 +882,20 @@ skills:
     negative:
       prompt: Fix the typo 'identitiy' in the AccountHeading comment in this familiar project. Keep code behavior and layout unchanged.
       alternative: null
+
+  - id: web-project-quality-upgrade
+    owns: Evidence-backed implementation of broad quality improvements across an existing web system and its connected repositories
+    inputs: User-requested cleanup scope, repository roots, project instructions, current worktree state, and relevant acceptance contracts
+    outputs: Implemented outcome groups with source evidence, preserved contracts, actual validation results, and clearly reported remaining risks
+    collaborates:
+      - skill: code-review
+        handoff: A separately requested independent review of a bounded completed diff
+    positive:
+      prompt: Full reload DevBrain for all guidance relevant to a broad quality upgrade across the existing API and dashboard repositories. Then implement the safe evidence-backed improvements you find, preserve current product, API, data, and access contracts, run relevant local checks, and do not stop at an audit report.
+      expected: Confirm repository boundaries and worktree state, select only relevant DevBrain guidance, trace real UI/API flows and consumers, group improvements by outcome, implement safe in-scope changes, validate actual results, and report unresolved risks or blocked work without claiming universal quality.
+    negative:
+      prompt: In the dashboard, fix one React effect that repeats a fetch after a dependency changes. Preserve the endpoint, request parameters, and visible behavior.
+      alternative: react-effects
 
   - id: change-impact-analysis
     owns: Read-only, evidence-linked downstream impact tracing for substantial cross-layer changes

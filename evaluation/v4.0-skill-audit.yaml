@@ -1,12 +1,15 @@
 schema: devbrain-v4-skill-audit
 version: 1
 release: 4.0.0
-reviewed_on: '2026-12-23'
+reviewed_on: '2026-12-25'
+source_followup: >-
+  The stable 4.0.0 release remains 100 skills and 387 contracts. This current-source follow-up adds
+  web-project-quality-upgrade and four routing contracts; it makes no new native behavior claim.
 context_optimization_followup: >-
   Static source follow-up for eight description edits, two focused procedure trims and both reload procedures.
   Existing outcome, safety and handoff contracts remain in scope. The follow-up adds no native observations.
 method: >-
-  Individual source review of all 100 procedures, checked against their owner, active positive and boundary
+  Individual source review of all 101 procedures, checked against their owner, active positive and boundary
   scenarios, explicit conditional handoffs, source hash, manifest, catalog, task map and host metadata.
 claims_and_limits:
   source_review: >-
@@ -16,17 +19,17 @@ claims_and_limits:
     Scenario and structural checks verify package consistency. They do not prove a native host selected or
     executed a skill correctly.
   native_behavior: >-
-    No new native host run for all 100 skills is claimed. The earlier 12 guided Codex samples remain a limited
+    No new native host run for all 101 skills is claimed. The earlier 12 guided Codex samples remain a limited
     observation and do not establish implicit discovery, negative routing accuracy or repeatability.
   external_links: >-
     Local reference paths and external link form were checked. Only the Nuxt, Django and Laravel links were
     rechecked against current official documentation during this audit.
 summary:
-  skills: 100
-  scenario_contracts: 387
+  skills: 101
+  scenario_contracts: 391
   minimum_positive_contracts: 2
   minimum_boundary_contracts: 2
-  conditional_handoff_edges: 195
+  conditional_handoff_edges: 196
   all_skill_sources_represented: true
   skills_with_one_boundary_contract: []
 skills:
@@ -470,9 +473,11 @@ skills:
     positive_contracts:
       - 96-code-review
       - 279-code-review-recovery
+      - 389-web-project-quality-upgrade-independent-review
     boundary_contracts:
       - 97-code-review-boundary
       - 337-git-release-handoff
+      - 391-web-project-quality-upgrade-readonly-boundary
     conditional_handoffs:
       - skill: application-security-review
         handoff: reachable suspected vulnerability needing focused threat analysis
@@ -1690,10 +1695,10 @@ skills:
     status: PASS
   - id: git-command-listing
     source: skills/git-command-listing/SKILL.md
-    source_sha256: 3cc9fa5a61ecd969b3412fa2a229e0fe721a950ee2f2c8dee41e99e12b8eed69
+    source_sha256: 92dd83afe942683f38d13440f1b2e820e6a7fa987ad0223c02dbd000fc2e9389
     ownership: >-
-      Worktree-grounded, text-only Git staging, commit, and push proposals grouped by independently reviewable
-      outcomes with copyable shell-safe formatting and feature-specific commit scopes
+      Worktree-grounded, text-only Git staging, commit, and push proposals with balanced grouping that bundles
+      compatible small changes and keeps substantial outcomes independently reviewable
     positive_contracts:
       - 12-git-list
       - 101-ci-cd-release-engineering-boundary
@@ -1731,6 +1736,7 @@ skills:
       - 142-devbrain-reload-boundary
       - 288-devbrain-full-reload-recovery
       - 338-devbrain-evaluation-handoff
+      - 388-web-project-quality-upgrade
     conditional_handoffs:
       - skill: devbrain-full-reload
         handoff: >-
@@ -1753,6 +1759,7 @@ skills:
       - 141-devbrain-full-reload
       - 288-devbrain-full-reload-recovery
       - 338-devbrain-evaluation-handoff
+      - 388-web-project-quality-upgrade
     boundary_contracts:
       - 140-devbrain-quick-reload
       - 142-devbrain-reload-boundary
@@ -1780,15 +1787,39 @@ skills:
     positive_contracts:
       - 143-project-readiness-audit
       - 153-reference-parity-evidence-map
+      - 391-web-project-quality-upgrade-readonly-boundary
     boundary_contracts:
       - 144-project-readiness-audit-boundary
       - 147-acceptance-evidence-ledger
       - 148-acceptance-evidence-ledger-boundary
+      - 388-web-project-quality-upgrade
+      - 389-web-project-quality-upgrade-independent-review
     conditional_handoffs:
       - skill: product-discovery
         handoff: Confirmed project constraints and unresolved user-outcome decisions
       - skill: project-documentation
         handoff: Evidence-backed context gaps and canonical document owner when documentation changes are requested
+    source_review:
+      trigger_and_ownership: pass
+      domain_procedure: pass
+      evidence_and_recovery: pass
+      safety_boundary: pass
+      peer_handoffs: pass
+      devbrain_integration: pass
+    status: PASS
+  - id: web-project-quality-upgrade
+    source: skills/web-project-quality-upgrade/SKILL.md
+    source_sha256: 70a65c15c7e4e01e5cc25a404bdee3a691389b3f7f9ddf06333a509d6c68a378
+    ownership: Evidence-backed implementation of broad quality improvements across an existing web system and its connected repositories
+    positive_contracts:
+      - 388-web-project-quality-upgrade
+      - 389-web-project-quality-upgrade-independent-review
+    boundary_contracts:
+      - 390-web-project-quality-upgrade-focused-boundary
+      - 391-web-project-quality-upgrade-readonly-boundary
+    conditional_handoffs:
+      - skill: code-review
+        handoff: A separately requested independent review of a bounded completed diff
     source_review:
       trigger_and_ownership: pass
       domain_procedure: pass
@@ -1861,6 +1892,7 @@ skills:
       - 176-react-effects
       - 179-next-server-components-boundary
       - 344-next-server-components-second-boundary
+      - 390-web-project-quality-upgrade-focused-boundary
     boundary_contracts:
       - 177-react-effects-boundary
       - 178-next-server-components

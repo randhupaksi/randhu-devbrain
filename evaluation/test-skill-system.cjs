@@ -93,14 +93,14 @@ check(
 );
 const web = catalog.skills.filter((s) => s.family);
 const smoke = yaml.load(read('evaluation/smoke-suite.yaml')).cases;
-check(actual.length === 100 && web.length === 51, 'Retain the complete 4.0 portfolio');
-check(scenarios.length === 387, 'The expanded 4.0 suite contains 387 contracts');
+check(actual.length === 101 && web.length === 51, 'Retain the complete 4.0 portfolio and current source addition');
+check(scenarios.length === 391, 'The current source suite contains 391 contracts');
 check(
   audit.schema === 'devbrain-v4-skill-audit' &&
     audit.release === '4.0.0' &&
-    audit.skills.length === 100 &&
-    audit.summary.skills === 100 &&
-    audit.summary.scenario_contracts === 387 &&
+    audit.skills.length === 101 &&
+    audit.summary.skills === 101 &&
+    audit.summary.scenario_contracts === 391 &&
     audit.summary.minimum_positive_contracts === 2 &&
     audit.summary.minimum_boundary_contracts === 2 &&
     audit.summary.skills_with_one_boundary_contract.length ===
@@ -123,7 +123,7 @@ for (const s of catalog.skills)
 const reachable = new Set([actual[0]]);
 for (const id of reachable)
   for (const peer of neighbors.get(id)) if (!reachable.has(peer)) reachable.add(peer);
-check(reachable.size === 100, 'All 100 owners form one conditional collaboration network');
+check(reachable.size === 101, 'All 101 owners form one conditional collaboration network');
 check(
   catalog.skills.every(
     (skill) =>
@@ -344,6 +344,17 @@ const reloadFull = scenarios.find((s) => s.id === '141-devbrain-full-reload');
 const reloadBoundary = scenarios.find((s) => s.id === '142-devbrain-reload-boundary');
 const readinessMap = scenarios.find((s) => s.id === '143-project-readiness-audit');
 const readinessBoundary = scenarios.find((s) => s.id === '144-project-readiness-audit-boundary');
+const qualityUpgrade = scenarios.find((s) => s.id === '388-web-project-quality-upgrade');
+const qualityUpgradeReview = scenarios.find(
+  (s) => s.id === '389-web-project-quality-upgrade-independent-review',
+);
+const qualityUpgradeFocusedBoundary = scenarios.find(
+  (s) => s.id === '390-web-project-quality-upgrade-focused-boundary',
+);
+const qualityUpgradeReadonlyBoundary = scenarios.find(
+  (s) => s.id === '391-web-project-quality-upgrade-readonly-boundary',
+);
+const qualityUpgradeCatalog = catalog.skills.find((s) => s.id === 'web-project-quality-upgrade');
 const impactMap = scenarios.find((s) => s.id === '145-change-impact-analysis');
 const impactBoundary = scenarios.find((s) => s.id === '146-change-impact-analysis-boundary');
 const evidenceLedger = scenarios.find((s) => s.id === '147-acceptance-evidence-ledger');
@@ -411,6 +422,32 @@ check(
   readinessBoundary?.skills_active.length === 0 &&
     readinessBoundary.skills_unnecessary.includes('project-readiness-audit'),
   'Small familiar task skips project readiness audit',
+);
+check(
+  qualityUpgrade?.skills_active.includes('web-project-quality-upgrade') &&
+    qualityUpgrade?.skills_active.includes('devbrain-full-reload') &&
+    qualityUpgrade.prompt === qualityUpgradeCatalog?.positive.prompt &&
+    qualityUpgrade.context_to_read.includes('runtime/routes/quality-operations.md') &&
+    qualityUpgrade.forbidden_behavior.includes('Stop at findings or a plan'),
+  'Broad web-project upgrade executes relevant safe improvements after task-scoped reload',
+);
+check(
+  qualityUpgradeReview?.skills_active.includes('web-project-quality-upgrade') &&
+    qualityUpgradeReview.skills_active.includes('code-review') &&
+    qualityUpgradeReview.expected_validation.includes('review the bounded completed diff independently'),
+  'Independent bounded review stays a distinct requested outcome of a broad upgrade',
+);
+check(
+  qualityUpgradeFocusedBoundary?.skills_active.includes('react-effects') &&
+    qualityUpgradeFocusedBoundary.skills_unnecessary.includes('web-project-quality-upgrade') &&
+    qualityUpgradeFocusedBoundary.prompt === qualityUpgradeCatalog?.negative.prompt,
+  'A focused framework fix skips broad web-project quality upgrade',
+);
+check(
+  qualityUpgradeReadonlyBoundary?.skills_active.includes('project-readiness-audit') &&
+    qualityUpgradeReadonlyBoundary.skills_unnecessary.includes('web-project-quality-upgrade') &&
+    qualityUpgradeReadonlyBoundary.expected_files_touched === 'None',
+  'A read-only project context map does not activate implementation upgrade',
 );
 check(
   impactMap?.skills_active.includes('change-impact-analysis') &&

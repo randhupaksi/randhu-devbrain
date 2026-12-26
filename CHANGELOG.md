@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Refine Git Command Listing to batch compatible one-to-three-path changes into balanced commits, keep substantial features separate, and format multi-repository output as one final block with absolute `cd` paths.
+- Add `web-project-quality-upgrade` for evidence-backed implementation of broad quality improvements across connected web repositories. Route focused fixes and read-only audits to their existing owners; add four positive/boundary routing contracts.
 - Redefine DevBrain Full Reload as complete loading of all guidance relevant to the stated task. Keep full-corpus reading as a separate audit so task reloads do not scan unrelated skills, historical material, fixtures, or templates.
 - Add a user guide, security/privacy overview, and effectiveness guide. Expand the architecture guide with the complete path from installer and host loader through task routing, skill references, project work, and verification.
 

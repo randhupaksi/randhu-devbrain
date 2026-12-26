@@ -1,0 +1,6 @@
+interface:
+  display_name: "Web Project Quality Upgrade"
+  short_description: "Improve existing web projects across UI and API"
+  default_prompt: "Use $web-project-quality-upgrade to improve this existing web project with relevant DevBrain guidance, preserve its contracts, and implement the safe changes."
+policy:
+  allow_implicit_invocation: true

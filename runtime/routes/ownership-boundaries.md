@@ -16,14 +16,14 @@ Choose UI ownership by outcome. Enterprise and marketing can pair when both oper
 | Testing vs browser implementation | testing-strategy selects useful coverage; browser-e2e-testing implements actual browser journeys |
 | Debugging vs telemetry | ordinary bugs use debugging workflow; observability-debugging handles cross-service telemetry/evidence gaps |
 | Review vs fix | code-review produces supported findings; implementation follows only when requested |
-| Specific production change review vs Git listing or full release readiness | `production-change-review` assesses one scoped local diff and its production/client-data risks; `git-command-listing` owns feature-split Git commands; `workflows/production-readiness-review.md` covers broader release readiness; `ci-cd-release-engineering` owns pipeline and rollout implementation |
+| Specific production change review vs Git listing or full release readiness | `production-change-review` assesses one scoped local diff and its production/client-data risks; `git-command-listing` balances small Git change groups and keeps substantial outcomes separate; `workflows/production-readiness-review.md` covers broader release readiness; `ci-cd-release-engineering` owns pipeline and rollout implementation |
 | Docs vs copy | project-documentation verifies source/ownership; humanize edits dedicated prose/voice while preserving facts |
 | Realtime vs jobs | realtime-systems owns client subscription/replay convergence; background-jobs-queues owns durable server execution |
 | Server vs client cache | server-caching owns shared/backend consistency and isolation; frontend-state-management owns client query state |
 | Localization vs prose | internationalization-localization owns locale infrastructure and formatting; humanize owns editorial voice |
 | SEO vs marketing | technical-seo owns crawl/index/render signals; marketing-portfolio-ui-ux owns visual narrative and conversion |
 | Upgrade vs release | dependency-upgrades owns version/consumer compatibility; ci-cd-release-engineering owns pipeline/artifact rollout |
-| Git command list vs one commit subject | git-command-listing inspects worktree state and drafts feature-split commands; `commit-msg` returns one text-only subject without Git inspection |
+| Git command list vs one commit subject | git-command-listing inspects worktree state and drafts balanced multi-commit commands; `commit-msg` returns one text-only subject without Git inspection |
 | Selective vs complete task-scoped DevBrain reload or lost conversation state | `devbrain-reload` refreshes the baseline and selected task guidance; `devbrain-full-reload` fully reads the DevBrain guidance relevant to the stated task, not unrelated repository material; a full-corpus audit is a separate evaluation; neither reload restores prior chat/task details |
 | Research vs transition | technical-research compares options and evidence; dependency-upgrades applies a chosen dependency transition |
 | Discovery vs documentation | product-discovery defines what should be built; project-documentation describes verified behavior and owns the document structure |

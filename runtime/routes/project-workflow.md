@@ -20,7 +20,7 @@ Paths are relative to the DevBrain root. Use the matching rows and follow their 
 | Deeper identity/requirement interpretation | `core/developer-profile.md`, `core/ai-collaboration.md` | None needed |
 | Engineering, abstraction, maintainability | `core/engineering-principles.md` | Not needed for small cleanup |
 | Giant file, responsibility, dependency refactoring | `core/engineering-principles.md`, `workflows/safe-refactor.md` | `architecture-refactor` |
-| Git add/commit/push command listing split by feature or logical change | `safety/policy.md` | `git-command-listing` |
+| Balanced Git add/commit/push command listing that batches compatible small changes and keeps substantial outcomes separate | `safety/policy.md` | `git-command-listing` |
 | Compressed prompt command | `prompts/commands.yaml`, `prompts/README.md` | Match the outcome |
 | New fullstack project from a brief, including plan-only delivery requests | `workflows/greenfield-fullstack-delivery.md` | Match the current deliverable; use product discovery when requirements remain open |
 | Multiple ordered briefs, FIFO work, or corrections/cancellations across active tasks | `workflows/multi-brief-coordination.md`; use `workflows/session-continuity.md` for an explicit handoff or resume | Match the outcome |

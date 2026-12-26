@@ -1,6 +1,6 @@
 interface:
   display_name: "Git Command Listing"
-  short_description: "Draft copyable, feature-scoped Git commands"
-  default_prompt: "Use $git-command-listing to inspect the worktree and draft one copyable command block split by independent outcomes, with one git add command per commit group and specific scopes even when outcomes share a broader theme."
+  short_description: "Balance small changes into reviewable commits"
+  default_prompt: "Use $git-command-listing to inspect the worktree, bundle compatible one-to-three-file changes into balanced commits, keep substantial outcomes separate, and return all repositories in one command block with absolute cd paths."
 policy:
   allow_implicit_invocation: true
