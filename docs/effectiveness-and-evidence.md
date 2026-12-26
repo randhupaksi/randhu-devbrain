@@ -14,9 +14,9 @@ DevBrain is intended to help an AI coding assistant select and apply relevant en
 
 ## Current DevBrain 4.0 evidence
 
-The source package contains 100 managed skills and 387 routing contracts. Every skill has at least two positive and two boundary contracts. The machine-readable and readable audits record ownership, routing, handoffs, and source review. These are maintained source and synthetic-test results.
+The stable 4.0.0 release contained 100 managed skills and 387 routing contracts. The current source follow-up contains 101 skills and 391 contracts, with at least two positive and two boundary contracts per skill. The machine-readable and readable audits record ownership, routing, handoffs, and source review. These are source and synthetic-test results, not native model outcomes.
 
-The 4.0 report records 12 guided, read-only Codex observations. All 12 responses named the intended owner and 11 had a confirmed skill-file read. The runs were limited to selected positive prompts and did not establish automatic host discovery, negative-routing accuracy, repeatability, or outcomes across all 100 skills. Claude behavior was not scored because the CLI session could not refresh expired authentication. There is no full native evaluation of all 387 contracts.
+The 4.0 report records 12 guided, read-only Codex observations against the release-era source. All 12 responses named the intended owner and 11 had a confirmed skill-file read. The runs were limited to selected positive prompts and did not establish automatic host discovery, negative-routing accuracy, repeatability, or outcomes across all 100 release skills. Claude behavior was not scored because the CLI session could not refresh expired authentication. The four new source contracts have not been scored as native outcomes, and there is no full native evaluation of all 391 current contracts.
 
 The latest dated evidence and its scope are in the [4.0 web development report](v4.0-web.md), [individual skill audit](v4.0-quality-audit.md), and [host compatibility matrix](../evaluation/cli-host-matrix.yaml). Their dates and limits matter. Do not treat a historical result as a fresh run.
 

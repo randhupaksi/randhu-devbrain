@@ -22,6 +22,7 @@ This map describes the Markdown and YAML sources for DevBrain 4.0.0.
 | Selective DevBrain context reload | `skills/devbrain-reload/SKILL.md`; `runtime/session-baseline.md` remains the normal entrypoint |
 | Explicit full task-scoped DevBrain reload | `skills/devbrain-full-reload/SKILL.md`; reports relevant areas and source coverage |
 | Read-only project context readiness | `skills/project-readiness-audit/SKILL.md`; source-backed facts, gaps, and task blockers |
+| Broad, evidence-backed quality implementation across connected web repositories | `skills/web-project-quality-upgrade/SKILL.md`; relevant project routes and specialists |
 | Read-only cross-layer change impact | `skills/change-impact-analysis/SKILL.md`; evidence-linked consumers, contracts, and validation needs |
 | Read-only production change readiness and client/data impact | `skills/production-change-review/SKILL.md`; scoped diff evidence, bounded release status, and explicit unknowns |
 | Substantial change acceptance and evidence | `workflows/impact-to-evidence.md`; stable outcome IDs with observed result states |
@@ -46,7 +47,7 @@ This is an ownership map, not a required chain of files. A focused task usually 
 
 ## Current package facts
 
-The manifest release is 4.0.0 with 100 skills and 387 task contracts. The historical benchmark retains 22 cases, including the six-case [3.7 comparison](v3.7-evaluation.md). See [4.0 validation evidence](v4.0-web.md#validation-scope) and the [individual skill audit](v4.0-quality-audit.md) for current scope and limits.
+The stable manifest release is 4.0.0 with 100 skills and 387 task contracts. The current source follow-up has 101 skills and 391 contracts. The historical benchmark retains 22 cases, including the six-case [3.7 comparison](v3.7-evaluation.md). See [4.0 validation evidence](v4.0-web.md#validation-scope) and the [individual skill audit](v4.0-quality-audit.md) for current scope and limits.
 
 ## Relationship model
 

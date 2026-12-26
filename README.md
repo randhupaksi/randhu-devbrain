@@ -39,7 +39,7 @@ For an existing installation, use the [update and recovery guide](install/README
 
 ## Current package status
 
-**DevBrain 4.0.0** contains 100 managed skills and 387 task contracts. These contracts describe expected routing and boundaries. They are not 387 successful model runs. The [web development guide](docs/v4.0-web.md) maps 51 additions to nine families. The [individual quality audit](docs/v4.0-quality-audit.md) records each skill's source, contracts, boundaries, and handoffs. Check any local profile with the [read-only Doctor](install/README.md#verify-an-installation). See [effectiveness and evidence](docs/effectiveness-and-evidence.md) for the limits of current host observations and the [changelog](CHANGELOG.md) for release history.
+The stable **DevBrain 4.0.0** release contains 100 managed skills and 387 task contracts. The current source adds `web-project-quality-upgrade` and four routing contracts, bringing the working tree to 101 skills and 391 contracts. These contracts describe expected routing and boundaries; they are not successful model runs. The [web development guide](docs/v4.0-web.md) records the stable release portfolio, while the [individual quality audit](docs/v4.0-quality-audit.md) includes the current source follow-up. Check any local profile with the [read-only Doctor](install/README.md#verify-an-installation). See [effectiveness and evidence](docs/effectiveness-and-evidence.md) for host evidence limits and the [changelog](CHANGELOG.md) for release history.
 
 ## How the repository is organized
 
@@ -50,7 +50,7 @@ For an existing installation, use the [update and recovery guide](install/README
 | `safety/` | Cross-cutting safeguards and deeper risk analysis |
 | `workflows/` | Task procedures, handoffs, debugging, project context, and delivery |
 | `prompts/` | Short commands with intent, mode, and routing |
-| `skills/` | 100 portable specialists selected by outcome in the current stable package |
+| `skills/` | 101 portable specialists in the current source; the stable 4.0.0 release had 100 |
 | `adapters/` and `install/` | Codex/Claude loader templates and explicit installer/updater |
 | `project-templates/` | Optional project context documents with clear ownership |
 | `evaluation/` | Behavior contracts, package checks, and maintenance-only evaluation tools |
